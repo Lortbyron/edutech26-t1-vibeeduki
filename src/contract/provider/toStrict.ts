@@ -5,17 +5,20 @@
 // so the only change is dropping keywords the provider does not accept.
 export const STRIPPED_KEYWORDS = ["uniqueItems", "minLength", "maxLength", "$schema", "$id"] as const;
 
-export function toStrict(schema: any): any {
-  if (Array.isArray(schema)) return schema.map(toStrict);
+// Anthropic structured outputs also reject numeric and array-size constraints (ADR-006).
+export const ANTHROPIC_EXTRA_STRIPPED = ["minimum", "maximum", "minItems", "maxItems", "multipleOf"] as const;
+
+export function toStrict(schema: any, extra: readonly string[] = []): any {
+  if (Array.isArray(schema)) return schema.map((x) => toStrict(x, extra));
   if (!schema || typeof schema !== "object") return schema;
   const out: any = {};
   for (const [k, v] of Object.entries(schema)) {
-    if ((STRIPPED_KEYWORDS as readonly string[]).includes(k)) continue;
+    if ((STRIPPED_KEYWORDS as readonly string[]).includes(k) || extra.includes(k)) continue;
     if (k === "properties") {
       // keys here are property NAMES (e.g. "pattern"), not keywords: keep them all.
-      out.properties = Object.fromEntries(Object.entries(v as object).map(([pk, pv]) => [pk, toStrict(pv)]));
+      out.properties = Object.fromEntries(Object.entries(v as object).map(([pk, pv]) => [pk, toStrict(pv, extra)]));
     } else {
-      out[k] = toStrict(v);
+      out[k] = toStrict(v, extra);
     }
   }
   if (out.type === "object" && out.properties) {

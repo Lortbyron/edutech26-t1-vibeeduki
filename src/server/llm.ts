@@ -27,16 +27,17 @@ function getClient() {
   return client;
 }
 
-export type Provider = "openai" | "codex" | "openrouter";
+export type Provider = "openai" | "codex" | "openrouter" | "anthropic";
 
 export function provider(): Provider {
   const p = process.env.LLM_PROVIDER;
-  return p === "codex" || p === "openrouter" ? p : "openai";
+  return p === "codex" || p === "openrouter" || p === "anthropic" ? p : "openai";
 }
 
 export function modelId() {
   if (provider() === "codex") return `codex-cli:${process.env.CODEX_MODEL || "default"}`;
   if (provider() === "openrouter") return `openrouter:${process.env.OPENROUTER_MODEL || "?"}`;
+  if (provider() === "anthropic") return `anthropic:${process.env.ANTHROPIC_MODEL || "claude-opus-5-5"}`;
   return process.env.OPENAI_MODEL || "gpt-5";
 }
 
@@ -53,6 +54,10 @@ export async function callStructured(opts: StructuredOpts): Promise<LlmCall> {
   if (provider() === "codex") {
     const { callCodex } = await import("./llm-codex");
     return callCodex(opts);
+  }
+  if (provider() === "anthropic") {
+    const { callAnthropic } = await import("./llm-anthropic");
+    return callAnthropic(opts);
   }
   if (provider() === "openrouter") {
     const { callOpenRouter } = await import("./llm-openrouter");

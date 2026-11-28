@@ -18,3 +18,22 @@ export function Refs({ cur = [], hist = [], openEv }: { cur?: string[]; hist?: s
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`rounded-[18px] border border-line bg-card p-5 ${className}`}>{children}</div>;
 }
+
+export const DIM_ES: Record<string, string> = {
+  comprehension: "Comprensión",
+  expression: "Expresión",
+  vocabulary: "Vocabulario",
+  functional_grammar: "Gramática funcional",
+  discourse: "Discurso",
+  interaction: "Interacción",
+  communicative_strategies: "Estrategias comunicativas",
+  autonomy_transfer: "Autonomía / transferencia",
+};
+
+export const STATUS_ES: Record<string, { label: string; cls: string }> = {
+  no_evidence: { label: "Sin evidencia", cls: "bg-crema text-muted border-gris border-dashed" },
+  supported: { label: "Con apoyo", cls: "bg-miel text-sb border-miel" },
+  situated_own_use: { label: "Uso propio situado", cls: "bg-ok-soft text-ok border-ok-soft" },
+  independent_observed: { label: "Independiente observado", cls: "bg-polvo text-ink border-polvo" },
+  transfer_observed: { label: "Transferencia observada", cls: "bg-ink text-crema border-ink" },
+};

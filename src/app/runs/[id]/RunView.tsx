@@ -3,27 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AppShell, NavItem, POSE_BY_STATUS, Shimi } from "@/components/Shimi";
-import { Card, Refs, StudentTag } from "./parts";
+import { Card, DIM_ES, Refs, STATUS_ES, StudentTag } from "./parts";
 import Resumen, { lpLabel } from "./Resumen";
+import { Icon, MemoryPage, RoutePage, type SimplePage } from "./SimpleView";
 import POLICY from "../../../../contract/v0.6/16_pedagogical_policy.json";
 
-const DIM_ES: Record<string, string> = {
-  comprehension: "Comprensión",
-  expression: "Expresión",
-  vocabulary: "Vocabulario",
-  functional_grammar: "Gramática funcional",
-  discourse: "Discurso",
-  interaction: "Interacción",
-  communicative_strategies: "Estrategias comunicativas",
-  autonomy_transfer: "Autonomía / transferencia",
-};
-const STATUS_ES: Record<string, { label: string; cls: string }> = {
-  no_evidence: { label: "Sin evidencia", cls: "bg-crema text-muted border-gris border-dashed" },
-  supported: { label: "Con apoyo", cls: "bg-miel text-sb border-miel" },
-  situated_own_use: { label: "Uso propio situado", cls: "bg-ok-soft text-ok border-ok-soft" },
-  independent_observed: { label: "Independiente observado", cls: "bg-polvo text-ink border-polvo" },
-  transfer_observed: { label: "Transferencia observada", cls: "bg-ink text-crema border-ink" },
-};
 const RUN_STATUS: Record<string, { label: string; cls: string; note: string }> = {
   queued: { label: "En cola", cls: "bg-pill text-ink", note: "El run está creado; el análisis empezará en segundos." },
   running: { label: "Analizando…", cls: "bg-miel text-warn", note: "Fase E (evidencia) y luego fase D (decisión). Puede tardar 1–3 min." },
@@ -36,18 +20,32 @@ const RULES = POLICY.decision_rules as Record<string, string>;
 const TABS = ["Resumen", "Comprender", "Decidir", "Implementar", "Trazas"] as const;
 type Tab = (typeof TABS)[number];
 const tabFromVista = (v?: string): Tab => TABS.find((t) => t.toLowerCase() === (v ?? "").toLowerCase()) ?? "Resumen";
+// Vista simple (por defecto, para el profesor) vs. vista completa (todas las pestañas con nomenclatura técnica).
+const isFullVista = (v?: string) => TABS.some((t) => t.toLowerCase() === (v ?? "").toLowerCase());
 
 type EvRef = { id: string; who: string; session: any; turn: any; ev: any; historical: boolean };
 
 export default function RunView({ id, vista }: { id: string; vista?: string }) {
   const [run, setRun] = useState<any>(null);
   const [tab, setTabState] = useState<Tab>(tabFromVista(vista));
-  const setTab = (t: Tab) => {
-    setTabState(t);
+  const [full, setFull] = useState(isFullVista(vista));
+  const [page, setPageState] = useState<SimplePage>(vista === "ruta" ? "ruta" : "memoria");
+  const [student, setStudent] = useState<string | null>(null);
+  const go = (v: string) => {
     try {
-      window.history.replaceState(null, "", `?vista=${t.toLowerCase()}`);
+      window.history.replaceState(null, "", `?vista=${v}`);
     } catch {}
     window.scrollTo({ top: 0 });
+  };
+  const setTab = (t: Tab) => {
+    setTabState(t);
+    setFull(true);
+    go(t.toLowerCase());
+  };
+  const setPage = (p: SimplePage) => {
+    setPageState(p);
+    setFull(false);
+    go(p);
   };
   const [open, setOpen] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
@@ -97,7 +95,11 @@ export default function RunView({ id, vista }: { id: string; vista?: string }) {
     <AppShell
       nav={<>
         <NavItem href="/nueva" mark="←" label="Nueva clase" />
-        {D && TABS.map((t, i) => <TabLink key={t} mark={TAB_MARK[i]} label={t} active={tab === t} onSelect={() => setTab(t)} />)}
+        {D && !full && <>
+          <TabLink mark="" icon={Icon.memory("h-[15px] w-[15px]")} label="Memoria pedagógica" vista="memoria" active={page === "memoria"} onSelect={() => setPage("memoria")} />
+          <TabLink mark="" icon={Icon.route("h-[15px] w-[15px]")} label="Ruta pedagógica" vista="ruta" active={page === "ruta"} onSelect={() => setPage("ruta")} />
+        </>}
+        {D && full && TABS.map((t, i) => <TabLink key={t} mark={TAB_MARK[i]} label={t} active={tab === t} onSelect={() => setTab(t)} />)}
       </>}
       assistant={<>
         <Shimi pose={POSE_BY_STATUS[shownStatus] ?? "base"} size={84} float={run.status !== "failed"} />
@@ -129,7 +131,14 @@ export default function RunView({ id, vista }: { id: string; vista?: string }) {
             {run.executed && <> · Orquestación en servidor (plan B) · {run.model ?? "—"}</>}
           </p>
         </div>
-        <span className={`rounded-full px-3 py-1 text-xs font-extrabold tracking-wide lg:hidden ${st.cls}`}>{st.label}</span>
+        <div className="flex flex-col items-end gap-2">
+          <span className={`rounded-full px-3 py-1 text-xs font-extrabold tracking-wide lg:hidden ${st.cls}`}>{st.label}</span>
+          {D && (
+            <button onClick={() => (full ? setPage(page) : setTab(tab))} className="btn-2 px-3 py-1.5 text-xs" aria-pressed={full}>
+              {full ? "← Vista simple" : "Vista completa →"}
+            </button>
+          )}
+        </div>
       </div>
 
       {["queued", "running"].includes(run.status) && <Progress events={run.events} />}
@@ -142,6 +151,16 @@ export default function RunView({ id, vista }: { id: string; vista?: string }) {
 
       {D && (
         <>
+          {!full && (
+            <div className="mt-5">
+              {page === "memoria" ? (
+                <MemoryPage run={run} student={student ?? students[0]} setStudent={setStudent} color={color} openEv={setOpen} goRoute={() => setPage("ruta")} />
+              ) : (
+                <RoutePage run={run} color={color} openEv={setOpen} goMemory={(sid) => { setStudent(sid); setPage("memoria"); }} />
+              )}
+            </div>
+          )}
+          {full && <>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Kpi value={D.students.length} label="Decisiones por alumno" />
             <Kpi value={currentRefs} label="Evidencias de esta clase" />
@@ -155,6 +174,7 @@ export default function RunView({ id, vista }: { id: string; vista?: string }) {
             {tab === "Implementar" && <Implementar D={D} color={color} openEv={setOpen} />}
             {tab === "Trazas" && <Trazas run={run} />}
           </div>
+          </>}
           {run.executed && <Review run={run} validated={validated && !run.archived} onDone={load} />}
         </>
       )}
@@ -167,17 +187,17 @@ export default function RunView({ id, vista }: { id: string; vista?: string }) {
 const TAB_MARK = ["R", "C", "D", "I", "T"];
 
 /** Real link (?vista=…) so each view is shareable and readable without JS clicks; client switch when JS runs. */
-function TabLink({ mark, label, active, onSelect }: { mark: string; label: string; active: boolean; onSelect: () => void }) {
+function TabLink({ mark, label, active, onSelect, icon, vista }: { mark: string; label: string; active: boolean; onSelect: () => void; icon?: React.ReactNode; vista?: string }) {
   return (
     <a
-      href={`?vista=${label.toLowerCase()}`}
+      href={`?vista=${vista ?? label.toLowerCase()}`}
       onClick={(e) => {
         e.preventDefault();
         onSelect();
       }}
       className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold transition-colors hover:bg-polvo/60 ${active ? "bg-polvo" : ""}`}
     >
-      <span className="grid h-[22px] w-[22px] flex-none place-items-center rounded-full border-[1.5px] border-ink text-[11px] font-extrabold">{mark}</span>
+      <span className="grid h-[22px] w-[22px] flex-none place-items-center rounded-full border-[1.5px] border-ink text-[11px] font-extrabold">{icon ?? mark}</span>
       {label}
     </a>
   );

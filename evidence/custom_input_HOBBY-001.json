@@ -1,0 +1,91 @@
+{
+ "current": {
+  "session_id": "HOBBY-001",
+  "session_order": 1,
+  "objective": "Talk about hobbies and give a reason",
+  "target_language": "English",
+  "synthetic_data": true,
+  "participants": [
+   {
+    "id": "TEACHER",
+    "role": "teacher"
+   },
+   {
+    "id": "LUCIA",
+    "role": "student"
+   },
+   {
+    "id": "MATEO",
+    "role": "student"
+   }
+  ],
+  "turns": [
+   {
+    "id": "T01",
+    "speaker_id": "TEACHER",
+    "text": "Today we talk about hobbies. I like reading because it is relaxing. What do you like to do?"
+   },
+   {
+    "id": "T02",
+    "speaker_id": "LUCIA",
+    "text": "I like play guitar."
+   },
+   {
+    "id": "T03",
+    "speaker_id": "TEACHER",
+    "text": "Oh, you like playing the guitar! Why?"
+   },
+   {
+    "id": "T04",
+    "speaker_id": "LUCIA",
+    "text": "Because... when I am sad, I play and I feel more better."
+   },
+   {
+    "id": "T05",
+    "speaker_id": "TEACHER",
+    "text": "That's lovely. Mateo, and you?"
+   },
+   {
+    "id": "T06",
+    "speaker_id": "MATEO",
+    "text": "I like reading because it is relaxing."
+   },
+   {
+    "id": "T07",
+    "speaker_id": "TEACHER",
+    "text": "Is reading relaxing for you? What do you read?"
+   },
+   {
+    "id": "T08",
+    "speaker_id": "MATEO",
+    "text": "Comics. Is... how do you say \"divertido\"?"
+   },
+   {
+    "id": "T09",
+    "speaker_id": "TEACHER",
+    "text": "Fun."
+   },
+   {
+    "id": "T10",
+    "speaker_id": "MATEO",
+    "text": "Comics, because they are fun and have pictures."
+   }
+  ]
+ },
+ "next_curriculum": {
+  "theme": "Planning a class trip",
+  "objective": "Choose a class trip option and justify the choice",
+  "required_content": [
+   "places to visit",
+   "express preferences and give reasons"
+  ],
+  "fixed_constraints": [
+   "Keep the teacher-selected curriculum theme and objective.",
+   "One shared classroom activity; adaptations are embedded in the same phases."
+  ],
+  "class_minutes": 50,
+  "adaptation_minutes": 12,
+  "target_language": "English",
+  "teacher_context": "Grupo ficticio; transcripción sintética escrita para probar entrada nueva."
+ }
+}

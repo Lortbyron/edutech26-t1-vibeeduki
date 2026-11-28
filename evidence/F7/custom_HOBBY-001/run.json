@@ -1,0 +1,1653 @@
+{
+  "run_id": "run-2026-11-28-0c669d0f",
+  "idempotency_key": "d94a93b86a5e3e45158df7c383283219eac304e9c9ffa5ce463665bdfc3cacb7",
+  "version": 13,
+  "status": "ready",
+  "created_at": "2026-11-28T06:28:55.422Z",
+  "updated_at": "2026-11-28T06:34:37.271Z",
+  "orchestration": "server_fallback",
+  "persistence": "local_json_file",
+  "prompt_version": "0.6",
+  "schema_version": "0.6",
+  "model": "codex-cli:default",
+  "input": {
+    "current": {
+      "session_id": "HOBBY-001",
+      "session_order": 1,
+      "objective": "Talk about hobbies and give a reason",
+      "target_language": "English",
+      "synthetic_data": true,
+      "participants": [
+        {
+          "id": "TEACHER",
+          "role": "teacher"
+        },
+        {
+          "id": "LUCIA",
+          "role": "student"
+        },
+        {
+          "id": "MATEO",
+          "role": "student"
+        }
+      ],
+      "turns": [
+        {
+          "id": "T01",
+          "speaker_id": "TEACHER",
+          "text": "Today we talk about hobbies. I like reading because it is relaxing. What do you like to do?"
+        },
+        {
+          "id": "T02",
+          "speaker_id": "LUCIA",
+          "text": "I like play guitar."
+        },
+        {
+          "id": "T03",
+          "speaker_id": "TEACHER",
+          "text": "Oh, you like playing the guitar! Why?"
+        },
+        {
+          "id": "T04",
+          "speaker_id": "LUCIA",
+          "text": "Because... when I am sad, I play and I feel more better."
+        },
+        {
+          "id": "T05",
+          "speaker_id": "TEACHER",
+          "text": "That's lovely. Mateo, and you?"
+        },
+        {
+          "id": "T06",
+          "speaker_id": "MATEO",
+          "text": "I like reading because it is relaxing."
+        },
+        {
+          "id": "T07",
+          "speaker_id": "TEACHER",
+          "text": "Is reading relaxing for you? What do you read?"
+        },
+        {
+          "id": "T08",
+          "speaker_id": "MATEO",
+          "text": "Comics. Is... how do you say \"divertido\"?"
+        },
+        {
+          "id": "T09",
+          "speaker_id": "TEACHER",
+          "text": "Fun."
+        },
+        {
+          "id": "T10",
+          "speaker_id": "MATEO",
+          "text": "Comics, because they are fun and have pictures."
+        }
+      ]
+    },
+    "next_curriculum": {
+      "theme": "Planning a class trip",
+      "objective": "Choose a class trip option and justify the choice",
+      "required_content": [
+        "places to visit",
+        "express preferences and give reasons"
+      ],
+      "fixed_constraints": [
+        "Keep the teacher-selected curriculum theme and objective.",
+        "One shared classroom activity; adaptations are embedded in the same phases."
+      ],
+      "class_minutes": 50,
+      "adaptation_minutes": 12,
+      "target_language": "English",
+      "teacher_context": "Grupo ficticio; transcripción sintética escrita para probar entrada nueva."
+    },
+    "history": {
+      "history_status": "no_prior_history",
+      "sessions": [],
+      "previous_effective_decisions": [],
+      "limitations": [
+        "No hay clases previas registradas para estos estudiantes en este idioma; no se infiere pasado."
+      ],
+      "language_progress": [],
+      "continuity_notes": {
+        "status": "not_documented",
+        "notes": []
+      }
+    }
+  },
+  "history_provenance": "seed_fixture_no_match",
+  "E": {
+    "schema_version": "0.6",
+    "session_id": "HOBBY-001",
+    "students": [
+      {
+        "student_id": "LUCIA",
+        "evidence": [
+          {
+            "evidence_id": "HOBBY-001:1",
+            "turn_id": "T02",
+            "context_turn_ids": [
+              "T01",
+              "T03",
+              "T04"
+            ],
+            "quote": "I like play guitar.",
+            "meaning_origin": "learner",
+            "form_origin": "co_constructed",
+            "production_mode": "guided_response",
+            "support": "guided_question",
+            "observed": "Lucía nombra tocar la guitarra al responder la pregunta del docente. El docente reformula la expresión y pregunta por qué.",
+            "phenomenon": "Expresión de una preferencia en respuesta a una pregunta abierta, con reutilización del inicio «I like».",
+            "interpretation": "En este intercambio, Lucía aporta la actividad de su elección y comunica una preferencia que el docente retoma.",
+            "derivation": "En T01 el docente ofrece «I like» con la lectura como ejemplo. En T02 Lucía conserva ese inicio e introduce la guitarra. En T03 el docente conserva la actividad y cambia la construcción a «playing the guitar».",
+            "limits": "La pregunta guía la respuesta y el ejemplo previo ofrece parte de la forma. La muestra solo documenta este uso de «like» y la reformulación posterior del docente.",
+            "counterevidence": [
+              "El inicio «I like» ya aparece en T01.",
+              "La forma «playing the guitar» se registra en el turno docente T03. En T04 Lucía retoma la actividad con «I play»."
+            ]
+          },
+          {
+            "evidence_id": "HOBBY-001:2",
+            "turn_id": "T04",
+            "context_turn_ids": [
+              "T01",
+              "T02",
+              "T03",
+              "T05"
+            ],
+            "quote": "Because... when I am sad, I play and I feel more better.",
+            "meaning_origin": "learner",
+            "form_origin": "co_constructed",
+            "production_mode": "guided_response",
+            "support": "guided_question",
+            "observed": "Lucía responde a «Why?» vinculando tocar la guitarra con cómo dice sentirse cuando toca en la situación que describe.",
+            "phenomenon": "Justificación solicitada con una condición y un efecto declarado por la estudiante.",
+            "interpretation": "Lucía sostiene su elección con una razón propia y explica cuándo recurre a la actividad y qué efecto le atribuye.",
+            "derivation": "El docente usa «because» en T01 y solicita una razón en T03. Lucía retoma la guitarra de T02 mediante «I play» y suma en T04 la situación y el efecto, elementos que el docente no había formulado.",
+            "limits": "La declaración sobre cómo se siente se atribuye a Lucía en los términos de la cita. La muestra registra «more better» en una respuesta y ofrece una sola ocasión para observar esa forma.",
+            "counterevidence": [
+              "El conector causal ya estaba modelado en T01 y la justificación fue solicitada en T03.",
+              "En T05 el docente pasa a Mateo, por lo que el episodio carece de una segunda formulación de esta razón."
+            ]
+          }
+        ],
+        "source_limits": [
+          "La participación registrada de Lucía comprende dos turnos en una misma secuencia guiada.",
+          "Los puntos suspensivos se conservan tal como aparecen en la fuente. Su duración y la prosodia quedan indeterminadas."
+        ]
+      },
+      {
+        "student_id": "MATEO",
+        "evidence": [
+          {
+            "evidence_id": "HOBBY-001:3",
+            "turn_id": "T06",
+            "context_turn_ids": [
+              "T01",
+              "T05",
+              "T07",
+              "T08",
+              "T10"
+            ],
+            "quote": "I like reading because it is relaxing.",
+            "meaning_origin": "teacher",
+            "form_origin": "teacher",
+            "production_mode": "repetition_after_teacher_model",
+            "support": "prior_teacher_exposure",
+            "observed": "Tras la invitación del docente, Mateo dice la misma oración que el docente había presentado al comienzo.",
+            "phenomenon": "Repetición literal de una preferencia y una justificación modeladas en un turno anterior.",
+            "interpretation": "Mateo toma su turno con una justificación disponible en el intercambio. Su adhesión personal a la razón de que leer resulta relajante queda abierta.",
+            "derivation": "T06 coincide íntegramente con la oración de T01. T05 cede la palabra a Mateo sin repetir el modelo. En T07 el docente pregunta si leer le resulta relajante y qué lee. T08 especifica qué lee y T10 desarrolla razones sobre los cómics.",
+            "limits": "La atribución al docente se refiere al contenido y a la forma de la oración disponible en la fuente. La coincidencia literal deja indeterminadas la comprensión de la frase y la coincidencia de la razón con la experiencia de Mateo.",
+            "counterevidence": [
+              "En T08 y T10 Mateo aporta un tipo de lectura y razones propias. Esos aportes posteriores corresponden a los cómics y dejan abierta la pregunta sobre si leer le resulta relajante."
+            ]
+          },
+          {
+            "evidence_id": "HOBBY-001:4",
+            "turn_id": "T08",
+            "context_turn_ids": [
+              "T06",
+              "T07",
+              "T10"
+            ],
+            "quote": "Comics.",
+            "meaning_origin": "learner",
+            "form_origin": "learner",
+            "production_mode": "guided_response",
+            "support": "guided_question",
+            "observed": "Mateo responde con «Comics.» a la pregunta sobre qué lee y vuelve a nombrar los cómics en T10.",
+            "phenomenon": "Especificación del tipo de lectura mediante una respuesta breve.",
+            "interpretation": "Mateo introduce un referente propio que puede desarrollar en el intercambio siguiente.",
+            "derivation": "La segunda pregunta de T07 solicita un tipo de lectura sin ofrecer opciones. «Comics» aparece por primera vez en T08 y Mateo lo retoma en T10.",
+            "limits": "La autoría se refiere a la elección del referente y del término en la secuencia registrada. La pregunta dirige la respuesta y la exposición anterior a esta fuente queda indeterminada.",
+            "counterevidence": []
+          },
+          {
+            "evidence_id": "HOBBY-001:5",
+            "turn_id": "T08",
+            "context_turn_ids": [
+              "T07",
+              "T09",
+              "T10"
+            ],
+            "quote": "Is... how do you say \"divertido\"?",
+            "meaning_origin": "learner",
+            "form_origin": "learner",
+            "production_mode": "help_request",
+            "support": "none_observed",
+            "observed": "Mateo empieza con «Is...», formula una pregunta en inglés e inserta «divertido» en español. El docente responde «Fun.»",
+            "phenomenon": "Petición de apoyo léxico con alternancia de idioma dentro de la pregunta.",
+            "interpretation": "Mateo elige la cualidad que quiere expresar y solicita un recurso en inglés para continuar su intervención.",
+            "derivation": "En T07 el docente pregunta por la lectura, sin sugerir «divertido» ni ofrecer la fórmula de petición. Mateo introduce ambos en T08. El docente da el equivalente en T09 y Mateo lo incorpora en T10.",
+            "limits": "La pregunta de T07 enmarca el intercambio. El apoyo léxico llega después de la petición. La forma atribuida a Mateo es la de la petición registrada. El equivalente inglés procede del docente.",
+            "counterevidence": []
+          },
+          {
+            "evidence_id": "HOBBY-001:6",
+            "turn_id": "T10",
+            "context_turn_ids": [
+              "T01",
+              "T04",
+              "T06",
+              "T07",
+              "T08",
+              "T09"
+            ],
+            "quote": "Comics, because they are fun and have pictures.",
+            "meaning_origin": "learner",
+            "form_origin": "co_constructed",
+            "production_mode": "repair",
+            "support": "scaffolding",
+            "observed": "Tras recibir «Fun.», Mateo retoma «Comics», incorpora «fun» y añade «and have pictures».",
+            "phenomenon": "Reanudación de la respuesta tras una petición léxica y ampliación de la justificación con una segunda razón.",
+            "interpretation": "Con apoyo para una palabra, Mateo expresa la cualidad que había elegido y agrega otra característica de los cómics como razón.",
+            "derivation": "Mateo introduce «divertido» en T08 y el docente aporta «fun» en T09. En T10 Mateo integra esa palabra en su respuesta y añade las imágenes, que aparecen por primera vez en ese turno. La forma causal ya circulaba en T01, en la respuesta de Lucía en T04 y en la repetición de Mateo en T06.",
+            "limits": "El apoyo inmediato se concentra en «fun». La integración y la ampliación se observan en esta ocasión, junto con exposición previa a «because». La fuente termina en T10 y carece de una ocasión posterior para comprobar otro uso.",
+            "counterevidence": [
+              "«Fun» reproduce el equivalente que el docente acaba de suministrar en T09.",
+              "La presencia de «because» en turnos previos deja abierta la procedencia de esa elección en T10."
+            ]
+          }
+        ],
+        "source_limits": [
+          "La participación registrada de Mateo se concentra en una sola secuencia de pregunta, respuesta y apoyo léxico.",
+          "La fuente termina con la reformulación de Mateo. Quedan indeterminadas la reacción del interlocutor y la continuidad de la explicación."
+        ]
+      }
+    ],
+    "global_limits": [
+      "Una sola fuente estructurada marcada como sintética por la aplicación. Se conserva el orden de los turnos y la atribución a los participantes declarados.",
+      "La fuente carece de audio, marcas temporales y observación no verbal.",
+      "El objetivo curricular contextualiza la actividad. Las interpretaciones se apoyan en los turnos de la sesión.",
+      "La cobertura se limita a esta sesión. La estabilidad de los usos, la adquisición y la transferencia quedan indeterminadas."
+    ]
+  },
+  "D": {
+    "schema_version": "0.6",
+    "session_id": "HOBBY-001",
+    "students": [
+      {
+        "student_id": "LUCIA",
+        "language_profile": [
+          {
+            "dimension": "comprehension",
+            "status": "supported",
+            "observed": "Identifica una actividad pertinente ante la pregunta de preferencia y aporta un motivo ante «Why?». La primera pregunta viene precedida de un ejemplo.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "HOBBY-001:1",
+              "HOBBY-001:2"
+            ],
+            "still_unknown": "Cómo interpreta una condición nueva y la usa para filtrar opciones.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "expression",
+            "status": "situated_own_use",
+            "observed": "Elige tocar la guitarra y explica cuándo toca y qué efecto le atribuye. El docente solicita la razón y ya había usado el inicio causal.",
+            "observed_difficulty": "La forma «more better» aparece una vez. El contexto permite identificar el efecto que comunica.",
+            "evidence_ids": [
+              "HOBBY-001:1",
+              "HOBBY-001:2"
+            ],
+            "still_unknown": "Qué detalle añadiría a su justificación al tener que escoger entre opciones concretas.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "vocabulary",
+            "status": "situated_own_use",
+            "observed": "Introduce «guitar» al elegir la actividad y vuelve a referirse a ella con «I play» en el mismo intercambio.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "HOBBY-001:1",
+              "HOBBY-001:2"
+            ],
+            "still_unknown": "Qué vocabulario selecciona para nombrar lugares y describir lo que se puede hacer allí.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "functional_grammar",
+            "status": "situated_own_use",
+            "observed": "Adapta el inicio «I like» para una actividad elegida por ella y combina el «Because» ya escuchado con una relación temporal propia introducida por «when».",
+            "observed_difficulty": "Dice «I like play guitar.» y usa «more better» en la justificación. El docente reformula la primera construcción. En el turno siguiente, Lucía retoma la actividad con «I play».",
+            "evidence_ids": [
+              "HOBBY-001:1",
+              "HOBBY-001:2"
+            ],
+            "still_unknown": "Qué construcción de preferencia y causa seleccionaría ante opciones nuevas con el mismo tipo de pregunta y sin modelo inmediato.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "discourse",
+            "status": "situated_own_use",
+            "observed": "Mantiene el referente de la guitarra a través de dos turnos y desarrolla la elección encadenando situación, actividad y efecto cuando se le pide una razón.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "HOBBY-001:1",
+              "HOBBY-001:2"
+            ],
+            "still_unknown": "Si puede ajustar la explicación ante una objeción o una condición que cambie la elección.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "interaction",
+            "status": "supported",
+            "observed": "Responde a dos preguntas del docente. Tras la reformulación y la repregunta, mantiene su tema y añade un motivo.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "HOBBY-001:1",
+              "HOBBY-001:2"
+            ],
+            "still_unknown": "Cómo responde a una pregunta de seguimiento de una pareja.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "communicative_strategies",
+            "status": "no_evidence",
+            "observed": "La secuencia permite seguir la continuidad de su idea. No se distingue una petición de ayuda o una reparación iniciada por Lucía.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "HOBBY-001:1",
+              "HOBBY-001:2"
+            ],
+            "still_unknown": "Qué recurso usa si una palabra le falta o si su interlocutor necesita aclaración.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "autonomy_transfer",
+            "status": "situated_own_use",
+            "observed": "La actividad y el motivo proceden de Lucía dentro de una secuencia guiada con exposición previa a formas de preferencia y causa.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "HOBBY-001:1",
+              "HOBBY-001:2"
+            ],
+            "still_unknown": "Si selecciona y adapta esos recursos a una tarea comparable con un apoyo conocido.",
+            "historical_evidence_ids": []
+          }
+        ],
+        "priority": {
+          "statement": "Ampliar una razón propia para elegir un destino vinculando un dato del lugar con lo que el grupo puede hacer allí.",
+          "reason": "Lucía ya conecta elección, situación y efecto cuando le piden una razón. La salida ofrece una ocasión para observar si adapta esa explicación a un dato compartido. Si la forma vuelve poco clara la relación, cabe un apoyo breve centrado en expresar causa.",
+          "evidence_ids": [
+            "HOBBY-001:1",
+            "HOBBY-001:2"
+          ],
+          "rule_ids": [
+            "M04",
+            "M06",
+            "M09",
+            "M10"
+          ],
+          "alternative": "Practicar el comparativo «better» sería pertinente si la comparación se vuelve necesaria. La única aparición de «more better» permitió entender el efecto y deja abierta la estabilidad de esa forma. Una repregunta sobre el dato del lugar aporta evidencia más pertinente para la elección.",
+          "milestone": "Nombra un destino, da una razón propia y, tras una pregunta abierta, vincula un dato de la tarjeta con lo que la clase podría hacer allí. Se registra el apoyo que recibió.",
+          "status": "proposed",
+          "historical_evidence_ids": []
+        },
+        "teacher_guidance": [
+          {
+            "teacher_turn_ids": [
+              "T03"
+            ],
+            "evidence_ids": [
+              "HOBBY-001:1",
+              "HOBBY-001:2"
+            ],
+            "observed_move": "El docente retoma la actividad elegida con «Oh, you like playing the guitar!» y pregunta «Why?».",
+            "observed_response": "Lucía mantiene la actividad con «I play» y aporta una situación y un efecto propios en su justificación.",
+            "pedagogical_value": "La reformulación conserva el referente de Lucía y la pregunta abre espacio para desarrollar el motivo.",
+            "evidence_limit": "La reformulación y la pregunta aparecen juntas en el mismo turno. La respuesta documenta la razón propia, con exposición previa a «because». Queda pendiente el uso por Lucía de «playing the guitar».",
+            "recommendation": "Conservar la repregunta abierta. Una vez escuchada la razón, pedir un dato que ayude al grupo a decidir.",
+            "timing": "Durante la conversación en parejas, después de que Lucía haya hecho su primer intento.",
+            "example": "What can we do there that makes it a good choice for our class?",
+            "adapt_if": "Si la razón sigue siendo general, señalar la tarjeta y pedir que elija un dato. Si la relación causal sigue poco clara, ofrecer después del intento un inicio breve con «because».",
+            "next_evidence": "Registrar la elección inicial, la ampliación y el tipo de apoyo usado entre ambas.",
+            "decision_rule": "Si conecta un dato con una actividad tras la pregunta abierta, pasar a la condición de presupuesto. Si necesita un modelo, registrar la respuesta como apoyada y buscar otra oportunidad de elección."
+          }
+        ],
+        "longitudinal_interpretation": {
+          "summary": "Primera sesión registrada. En el intercambio sobre aficiones, Lucía elige la guitarra y explica cuándo toca y qué efecto le atribuye. La justificación de una elección ofrece un hilo para la tarea curricular de la salida. Las preferencias persistentes y los compromisos quedan sin documentar.",
+          "watchlist": "Observar si en la elección de un destino aporta un motivo propio y lo amplía con un dato de las opciones, registrando pregunta, tarjetas y cualquier modelo.",
+          "discovery": "La explicación incluye una situación y un efecto personal, además del nombre de la actividad.",
+          "counterevidence": "La razón añade información propia pese a la exposición previa a «because». «Playing the guitar» procede del docente y «more better» aparece una sola vez.",
+          "comparability_limit": "Las dos muestras pertenecen a un intercambio guiado sobre aficiones. La salida introduce opciones, precios y una decisión en pareja. Registrar esas diferencias y consultar el apoyo antes de comparar.",
+          "current_evidence_ids": [
+            "HOBBY-001:1",
+            "HOBBY-001:2"
+          ],
+          "historical_evidence_ids": [],
+          "previous_decision_id": null,
+          "followup_status": "no_previous_decision",
+          "followup_reason": "Es la primera sesión registrada en inglés y no consta una decisión efectiva anterior para Lucía."
+        },
+        "route_horizon": {
+          "now": "Justificar un destino de la salida y precisar la razón con una característica de la tarjeta.",
+          "next": "Si vincula un dato con su razón, comprobar en la siguiente oportunidad curricular cómo ajusta una justificación cuando cambia una condición.",
+          "later": "Si vuelve a sostener ese vínculo con el apoyo documentado, probar una comparación breve entre alternativas en un tema fijado por el docente.",
+          "open_threads": [
+            "Selección de una razón propia a partir de datos compartidos.",
+            "Apoyo necesario para ajustar la razón al cambiar una condición."
+          ],
+          "deferred_threads": [
+            "Práctica específica del comparativo hasta que ayude a expresar una comparación relevante.",
+            "Uso autónomo de la construcción de preferencia en otra situación."
+          ],
+          "observable_milestone": "Relaciona una característica del destino con una actividad del grupo y se identifica qué ayuda hubo.",
+          "trajectory_steps": [
+            {
+              "horizon": "NOW",
+              "task_theme": "Planning a class trip",
+              "communicative_function": "Justificar un destino con un dato pertinente para el grupo.",
+              "linguistic_focus": "Elección seguida de «because» y un dato vinculado a lo que se puede hacer.",
+              "observable_milestone": "Ante una repregunta abierta, explica qué se puede hacer en el destino y cómo eso sostiene su elección."
+            },
+            {
+              "horizon": "NEXT",
+              "task_theme": "por confirmar por docente",
+              "communicative_function": "Ajustar una justificación si cambia una condición de la tarea.",
+              "linguistic_focus": "Relación entre condición y motivo en la formulación que resulte pertinente.",
+              "observable_milestone": "Si se abrió este paso tras la primera muestra, explica si mantiene o cambia su elección y qué dato influyó, con el apoyo registrado."
+            },
+            {
+              "horizon": "LATER",
+              "task_theme": "por confirmar por docente",
+              "communicative_function": "Comparar dos alternativas para defender una elección.",
+              "linguistic_focus": "Contraste de dos características, con un comparativo solo si ayuda a expresar la diferencia.",
+              "observable_milestone": "Si ya justifica con datos en otra ocasión comparable, distingue una ventaja de cada opción y explica cuál pesa más en su elección."
+            }
+          ]
+        },
+        "reach_control": {
+          "reach": "Expresa una afición propia y sostiene la elección con una explicación que enlaza cuándo realiza la actividad y qué efecto le atribuye.",
+          "control": "Reutiliza inicios de preferencia y causa ya escuchados e incorpora contenido propio. En esta muestra aparecen «I like play guitar.» y «more better». El docente ofrece una reformulación de la preferencia y Lucía retoma el referente con otra construcción.",
+          "current_evidence_ids": [
+            "HOBBY-001:1",
+            "HOBBY-001:2"
+          ],
+          "historical_evidence_ids": [],
+          "limitations": "Dos turnos en una secuencia guiada. Quedan abiertas la estabilidad formal y la selección de recursos en otro contexto."
+        }
+      },
+      {
+        "student_id": "MATEO",
+        "language_profile": [
+          {
+            "dimension": "comprehension",
+            "status": "supported",
+            "observed": "Ante dos preguntas seguidas, responde a «What do you read?» con un tipo de lectura pertinente y luego lo justifica.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "HOBBY-001:3",
+              "HOBBY-001:4",
+              "HOBBY-001:6"
+            ],
+            "still_unknown": "Cómo interpreta la primera pregunta sobre si leer le resulta relajante. La repetición de la oración inicial deja ese significado abierto.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "expression",
+            "status": "situated_own_use",
+            "observed": "Después de repetir el ejemplo inicial, elige los cómics y aporta dos razones propias. El docente suministra «fun» y Mateo añade la referencia a las imágenes.",
+            "observed_difficulty": "Para expresar la cualidad «divertido» solicita el equivalente en inglés antes de incorporarlo a la explicación.",
+            "evidence_ids": [
+              "HOBBY-001:3",
+              "HOBBY-001:4",
+              "HOBBY-001:5",
+              "HOBBY-001:6"
+            ],
+            "still_unknown": "Cómo desarrolla una primera razón de elección en otra tarea sin un modelo previo de esa respuesta.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "vocabulary",
+            "status": "situated_own_use",
+            "observed": "Selecciona «Comics» en respuesta a una pregunta abierta y lo retoma. Usa «fun» inmediatamente después del equivalente ofrecido por el docente.",
+            "observed_difficulty": "La búsqueda de una palabra para «divertido» se resuelve con apoyo léxico puntual.",
+            "evidence_ids": [
+              "HOBBY-001:4",
+              "HOBBY-001:5",
+              "HOBBY-001:6"
+            ],
+            "still_unknown": "Si recupera «fun» en otra ocasión y qué vocabulario selecciona para hablar de destinos.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "functional_grammar",
+            "status": "situated_own_use",
+            "observed": "En su respuesta sobre los cómics, enlaza la elección con dos motivos mediante «because» y «and». La forma causal ya circulaba y «fun» se suministra justo antes.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "HOBBY-001:3",
+              "HOBBY-001:5",
+              "HOBBY-001:6"
+            ],
+            "still_unknown": "Si selecciona una forma causal en una elección nueva sin exposición inmediata a una respuesta modelo.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "discourse",
+            "status": "situated_own_use",
+            "observed": "Pasa de nombrar los cómics a explicar la elección. Después de la búsqueda léxica, recupera el referente e incorpora dos características en su turno final.",
+            "observed_difficulty": "La explicación se interrumpe localmente mientras solicita una palabra y continúa tras el aporte léxico.",
+            "evidence_ids": [
+              "HOBBY-001:4",
+              "HOBBY-001:5",
+              "HOBBY-001:6"
+            ],
+            "still_unknown": "Cómo sostiene la explicación ante otra pregunta, dado que la fuente termina con su respuesta.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "interaction",
+            "status": "situated_own_use",
+            "observed": "Toma el turno cuando el docente lo invita, especifica su lectura, inicia una petición léxica y vuelve a la explicación después de recibir respuesta.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "HOBBY-001:3",
+              "HOBBY-001:4",
+              "HOBBY-001:5",
+              "HOBBY-001:6"
+            ],
+            "still_unknown": "Cómo negocia una elección con una pareja y qué hace si la ayuda disponible es parcial.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "communicative_strategies",
+            "status": "independent_observed",
+            "observed": "Inicia la petición «Is... how do you say \"divertido\"?» sin que el docente sugiera la cualidad ni la fórmula de petición. La reanudación posterior incorpora el equivalente docente.",
+            "observed_difficulty": "La búsqueda léxica aparece al intentar expresar una cualidad elegida por él.",
+            "evidence_ids": [
+              "HOBBY-001:5",
+              "HOBBY-001:6"
+            ],
+            "still_unknown": "Si ante una dificultad nueva vuelve a pedir una palabra, parafrasea o usa otro recurso para completar el motivo.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "autonomy_transfer",
+            "status": "situated_own_use",
+            "observed": "Elige el referente, inicia la petición léxica y aporta los motivos de los cómics. La explicación final combina estas decisiones con apoyo léxico inmediato y exposición previa a la forma causal.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "HOBBY-001:3",
+              "HOBBY-001:4",
+              "HOBBY-001:5",
+              "HOBBY-001:6"
+            ],
+            "still_unknown": "Si completa una nueva justificación con apoyo comparable y si vuelve a usar espontáneamente la estrategia cuando haga falta.",
+            "historical_evidence_ids": []
+          }
+        ],
+        "priority": {
+          "statement": "Obtener una razón propia para la salida y, si aparece una búsqueda léxica, darle espacio para pedir ayuda y completar el mismo motivo.",
+          "reason": "La primera razón reproduce el ejemplo. Cuando la pregunta se abre a un referente suyo, Mateo elige los cómics, inicia una petición léxica y termina con dos razones. La nueva tarea permite observar qué motivo propone antes de un modelo y, si surge una dificultad, cómo mantiene la explicación con ayuda proporcional.",
+          "evidence_ids": [
+            "HOBBY-001:3",
+            "HOBBY-001:4",
+            "HOBBY-001:5",
+            "HOBBY-001:6"
+          ],
+          "rule_ids": [
+            "M02",
+            "M03",
+            "M07",
+            "M08",
+            "M09",
+            "M10"
+          ],
+          "alternative": "Comprobar si leer le resulta relajante aclararía la adhesión a la primera frase. Queda como pregunta abierta porque una razón para el destino aporta evidencia directamente pertinente para la tarea compartida y permite probar la continuidad que ya mostró al hablar de cómics.",
+          "milestone": "Nombra un destino y completa un motivo propio antes de recibir un modelo de respuesta. Si pide una palabra, retoma y completa el mismo motivo con el apoyo anotado. Si no hay búsqueda, se registra la razón y queda pendiente la reutilización de la estrategia.",
+          "status": "proposed",
+          "historical_evidence_ids": []
+        },
+        "teacher_guidance": [
+          {
+            "teacher_turn_ids": [
+              "T09"
+            ],
+            "evidence_ids": [
+              "HOBBY-001:5",
+              "HOBBY-001:6"
+            ],
+            "observed_move": "Ante una petición léxica iniciada por Mateo, el docente aporta el equivalente breve «Fun.».",
+            "observed_response": "Mateo recupera «Comics», integra «fun» y amplía su explicación con «and have pictures».",
+            "pedagogical_value": "El aporte se limita a la palabra solicitada y deja a Mateo la formulación de la razón y cualquier detalle adicional.",
+            "evidence_limit": "«Fun» aparece inmediatamente después del equivalente. La fuente termina con la explicación, por lo que quedan abiertos su uso posterior y la respuesta del interlocutor.",
+            "recommendation": "Escuchar primero el motivo. Si Mateo señala una búsqueda, dar tiempo para que pida ayuda. Tras una petición, ofrecer el término necesario y devolverle el turno.",
+            "timing": "Durante la conversación por parejas, solo si aparece una búsqueda léxica en el motivo elegido.",
+            "example": "What are you trying to say? Tell your partner the whole reason.",
+            "adapt_if": "Si ya pidió una palabra concreta, dar el equivalente que corresponda y esperar. Si comunica el motivo con una paráfrasis, dejarle terminar y registrar la estrategia.",
+            "next_evidence": "Registrar la iniciativa, el recurso ofrecido y el tramo en que retoma o completa la razón.",
+            "decision_rule": "Si termina el motivo, continuar con la decisión de pareja. Si solo repite el término suministrado, pedir que vuelva a su idea y registrar la respuesta posterior con su apoyo. Si no surge búsqueda, dejar pendiente la comprobación de la estrategia."
+          }
+        ],
+        "longitudinal_interpretation": {
+          "summary": "Primera sesión registrada. El turno modelado sobre lectura va seguido de una elección propia de los cómics y una explicación que Mateo retoma tras pedir una palabra. El tipo de lectura mencionado es una elección situada. Las preferencias persistentes y los compromisos quedan sin documentar.",
+          "watchlist": "Observar el primer motivo del destino y, si hay fricción léxica, qué ayuda solicita y cómo vuelve al motivo.",
+          "discovery": "Mateo inicia una petición léxica con alternancia de idioma, integra la palabra ofrecida y añade una segunda razón.",
+          "counterevidence": "Los turnos sobre los cómics muestran autoría de significado y matizan cualquier interpretación basada solo en la repetición inicial. «Fun» sigue siendo un aporte inmediato del docente. La adhesión a que leer resulta relajante queda abierta.",
+          "comparability_limit": "La evidencia procede de una secuencia guiada sobre aficiones y termina con la reformulación. La salida cambia el referente, los interlocutores y la exposición a modelos. Documentar esas condiciones y el apoyo léxico.",
+          "current_evidence_ids": [
+            "HOBBY-001:3",
+            "HOBBY-001:4",
+            "HOBBY-001:5",
+            "HOBBY-001:6"
+          ],
+          "historical_evidence_ids": [],
+          "previous_decision_id": null,
+          "followup_status": "no_previous_decision",
+          "followup_reason": "Es la primera sesión registrada en inglés y no consta una decisión efectiva anterior para Mateo."
+        },
+        "route_horizon": {
+          "now": "Dar un motivo propio para elegir un destino y recuperar la explicación si surge una búsqueda léxica.",
+          "next": "Si completa un motivo, observar en otra tarea curricular cómo lo sostiene ante un dato nuevo y cómo gestiona una búsqueda si aparece.",
+          "later": "Si hay otra muestra comparable de continuidad, explorar cómo mantiene su propuesta cuando un compañero pide aclaración o presenta otra opción.",
+          "open_threads": [
+            "Primer motivo antes de recibir un modelo.",
+            "Reutilización de la petición léxica o de otra estrategia cuando exista una necesidad real."
+          ],
+          "deferred_threads": [
+            "Recuperación posterior de «fun» sin ayuda inmediata.",
+            "Adhesión personal al significado de la oración modelada sobre lectura."
+          ],
+          "observable_milestone": "Comunica una razón propia para su destino y, si necesita ayuda léxica, retoma y completa esa razón con el apoyo documentado.",
+          "trajectory_steps": [
+            {
+              "horizon": "NOW",
+              "task_theme": "Planning a class trip",
+              "communicative_function": "Justificar una elección y mantener la explicación si falta una palabra.",
+              "linguistic_focus": "Razón propia con recursos disponibles y, si hace falta, petición léxica breve seguida de reanudación.",
+              "observable_milestone": "Completa un motivo propio. Ante una búsqueda observable, pide ayuda o parafrasea y vuelve al mismo motivo."
+            },
+            {
+              "horizon": "NEXT",
+              "task_theme": "por confirmar por docente",
+              "communicative_function": "Sostener o ajustar un motivo ante un dato nuevo.",
+              "linguistic_focus": "Expresión de causa y recursos para resolver una búsqueda en el momento.",
+              "observable_milestone": "Si completó un motivo en la salida, explica qué dato sostiene o modifica su elección en otra tarea y queda registrado cualquier apoyo."
+            },
+            {
+              "horizon": "LATER",
+              "task_theme": "por confirmar por docente",
+              "communicative_function": "Responder a una aclaración o a una propuesta diferente de un compañero.",
+              "linguistic_focus": "Reanudación del motivo y adición de un detalle pertinente.",
+              "observable_milestone": "Si hay evidencia comparable de continuidad, responde a una pregunta de la pareja y mantiene o modifica su propuesta con un motivo explícito."
+            }
+          ]
+        },
+        "reach_control": {
+          "reach": "Pasa de una respuesta reproducida a elegir un referente propio y sostenerlo con dos motivos. Cuando le falta una palabra, solicita ayuda y recupera la explicación.",
+          "control": "Selecciona «Comics» e inicia la petición léxica sin apoyo pertinente para la fórmula observado. Integra el «fun» recién suministrado y usa una forma causal ya escuchada. Agrega por su cuenta la referencia a las imágenes.",
+          "current_evidence_ids": [
+            "HOBBY-001:3",
+            "HOBBY-001:4",
+            "HOBBY-001:5",
+            "HOBBY-001:6"
+          ],
+          "historical_evidence_ids": [],
+          "limitations": "Una secuencia guiada con exposición previa y apoyo inmediato para una palabra. Quedan abiertos el uso posterior de la forma causal y la recuperación de «fun» en otra ocasión."
+        }
+      }
+    ],
+    "global_limits": [
+      "Una sola fuente estructurada sintética, con una secuencia focal por estudiante. El texto carece de audio, tiempos y observación no verbal. Quedan fuera de la evaluación la pronunciación, la prosodia y la fluidez oral.",
+      "No hay sesiones, decisiones efectivas ni registros de progreso previos en inglés para estos estudiantes. La primera aparición indica la primera registrada. Las preferencias persistentes y los compromisos quedan sin documentar.",
+      "Las preguntas, los ejemplos previos y la ayuda léxica delimitan las inferencias sobre autoría y apoyo. Con estas muestras quedan abiertas la estabilidad formal, la adquisición y la transferencia.",
+      "El bloque de la salida es una propuesta para revisión docente. Los datos de sus tarjetas son ficticios y su ejecución y las respuestas quedan pendientes de observación."
+    ],
+    "group_teacher_brief": {
+      "status": "draft_proposed",
+      "curriculum_theme": "Planning a class trip",
+      "curriculum_objective": "Choose a class trip option and justify the choice",
+      "curriculum_constraints": [
+        "Keep the teacher-selected curriculum theme and objective.",
+        "One shared classroom activity; adaptations are embedded in the same phases."
+      ],
+      "class_minutes": 50,
+      "adaptation_minutes": 12,
+      "unchanged_plan_minutes": 38,
+      "quick_view": "En la clase de aficiones, Lucía explicó una elección y Mateo completó un motivo tras pedir una palabra. En 12 minutos compartidos, las parejas eligen un destino con un presupuesto, justifican la elección y la revisan cuando cambia el límite. Durante la circulación, pedir a Lucía que vincule un dato con lo que hará el grupo y escuchar el primer motivo de Mateo antes de ofrecer lenguaje.",
+      "observable_objective": "Cada pareja comunica un destino que encaja en el presupuesto y una razón vinculada con un dato de las tarjetas. Ante el nuevo límite, explica si conserva o cambia su elección. El docente toma muestras focales de las razones y del apoyo utilizado.",
+      "continuity": [
+        {
+          "student_id": "LUCIA",
+          "summary": "Eligió la guitarra y, ante una repregunta, enlazó una situación con un efecto propio. El inicio causal ya se había escuchado.",
+          "evidence_ids": [
+            "HOBBY-001:1",
+            "HOBBY-001:2"
+          ]
+        },
+        {
+          "student_id": "MATEO",
+          "summary": "Después de reproducir el ejemplo, eligió los cómics y aportó dos razones. Inició una petición léxica y volvió al motivo con la palabra recibida.",
+          "evidence_ids": [
+            "HOBBY-001:3",
+            "HOBBY-001:4",
+            "HOBBY-001:5",
+            "HOBBY-001:6"
+          ]
+        }
+      ],
+      "preparation": [
+        "Proyectar o repartir las tres tarjetas con precios y actividades. Mostrar primero el límite de $15 por estudiante y reservar la variante de $12.",
+        "Formar parejas y tener a mano las preguntas de seguimiento para usarlas después de escuchar un primer intento.",
+        "Preparar dos filas de registro, una por estudiante focal, para anotar motivo, respuesta al cambio y apoyo observado. Dejar como pendiente lo que no se alcance a muestrear."
+      ],
+      "material": {
+        "title": "Places to visit on our class trip",
+        "student_instruction": "Look at the three places to visit. Choose one for our class trip. Tell your partner which place you prefer and give a reason using one detail from the card. Then agree on one place and one reason to share.",
+        "options": [
+          {
+            "label": "Science Museum",
+            "cost_usd": 12,
+            "details": "Indoor visit. Try hands-on experiments."
+          },
+          {
+            "label": "City Park",
+            "cost_usd": 6,
+            "details": "Outdoor visit. Walk on a trail and have a picnic."
+          },
+          {
+            "label": "Aquarium",
+            "cost_usd": 15,
+            "details": "Indoor visit. See sharks and watch a feeding."
+          }
+        ],
+        "constraint": "You can spend up to $15 per student. The prices include transport and entry. Choose one place.",
+        "followup_prompt": "The limit is now $12 per student. Which places can we still visit? Do you want to keep your choice or change it? Give one reason from the card."
+      },
+      "phases": [
+        {
+          "minutes": 2,
+          "name": "Leer y elegir",
+          "common_instruction": "Look at the three places to visit and check what you can do at each place. You can spend up to $15 per student. Pick one place on your own.",
+          "student_action": "Leen las tarjetas y marcan individualmente un lugar que cumple el límite.",
+          "teacher_action": "Presenta las opciones y observa las elecciones. Si alguien no interpreta el límite, señala precio y presupuesto y pregunta «Does this price fit the limit?». Si aún hace falta un ejemplo, aclara con «If the limit is $10, a $9 ticket fits.» y registra la exposición.",
+          "transition": "Cuando las parejas hayan identificado una opción viable, pasan a explicar sus elecciones.",
+          "adaptations": []
+        },
+        {
+          "minutes": 4,
+          "name": "Justificar en parejas",
+          "common_instruction": "Take turns. Tell your partner which place you prefer and why. Use a detail from the card. Ask your partner one question about their reason.",
+          "student_action": "Cada integrante expresa su preferencia y su razón. La pareja escucha y formula una pregunta de seguimiento.",
+          "teacher_action": "Circula y escucha un primer intento antes de ofrecer un patrón. Atiende las intervenciones focales cuando encuentre la oportunidad en cada pareja. Si debe aclarar o modelar, anota en qué momento lo hizo.",
+          "transition": "Después de que ambos integrantes tengan ocasión de hablar, el docente anuncia el nuevo límite.",
+          "adaptations": [
+            {
+              "student_id": "LUCIA",
+              "priority_ref": "priority:LUCIA",
+              "when": "Después de escuchar su primera razón, si surge oportunidad de una repregunta.",
+              "teacher_move": "Pedirle que enlace un dato que ella elija con lo que podría hacer la clase. Señalar la tarjeta si necesita ubicarlo.",
+              "exact_language": "What can we do there that makes it a good choice for our class?",
+              "expected_evidence": "Un detalle elegido por Lucía vinculado explícitamente con lo que el grupo puede hacer, junto con el apoyo registrado.",
+              "continue_if": "Si establece el vínculo, pasar al presupuesto nuevo. Si el vínculo queda poco claro después de consultar la tarjeta, ofrecer el patrón causal del feedback y registrar la respuesta como apoyada."
+            },
+            {
+              "student_id": "MATEO",
+              "priority_ref": "priority:MATEO",
+              "when": "En su primer intento y solo si surge una búsqueda de palabra para expresar su motivo.",
+              "teacher_move": "Dar tiempo para que pida ayuda o parafrasee. Si pide un término concreto, ofrecerlo y devolverle la palabra para completar la idea.",
+              "exact_language": "What are you trying to say? Tell your partner the whole reason.",
+              "expected_evidence": "Un motivo propio y, si aparece búsqueda, una petición o paráfrasis seguida de la reanudación de la misma idea.",
+              "continue_if": "Si completa el motivo, seguir con la pregunta de pareja. Si solo dice la palabra ofrecida, invitarlo a completar su motivo y registrar el apoyo. Si no hay búsqueda, dejar pendiente la observación de la estrategia."
+            }
+          ]
+        },
+        {
+          "minutes": 4,
+          "name": "Revisar la decisión",
+          "common_instruction": "The limit is now $12 per student. Which places can we still visit? Agree on one place. Tell your partner whether you want to keep your choice or change it, and give a reason from the card.",
+          "student_action": "Conservan las opciones que caben en $12, acuerdan un destino y explican si mantienen o cambian la elección.",
+          "teacher_action": "Escucha muestras de parejas por turnos. Comprueba si identifican que el museo y el parque caben en el presupuesto. Si hay duda, pide comparar el precio con el límite y registra cualquier aclaración.",
+          "transition": "Cuando las parejas tengan un destino viable, preparan una frase final con su motivo.",
+          "adaptations": [
+            {
+              "student_id": "LUCIA",
+              "priority_ref": "priority:LUCIA",
+              "when": "Si se oyó su primer motivo y hay tiempo para seguir su respuesta al cambio.",
+              "teacher_move": "Preguntar qué dato sostiene ahora su elección. Si necesita apoyo, permitirle volver a las tarjetas antes de ofrecer una forma.",
+              "exact_language": "Which detail on the card matters now? Why?",
+              "expected_evidence": "Explica por qué conserva o modifica su elección usando un precio o una característica pertinente.",
+              "continue_if": "Si identifica el dato y explica su pertinencia, pasar a la frase final. Si solo identifica el dato, anotar qué relación queda pendiente."
+            },
+            {
+              "student_id": "MATEO",
+              "priority_ref": "priority:MATEO",
+              "when": "Si se puede escuchar a su pareja y el motivo del acuerdo todavía no se ha explicitado.",
+              "teacher_move": "Pedir la razón que sostiene la decisión actual. Si surge una búsqueda real, dar el mismo espacio para pedir ayuda o parafrasear.",
+              "exact_language": "Which place do you choose now, and what makes it a good choice?",
+              "expected_evidence": "Una razón propia pertinente a la elección actual y, si la necesita, una estrategia que le permita terminarla.",
+              "continue_if": "Si comunica el motivo, pasar a la frase final. Si se ofrece una aclaración o un término, anotar el apoyo y registrar si retoma la idea."
+            }
+          ]
+        },
+        {
+          "minutes": 2,
+          "name": "Compartir el acuerdo",
+          "common_instruction": "Tell your partner your final choice and one reason. Be ready to share both with the class.",
+          "student_action": "Cada pareja ensaya su acuerdo. Una o dos parejas voluntarias comparten su destino y motivo con el grupo.",
+          "teacher_action": "Recoge las muestras disponibles y anota la elección, el dato citado y el apoyo cuando conste. Marca como pendientes las intervenciones focales que no alcanzó a escuchar.",
+          "transition": "Al terminar las muestras breves, retomar el plan de clase en el punto previsto.",
+          "adaptations": []
+        }
+      ],
+      "language_feedback": [
+        {
+          "student_id": "LUCIA",
+          "condition": "Después del primer intento, si la elección y el dato se entienden por separado pero falta explicitar su vínculo.",
+          "pattern": "«because we can + activity» o «because it has + feature».",
+          "example": "I prefer the Science Museum because we can try experiments.",
+          "variation": "I prefer the City Park because it has a trail."
+        },
+        {
+          "student_id": "MATEO",
+          "condition": "Después del primer intento, si ya manifestó una búsqueda léxica y necesita ayuda para formular la petición o volver a su motivo. Si ya pide ayuda, basta el término que solicita y tiempo para continuar.",
+          "pattern": "«How do you say ___ in English?» y, para retomar el motivo si hace falta, «I choose ___ because ___.»",
+          "example": "How do you say «sendero» in English? I choose the City Park because we can walk on a trail.",
+          "variation": "How do you say «tiburón» in English? I choose the Aquarium because we can see sharks."
+        }
+      ],
+      "route_and_pending": "Borrador para que el docente apruebe o ajuste las prioridades y el plan compartido. En la próxima comprobación, buscar en Lucía el vínculo entre dato y razón y en Mateo el motivo inicial y la reanudación solo si hubo búsqueda. Registrar modelos, aclaraciones y muestras pendientes. Si se modifica una prioridad, regenerar el brief a partir de las decisiones efectivas y revalidar currículo, contenido y tiempos. Los temas siguientes quedan por confirmar por docente.",
+      "required_content": [
+        "places to visit",
+        "express preferences and give reasons"
+      ]
+    },
+    "language_progress_transitions": [
+      {
+        "item_id": "LUCIA:en:like_activity",
+        "student_id": "LUCIA",
+        "target_language": "English",
+        "construct_key": "like_activity",
+        "item": "I like + activity",
+        "item_type": "functional_pattern",
+        "communicative_function": "Expresar preferencia por una actividad.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "LUCIA:en:like_activity:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Primera evidencia registrada de selección de una actividad propia con el inicio «I like» ya modelado. La realización literal es «I like play guitar.»",
+          "evidence_ids": [
+            "HOBBY-001:1"
+          ],
+          "autonomy": "Actividad de autoría propia en respuesta a pregunta guiada, con inicio de frase previamente ofrecido.",
+          "consolidation_basis": "Una aparición guiada. Falta observar otra selección con apoyo conocido.",
+          "limitations": "La reformulación posterior de la construcción pertenece al docente. Queda abierto cómo formula otra preferencia."
+        }
+      },
+      {
+        "item_id": "LUCIA:en:play_guitar",
+        "student_id": "LUCIA",
+        "target_language": "English",
+        "construct_key": "play_guitar",
+        "item": "play guitar",
+        "item_type": "chunk",
+        "communicative_function": "Nombrar la actividad de tocar la guitarra.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "LUCIA:en:play_guitar:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Introduce la actividad en «I like play guitar.» y la retoma en el mismo intercambio mediante «I play».",
+          "evidence_ids": [
+            "HOBBY-001:1",
+            "HOBBY-001:2"
+          ],
+          "autonomy": "Elige la actividad ante una pregunta guiada. La reformulación del docente ocurre después de la primera mención.",
+          "consolidation_basis": "La primera mención y la reanudación pertenecen a la misma secuencia.",
+          "limitations": "La reanudación conserva el referente y omite «guitar». La muestra posterior con «playing the guitar» corresponde al turno docente."
+        }
+      },
+      {
+        "item_id": "LUCIA:en:because_reason",
+        "student_id": "LUCIA",
+        "target_language": "English",
+        "construct_key": "because_reason",
+        "item": "because + reason",
+        "item_type": "functional_pattern",
+        "communicative_function": "Introducir una razón para una elección.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "LUCIA:en:because_reason:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Usa el conector escuchado para introducir una razón propia que incluye cuándo toca y cómo dice sentirse.",
+          "evidence_ids": [
+            "HOBBY-001:2"
+          ],
+          "autonomy": "Razón propia solicitada mediante «Why?», con exposición previa al conector.",
+          "consolidation_basis": "Una justificación guiada en un único contexto.",
+          "limitations": "Queda abierta la selección del conector ante otra elección y en condiciones de apoyo comparables."
+        }
+      },
+      {
+        "item_id": "LUCIA:en:when_temporal_clause",
+        "student_id": "LUCIA",
+        "target_language": "English",
+        "construct_key": "when_temporal_clause",
+        "item": "when + clause",
+        "item_type": "functional_pattern",
+        "communicative_function": "Situar cuándo se realiza una actividad como parte de una explicación.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "LUCIA:en:when_temporal_clause:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Introduce «when I am sad» para situar la actividad en una circunstancia que aporta ella.",
+          "evidence_ids": [
+            "HOBBY-001:2"
+          ],
+          "autonomy": "La explicación se produce ante una repregunta. El docente había modelado la conexión causal, mientras que la circunstancia temporal procede de Lucía.",
+          "consolidation_basis": "Una sola realización en la explicación sobre la guitarra.",
+          "limitations": "Queda abierto si vuelve a formular una circunstancia temporal en otra tarea."
+        }
+      },
+      {
+        "item_id": "LUCIA:en:feel_better",
+        "student_id": "LUCIA",
+        "target_language": "English",
+        "construct_key": "feel_better",
+        "item": "feel better",
+        "item_type": "chunk",
+        "communicative_function": "Expresar un cambio favorable en cómo dice sentirse.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "LUCIA:en:feel_better:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Primera expresión registrada de este efecto. La realización observada es «I feel more better» y conserva la dificultad comparativa de la muestra.",
+          "evidence_ids": [
+            "HOBBY-001:2"
+          ],
+          "autonomy": "Efecto de autoría propia dentro de una razón guiada.",
+          "consolidation_basis": "Una aparición del recurso con una realización formal que requiere otra muestra.",
+          "limitations": "La etiqueta identifica la función del recurso. La cita documenta «more better» y no consta una segunda formulación."
+        }
+      },
+      {
+        "item_id": "MATEO:en:like_activity",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "like_activity",
+        "item": "I like + activity",
+        "item_type": "functional_pattern",
+        "communicative_function": "Expresar preferencia por una actividad.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "MATEO:en:like_activity:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "PENDING_NOT_ACQUIRED",
+          "state_detail": "El patrón aparece en la repetición literal de la oración docente. La elección posterior de los cómics se construye con otros recursos.",
+          "evidence_ids": [
+            "HOBBY-001:3",
+            "HOBBY-001:4",
+            "HOBBY-001:6"
+          ],
+          "autonomy": "Forma y significado de la oración inicial proceden del modelo docente.",
+          "consolidation_basis": "Repetición del ejemplo en un intercambio guiado.",
+          "limitations": "Queda abierta la selección propia de este patrón y la adhesión al significado de la oración inicial."
+        }
+      },
+      {
+        "item_id": "MATEO:en:relaxing",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "relaxing",
+        "item": "relaxing",
+        "item_type": "word",
+        "communicative_function": "Caracterizar una actividad como relajante para justificar una preferencia.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "MATEO:en:relaxing:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "PENDING_NOT_ACQUIRED",
+          "state_detail": "«relaxing» se registra dentro de la oración reproducida del docente.",
+          "evidence_ids": [
+            "HOBBY-001:3"
+          ],
+          "autonomy": "La palabra y el motivo de relajación proceden del docente.",
+          "consolidation_basis": "Una aparición en repetición literal.",
+          "limitations": "La secuencia deja abierto si Mateo entiende la cualidad o se la atribuye a la lectura."
+        }
+      },
+      {
+        "item_id": "MATEO:en:comics",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "comics",
+        "item": "comics",
+        "item_type": "word",
+        "communicative_function": "Especificar un tipo de lectura.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "MATEO:en:comics:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Nombra «Comics.» tras una pregunta abierta y retoma el mismo referente en su justificación. Se registra un solo evento para ambas menciones.",
+          "evidence_ids": [
+            "HOBBY-001:4",
+            "HOBBY-001:6"
+          ],
+          "autonomy": "Selecciona la palabra y el referente sin opciones ofrecidas en la pregunta.",
+          "consolidation_basis": "Dos menciones dentro del mismo intercambio.",
+          "limitations": "La exposición anterior a la fuente y la selección en otra situación quedan indeterminadas."
+        }
+      },
+      {
+        "item_id": "MATEO:en:request_lexical_equivalent",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "request_lexical_equivalent",
+        "item": "How do you say ...?",
+        "item_type": "communicative_strategy",
+        "communicative_function": "Solicitar un equivalente para continuar una explicación.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "MATEO:en:request_lexical_equivalent:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Inicia «Is... how do you say \"divertido\"?» durante una búsqueda y después vuelve a la explicación.",
+          "evidence_ids": [
+            "HOBBY-001:5",
+            "HOBBY-001:6"
+          ],
+          "autonomy": "Inicia y formula la petición sin apoyo pertinente observado. Para reanudar la explicación utiliza el equivalente del docente.",
+          "consolidation_basis": "Una petición observada y su continuación en la misma secuencia.",
+          "limitations": "Queda pendiente observar la estrategia ante otra necesidad léxica."
+        }
+      },
+      {
+        "item_id": "MATEO:en:fun",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "fun",
+        "item": "fun",
+        "item_type": "word",
+        "communicative_function": "Describir los cómics como divertidos para justificar la elección.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "MATEO:en:fun:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "NEGOTIATED",
+          "state_detail": "Mateo propone la cualidad mediante «divertido», solicita un equivalente e integra «fun» después de que el docente lo suministra.",
+          "evidence_ids": [
+            "HOBBY-001:5",
+            "HOBBY-001:6"
+          ],
+          "autonomy": "La cualidad y la iniciativa pertenecen a Mateo. La forma en inglés se suministra de inmediato.",
+          "consolidation_basis": "Una negociación léxica seguida de integración en el mismo intercambio.",
+          "limitations": "La recuperación posterior de «fun» sin ese apoyo queda pendiente."
+        }
+      },
+      {
+        "item_id": "MATEO:en:because_reason",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "because_reason",
+        "item": "because + reason",
+        "item_type": "functional_pattern",
+        "communicative_function": "Introducir una razón para una elección.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "MATEO:en:because_reason:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "La repetición inicial documenta exposición. Más tarde usa «because» para enlazar los cómics con motivos propios.",
+          "evidence_ids": [
+            "HOBBY-001:3",
+            "HOBBY-001:6"
+          ],
+          "autonomy": "Los motivos son propios. El conector ya se había oído y repetido, y «fun» se aporta justo antes de la justificación.",
+          "consolidation_basis": "Primera evidencia registrada con significado propio, en la secuencia donde circuló el modelo.",
+          "limitations": "Queda abierta la selección del conector en una elección nueva sin modelo inmediato."
+        }
+      },
+      {
+        "item_id": "MATEO:en:and_add_reason",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "and_add_reason",
+        "item": "and + additional reason",
+        "item_type": "functional_pattern",
+        "communicative_function": "Añadir un segundo motivo a una justificación.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "MATEO:en:and_add_reason:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Amplía «they are fun» con «and have pictures» para aportar otra razón sobre los cómics.",
+          "evidence_ids": [
+            "HOBBY-001:6"
+          ],
+          "autonomy": "Mateo añade el segundo motivo en un turno que ya incluye ayuda léxica para el primero.",
+          "consolidation_basis": "Una ampliación registrada al final de la secuencia.",
+          "limitations": "La fuente termina en ese turno y deja abierta la reutilización de la coordinación."
+        }
+      },
+      {
+        "item_id": "MATEO:en:have_pictures",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "have_pictures",
+        "item": "have pictures",
+        "item_type": "chunk",
+        "communicative_function": "Nombrar una característica visual de un tipo de lectura para justificar la elección.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "MATEO:en:have_pictures:HOBBY-001",
+          "session_id": "HOBBY-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Introduce «have pictures» como característica adicional de los cómics en su explicación.",
+          "evidence_ids": [
+            "HOBBY-001:6"
+          ],
+          "autonomy": "El detalle procede de Mateo. El apoyo léxico inmediato del docente se dirige a «fun».",
+          "consolidation_basis": "Una aparición del recurso dentro de una respuesta con apoyo localizado.",
+          "limitations": "Queda sin observar el uso de este recurso en otra descripción."
+        }
+      }
+    ]
+  },
+  "evidence_hash": "31e24b8c44957d48771e1b12cf32abdb34a2bc47f15f09fc78503afdfd3fb0ce",
+  "analysis_hash": "fdc885775c6dd2620a599df6ea8ad91f9fe7f33709bb4e2dc83fe3c2f8956afe",
+  "lp_snapshot": {
+    "records": [
+      {
+        "item_id": "LUCIA:en:like_activity",
+        "student_id": "LUCIA",
+        "target_language": "English",
+        "construct_key": "like_activity",
+        "item": "I like + activity",
+        "item_type": "functional_pattern",
+        "communicative_function": "Expresar preferencia por una actividad.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "LUCIA:en:like_activity:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Primera evidencia registrada de selección de una actividad propia con el inicio «I like» ya modelado. La realización literal es «I like play guitar.»",
+            "evidence_ids": [
+              "HOBBY-001:1"
+            ],
+            "autonomy": "Actividad de autoría propia en respuesta a pregunta guiada, con inicio de frase previamente ofrecido.",
+            "consolidation_basis": "Una aparición guiada. Falta observar otra selección con apoyo conocido.",
+            "limitations": "La reformulación posterior de la construcción pertenece al docente. Queda abierto cómo formula otra preferencia."
+          }
+        ]
+      },
+      {
+        "item_id": "LUCIA:en:play_guitar",
+        "student_id": "LUCIA",
+        "target_language": "English",
+        "construct_key": "play_guitar",
+        "item": "play guitar",
+        "item_type": "chunk",
+        "communicative_function": "Nombrar la actividad de tocar la guitarra.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "LUCIA:en:play_guitar:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Introduce la actividad en «I like play guitar.» y la retoma en el mismo intercambio mediante «I play».",
+            "evidence_ids": [
+              "HOBBY-001:1",
+              "HOBBY-001:2"
+            ],
+            "autonomy": "Elige la actividad ante una pregunta guiada. La reformulación del docente ocurre después de la primera mención.",
+            "consolidation_basis": "La primera mención y la reanudación pertenecen a la misma secuencia.",
+            "limitations": "La reanudación conserva el referente y omite «guitar». La muestra posterior con «playing the guitar» corresponde al turno docente."
+          }
+        ]
+      },
+      {
+        "item_id": "LUCIA:en:because_reason",
+        "student_id": "LUCIA",
+        "target_language": "English",
+        "construct_key": "because_reason",
+        "item": "because + reason",
+        "item_type": "functional_pattern",
+        "communicative_function": "Introducir una razón para una elección.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "LUCIA:en:because_reason:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Usa el conector escuchado para introducir una razón propia que incluye cuándo toca y cómo dice sentirse.",
+            "evidence_ids": [
+              "HOBBY-001:2"
+            ],
+            "autonomy": "Razón propia solicitada mediante «Why?», con exposición previa al conector.",
+            "consolidation_basis": "Una justificación guiada en un único contexto.",
+            "limitations": "Queda abierta la selección del conector ante otra elección y en condiciones de apoyo comparables."
+          }
+        ]
+      },
+      {
+        "item_id": "LUCIA:en:when_temporal_clause",
+        "student_id": "LUCIA",
+        "target_language": "English",
+        "construct_key": "when_temporal_clause",
+        "item": "when + clause",
+        "item_type": "functional_pattern",
+        "communicative_function": "Situar cuándo se realiza una actividad como parte de una explicación.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "LUCIA:en:when_temporal_clause:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Introduce «when I am sad» para situar la actividad en una circunstancia que aporta ella.",
+            "evidence_ids": [
+              "HOBBY-001:2"
+            ],
+            "autonomy": "La explicación se produce ante una repregunta. El docente había modelado la conexión causal, mientras que la circunstancia temporal procede de Lucía.",
+            "consolidation_basis": "Una sola realización en la explicación sobre la guitarra.",
+            "limitations": "Queda abierto si vuelve a formular una circunstancia temporal en otra tarea."
+          }
+        ]
+      },
+      {
+        "item_id": "LUCIA:en:feel_better",
+        "student_id": "LUCIA",
+        "target_language": "English",
+        "construct_key": "feel_better",
+        "item": "feel better",
+        "item_type": "chunk",
+        "communicative_function": "Expresar un cambio favorable en cómo dice sentirse.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "LUCIA:en:feel_better:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Primera expresión registrada de este efecto. La realización observada es «I feel more better» y conserva la dificultad comparativa de la muestra.",
+            "evidence_ids": [
+              "HOBBY-001:2"
+            ],
+            "autonomy": "Efecto de autoría propia dentro de una razón guiada.",
+            "consolidation_basis": "Una aparición del recurso con una realización formal que requiere otra muestra.",
+            "limitations": "La etiqueta identifica la función del recurso. La cita documenta «more better» y no consta una segunda formulación."
+          }
+        ]
+      },
+      {
+        "item_id": "MATEO:en:like_activity",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "like_activity",
+        "item": "I like + activity",
+        "item_type": "functional_pattern",
+        "communicative_function": "Expresar preferencia por una actividad.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "MATEO:en:like_activity:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "PENDING_NOT_ACQUIRED",
+            "state_detail": "El patrón aparece en la repetición literal de la oración docente. La elección posterior de los cómics se construye con otros recursos.",
+            "evidence_ids": [
+              "HOBBY-001:3",
+              "HOBBY-001:4",
+              "HOBBY-001:6"
+            ],
+            "autonomy": "Forma y significado de la oración inicial proceden del modelo docente.",
+            "consolidation_basis": "Repetición del ejemplo en un intercambio guiado.",
+            "limitations": "Queda abierta la selección propia de este patrón y la adhesión al significado de la oración inicial."
+          }
+        ]
+      },
+      {
+        "item_id": "MATEO:en:relaxing",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "relaxing",
+        "item": "relaxing",
+        "item_type": "word",
+        "communicative_function": "Caracterizar una actividad como relajante para justificar una preferencia.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "MATEO:en:relaxing:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "PENDING_NOT_ACQUIRED",
+            "state_detail": "«relaxing» se registra dentro de la oración reproducida del docente.",
+            "evidence_ids": [
+              "HOBBY-001:3"
+            ],
+            "autonomy": "La palabra y el motivo de relajación proceden del docente.",
+            "consolidation_basis": "Una aparición en repetición literal.",
+            "limitations": "La secuencia deja abierto si Mateo entiende la cualidad o se la atribuye a la lectura."
+          }
+        ]
+      },
+      {
+        "item_id": "MATEO:en:comics",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "comics",
+        "item": "comics",
+        "item_type": "word",
+        "communicative_function": "Especificar un tipo de lectura.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "MATEO:en:comics:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Nombra «Comics.» tras una pregunta abierta y retoma el mismo referente en su justificación. Se registra un solo evento para ambas menciones.",
+            "evidence_ids": [
+              "HOBBY-001:4",
+              "HOBBY-001:6"
+            ],
+            "autonomy": "Selecciona la palabra y el referente sin opciones ofrecidas en la pregunta.",
+            "consolidation_basis": "Dos menciones dentro del mismo intercambio.",
+            "limitations": "La exposición anterior a la fuente y la selección en otra situación quedan indeterminadas."
+          }
+        ]
+      },
+      {
+        "item_id": "MATEO:en:request_lexical_equivalent",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "request_lexical_equivalent",
+        "item": "How do you say ...?",
+        "item_type": "communicative_strategy",
+        "communicative_function": "Solicitar un equivalente para continuar una explicación.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "MATEO:en:request_lexical_equivalent:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Inicia «Is... how do you say \"divertido\"?» durante una búsqueda y después vuelve a la explicación.",
+            "evidence_ids": [
+              "HOBBY-001:5",
+              "HOBBY-001:6"
+            ],
+            "autonomy": "Inicia y formula la petición sin apoyo pertinente observado. Para reanudar la explicación utiliza el equivalente del docente.",
+            "consolidation_basis": "Una petición observada y su continuación en la misma secuencia.",
+            "limitations": "Queda pendiente observar la estrategia ante otra necesidad léxica."
+          }
+        ]
+      },
+      {
+        "item_id": "MATEO:en:fun",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "fun",
+        "item": "fun",
+        "item_type": "word",
+        "communicative_function": "Describir los cómics como divertidos para justificar la elección.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "MATEO:en:fun:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "NEGOTIATED",
+            "state_detail": "Mateo propone la cualidad mediante «divertido», solicita un equivalente e integra «fun» después de que el docente lo suministra.",
+            "evidence_ids": [
+              "HOBBY-001:5",
+              "HOBBY-001:6"
+            ],
+            "autonomy": "La cualidad y la iniciativa pertenecen a Mateo. La forma en inglés se suministra de inmediato.",
+            "consolidation_basis": "Una negociación léxica seguida de integración en el mismo intercambio.",
+            "limitations": "La recuperación posterior de «fun» sin ese apoyo queda pendiente."
+          }
+        ]
+      },
+      {
+        "item_id": "MATEO:en:because_reason",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "because_reason",
+        "item": "because + reason",
+        "item_type": "functional_pattern",
+        "communicative_function": "Introducir una razón para una elección.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "MATEO:en:because_reason:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "La repetición inicial documenta exposición. Más tarde usa «because» para enlazar los cómics con motivos propios.",
+            "evidence_ids": [
+              "HOBBY-001:3",
+              "HOBBY-001:6"
+            ],
+            "autonomy": "Los motivos son propios. El conector ya se había oído y repetido, y «fun» se aporta justo antes de la justificación.",
+            "consolidation_basis": "Primera evidencia registrada con significado propio, en la secuencia donde circuló el modelo.",
+            "limitations": "Queda abierta la selección del conector en una elección nueva sin modelo inmediato."
+          }
+        ]
+      },
+      {
+        "item_id": "MATEO:en:and_add_reason",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "and_add_reason",
+        "item": "and + additional reason",
+        "item_type": "functional_pattern",
+        "communicative_function": "Añadir un segundo motivo a una justificación.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "MATEO:en:and_add_reason:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Amplía «they are fun» con «and have pictures» para aportar otra razón sobre los cómics.",
+            "evidence_ids": [
+              "HOBBY-001:6"
+            ],
+            "autonomy": "Mateo añade el segundo motivo en un turno que ya incluye ayuda léxica para el primero.",
+            "consolidation_basis": "Una ampliación registrada al final de la secuencia.",
+            "limitations": "La fuente termina en ese turno y deja abierta la reutilización de la coordinación."
+          }
+        ]
+      },
+      {
+        "item_id": "MATEO:en:have_pictures",
+        "student_id": "MATEO",
+        "target_language": "English",
+        "construct_key": "have_pictures",
+        "item": "have pictures",
+        "item_type": "chunk",
+        "communicative_function": "Nombrar una característica visual de un tipo de lectura para justificar la elección.",
+        "first_session_id": "HOBBY-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "MATEO:en:have_pictures:HOBBY-001",
+            "session_id": "HOBBY-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Introduce «have pictures» como característica adicional de los cómics en su explicación.",
+            "evidence_ids": [
+              "HOBBY-001:6"
+            ],
+            "autonomy": "El detalle procede de Mateo. El apoyo léxico inmediato del docente se dirige a «fun».",
+            "consolidation_basis": "Una aparición del recurso dentro de una respuesta con apoyo localizado.",
+            "limitations": "Queda sin observar el uso de este recurso en otra descripción."
+          }
+        ]
+      }
+    ]
+  },
+  "gate_results": {
+    "E": {
+      "ok": true,
+      "errors": []
+    },
+    "D": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "events": [
+    {
+      "step": "llm_E",
+      "ok": true,
+      "latency_ms": 66231,
+      "model": "codex-cli:default",
+      "tokens": {
+        "total_tokens": 26451
+      },
+      "detail": "response_id=null",
+      "at": "2026-11-28T06:30:01.670Z"
+    },
+    {
+      "step": "gate_E",
+      "ok": true,
+      "detail": "PASS",
+      "at": "2026-11-28T06:30:01.673Z"
+    },
+    {
+      "step": "freeze_E",
+      "ok": true,
+      "detail": "evidence_hash=31e24b8c44957d48… (E congelada antes de D)",
+      "at": "2026-11-28T06:30:01.675Z"
+    },
+    {
+      "step": "history_snapshot",
+      "ok": true,
+      "detail": "no_prior_history · 0 sesiones · 0 constructos LP · procedencia seed_fixture_no_match",
+      "at": "2026-11-28T06:30:01.675Z"
+    },
+    {
+      "step": "llm_D",
+      "ok": true,
+      "latency_ms": 275579,
+      "model": "codex-cli:default",
+      "tokens": {
+        "total_tokens": 46381
+      },
+      "detail": "response_id=null",
+      "at": "2026-11-28T06:34:37.262Z"
+    },
+    {
+      "step": "gate_D",
+      "ok": true,
+      "detail": "PASS",
+      "at": "2026-11-28T06:34:37.264Z"
+    },
+    {
+      "step": "verify_and_mark_ready",
+      "at": "2026-11-28T06:34:37.271Z",
+      "ok": true,
+      "detail": "readback de disco: hashes y conteos coinciden"
+    }
+  ],
+  "error": null,
+  "readback": {
+    "verified_at": "2026-11-28T06:34:37.271Z",
+    "evidence_hash": "31e24b8c44957d48771e1b12cf32abdb34a2bc47f15f09fc78503afdfd3fb0ce",
+    "analysis_hash": "fdc885775c6dd2620a599df6ea8ad91f9fe7f33709bb4e2dc83fe3c2f8956afe",
+    "students": 2,
+    "evidences": 6
+  },
+  "review": {
+    "status": "pending_review",
+    "versions": [],
+    "readback": null
+  }
+}

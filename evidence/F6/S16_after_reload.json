@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "approved_verified",
+  "versions": [
+   {
+    "run_id": "run-2026-11-28-f6872949",
+    "base_version": 13,
+    "teacher_id": "TEACHER_DEMO",
+    "student_reviews": [
+     {
+      "student_id": "STUDENT_A",
+      "action": "approve",
+      "effective_priority": "Obtener una razón propia para una actividad de fin de semana y ayudar a expresarla en inglés con el apoyo mínimo que conserve esa razón.",
+      "rationale": "Aprobado tal cual por el docente."
+     },
+     {
+      "student_id": "STUDENT_B",
+      "action": "approve",
+      "effective_priority": "Ampliar la razón propia al contrastar dos actividades de fin de semana viables y explicar qué diferencia pesa en la elección.",
+      "rationale": "Aprobado tal cual por el docente."
+     }
+    ],
+    "group_action": "approve",
+    "group_curriculum_theme": "Weekend activities and making plans",
+    "group_curriculum_objective": "Express and justify preferences when planning a weekend",
+    "teacher_note": "",
+    "review_version": 1,
+    "saved_at": "2026-11-28T06:29:14.196Z"
+   }
+  ],
+  "readback": {
+   "verified_at": "2026-11-28T06:29:14.198Z",
+   "review_hash": "89dcf3735803492cf47bc8cb991ce4726168bb90292e99e327859d60a9cdb71e"
+  }
+ },
+ "version": 15,
+ "status": "ready"
+}

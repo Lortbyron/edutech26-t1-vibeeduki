@@ -10,8 +10,8 @@ Ruta elegida: **lean primero** (una app Next.js 16, orquestación en servidor = 
 | F3 Proveedor LLM | ✅ ejecutado con Codex CLI | Interruptor `LLM_PROVIDER=openai|codex`. Run real `evidence/F3/run-2026-11-28-f6872949/run.json`: E 61 s (26k tok) gate PASS, D 250 s (48k tok) gate PASS a la primera, readback OK → ready. Ruta OpenAI API aún sin clave. |
 | F4 Orquestación | 🟡 plan B en servidor | `src/server/orchestrator.ts` (E→gateE→historia→D→gateD→commit→readback). Probado: sin clave → `failed MODEL_NOT_CONFIGURED`; doble submit → mismo run. n8n pendiente. |
 | F5 UI | ✅ hecho | `/` entrada (pegar/subir, roles, currículo, historia), `/runs/[id]` Comprender/Decidir/Implementar/Trazas + Evidence Explorer; `/runs/example` con banda "Ejemplo manual". |
-| F6 Revisión | 🟡 recorte | Aprobar/rechazar con readback. Ajuste + regeneración 02b especificado, no ejecutado. |
-| F7 Evals | ⏳ pendiente | |
+| F6 Revisión | 🟡 recorte | S16 ✅ en UI: aprobar → `approved_verified` tras readback, persiste al recargar; base_version vieja → 409 (`evidence/F6/`). Ajuste + regeneración 02b especificado, no ejecutado. |
+| F7 Evals | 🟡 parcial | Runs reales (Codex), los dos `ready` a la primera: S06 sin historial → `no_prior_history`, 0 refs históricas, sin decisión previa (`evidence/F7/S06_no_history/`); transcripción nueva HOBBY-001 (otros alumnos, currículo 50/12 min) → currículo respetado, fases 2/4/4/2 (`evidence/F7/custom_HOBBY-001/`, entrada en `evidence/custom_input_HOBBY-001.json`). Revisión semántica humana pendiente. |
 | F8 Demo | ⏳ pendiente | |
 
 Pruebas S01–S23: run real A/B existe (Codex); revisión semántica de Luis S01–S05 pendiente. Duda a revisar: A `followup_status=observed_different` frente a decisión HIST-A-002.

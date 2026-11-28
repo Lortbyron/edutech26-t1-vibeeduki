@@ -543,7 +543,9 @@ function Review({ run, validated, onDone }: any) {
           {status === "approved_verified" ? "Aprobado y verificado" : status === "rejected" ? "Rechazado" : "Pendiente de revisión"}
         </span>
       </div>
-      {validated ? (
+      {status === "approved_verified" ? (
+        <p className="mt-3 text-sm text-ok">Plan y prioridades aprobados por el docente; versión guardada y releída {run.review.readback?.verified_at ? `(${new Date(run.review.readback.verified_at).toLocaleString()})` : ""}.</p>
+      ) : validated ? (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Nota del docente (opcional)" className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm" />
           <button disabled={busy} onClick={() => send("approve")} className="rounded-full bg-ok px-4 py-2 text-sm text-white disabled:opacity-50">Aprobar plan y prioridades</button>

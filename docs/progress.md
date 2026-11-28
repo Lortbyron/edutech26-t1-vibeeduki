@@ -28,6 +28,6 @@ Pruebas S01–S23: run real A/B existe (Codex); revisión semántica de Luis S01
 | Formulario para el profesor (3 pasos) | ✅ | `src/app/nueva/page.tsx` |
 | Landing (problema, titular, regla de apoyos) | ✅ | otra sesión, commit 735ed22 |
 | Clasificación de apoyos | ✅ código / ⏳ sin re-ejecutar | ADR-007 + `SUPPORT_NOTE` en orquestador |
-| P0 Análisis en vivo publicado | 🟡 código listo | OpenRouter + Supabase; falta tabla, claves y modelo |
+| P0 Análisis en vivo publicado | 🟡 código listo · tablas creadas | Supabase `demoShimi` (fchobesvcozfdiuwxbmo): `shimi_runs`/`shimi_idem` con RLS sin políticas, anon/authenticated sin privilegios (verificado). Falta service role key, clave y modelo OpenRouter |
 | n8n | ⏳ solo si el concurso lo exige | |
 

@@ -15,4 +15,5 @@ create table if not exists public.shimi_idem (
 );
 alter table public.shimi_runs enable row level security;
 alter table public.shimi_idem enable row level security;
+create index if not exists shimi_idem_run_id_idx on public.shimi_idem(run_id);
 revoke all on public.shimi_runs, public.shimi_idem from anon, authenticated;

@@ -125,3 +125,11 @@ body {
   [data-reveal] { opacity: 1; transform: rotate(var(--r, 0deg)); transition: none; }
   [data-draw] path { stroke-dashoffset: 0; transition: none; }
 }
+
+/* Impresión / PDF (pitch): todo visible y con sus colores, sin animaciones. */
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  [data-reveal] { opacity: 1 !important; transform: rotate(var(--r, 0deg)) !important; transition: none !important; }
+  [data-draw] path { stroke-dashoffset: 0 !important; transition: none !important; }
+  .marquee, .wobble, .drop-in, .shimi-float, .shimi-pop { animation: none !important; }
+}

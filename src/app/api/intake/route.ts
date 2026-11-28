@@ -1,29 +1,21 @@
 // Intake for automations (n8n): plain-text transcript in, run out. Same parser, gates and engine as the form.
 // Protected with a shared secret (x-shimi-secret) so nobody else can spend model credits.
 import { after } from "next/server";
-import { timingSafeEqual } from "node:crypto";
 import { assembleInput } from "@/server/assemble";
 import { runAnalysis } from "@/server/orchestrator";
+import { continueDOptions, hasSecret } from "@/server/continue";
 import { canonical, createRun, sha256 } from "@/server/store";
 import { guessRole, parseTranscript } from "@/lib/transcript";
 import { detectLanguage } from "@/lib/language";
 
 export const maxDuration = 300;
 
-function authorized(req: Request) {
-  const expected = process.env.SHIMI_INTAKE_SECRET;
-  const got = req.headers.get("x-shimi-secret") ?? "";
-  if (!expected) return false;
-  const a = Buffer.from(expected);
-  const b = Buffer.from(got);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
 
 const lines = (x: unknown) => String(x ?? "").split(/\r?\n|;/).map((s) => s.trim()).filter(Boolean);
 
 export async function POST(req: Request) {
   if (!process.env.SHIMI_INTAKE_SECRET) return Response.json({ error: "INTAKE_DISABLED" }, { status: 503 });
-  if (!authorized(req)) return Response.json({ error: "UNAUTHORIZED" }, { status: 401 });
+  if (!hasSecret(req)) return Response.json({ error: "UNAUTHORIZED" }, { status: 401 });
   const b = await req.json().catch(() => null);
   if (!b?.transcript) return Response.json({ error: "MISSING_TRANSCRIPT" }, { status: 400 });
 
@@ -60,7 +52,7 @@ export async function POST(req: Request) {
   }
   const key = sha256(canonical(input));
   const { run, created } = await createRun(input, key, provenance);
-  if (created) after(() => runAnalysis(run.run_id));
+  if (created) after(() => runAnalysis(run.run_id, continueDOptions(req, run.run_id)));
   const origin = new URL(req.url).origin;
   return Response.json(
     { run_id: run.run_id, status: run.status, created, language, view_url: `${origin}/runs/${run.run_id}?vista=ruta`, summary_url: `${origin}/api/runs/${run.run_id}/summary` },

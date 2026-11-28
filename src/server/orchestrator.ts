@@ -85,7 +85,7 @@ async function proposeWithGate(runId: string, kind: "E" | "D", call: (feedback: 
   return { ...last!, attempts: REPAIR_ATTEMPTS + 1 };
 }
 
-export async function runAnalysis(runId: string) {
+export async function runAnalysis(runId: string, opts?: { continueD?: () => Promise<void> }) {
   const run = await getRun(runId);
   if (!run) return;
   try {
@@ -123,7 +123,25 @@ export async function runAnalysis(runId: string) {
       ok: true,
       detail: `${inp.history.history_status} · ${inp.history.sessions.length} sesiones · ${inp.history.language_progress.length} constructos LP · procedencia ${run.history_provenance}`,
     });
+    // On Vercel Hobby a function lives at most 300 s: hand phase D to a fresh invocation.
+    if (opts?.continueD) {
+      await opts.continueD();
+      return;
+    }
+    await runPhaseD(runId);
+  } catch (err) {
+    const code = err instanceof ModelError ? err.code : "PIPELINE_ERROR";
+    await markFailed(runId, code, err instanceof Error ? err.message : String(err));
+  }
+}
 
+/** Phase D on a run whose E is already frozen and gated (same run, same checks). */
+export async function runPhaseD(runId: string) {
+  const run = await getRun(runId);
+  if (!run || run.status !== "running" || !run.E || !run.gate_results.E?.ok || run.D) return;
+  const inp = run.input;
+  const frozenE = run.E;
+  try {
     // ---- Phase D ----
     const dInstr = [contractText("02_prompt_decision.txt"), "\nRULEBOOK v0.6 COMPLETO:\n", contractText("00_rulebook.md"), D_SERVER_NOTES(inp)].join("\n");
     const dInput = [

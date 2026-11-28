@@ -42,6 +42,8 @@ export type Run = {
   events: RunEvent[];
   error: { code: string; detail: string } | null;
   readback: { verified_at: string; evidence_hash: string; analysis_hash: string; students: number; evidences: number } | null;
+  /** Live progress while a model is writing (informative only; never a result). */
+  progress?: { phase: string; section: string; sections_done: string[]; chars: number; expected_chars: number; started_at: string; updated_at: string } | null;
   review: {
     status: "pending_review" | "approved_verified" | "rejected";
     versions: any[];

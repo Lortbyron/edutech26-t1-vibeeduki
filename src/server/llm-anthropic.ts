@@ -15,9 +15,9 @@ export async function callAnthropic(opts: StructuredOpts): Promise<LlmCall> {
   const effort = (process.env.ANTHROPIC_EFFORT || "medium") as "low" | "medium" | "high" | "xhigh" | "max";
   const t0 = Date.now();
   const strictSchema = toStrict(opts.schema, ANTHROPIC_EXTRA_STRIPPED);
-  const request = (constrained: boolean) =>
-    client!.beta.messages
-      .stream({
+  const request = (constrained: boolean) => {
+    let soFar = "";
+    const st = client!.beta.messages.stream({
         model,
         max_tokens: opts.maxOutputTokens ?? 64000,
         betas: ["server-side-fallback-2026-07-01"],
@@ -27,8 +27,15 @@ export async function callAnthropic(opts: StructuredOpts): Promise<LlmCall> {
           : `${opts.instructions}\n\nFORMATO DE SALIDA: responde únicamente con un objeto JSON válido (sin texto ni bloques de código alrededor) que cumpla exactamente este JSON Schema:\n${JSON.stringify(strictSchema)}`,
         messages: [{ role: "user", content: opts.input }],
         output_config: constrained ? { effort, format: { type: "json_schema", schema: strictSchema } } : { effort },
-      })
-      .finalMessage();
+      });
+    if (opts.onText) {
+      st.on("text", (delta: string) => {
+        soFar += delta;
+        opts.onText!(soFar);
+      });
+    }
+    return st.finalMessage();
+  };
   let msg;
   let mode = "json_schema estricto";
   try {

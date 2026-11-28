@@ -10,7 +10,7 @@ import POLICY from "../../../../contract/v0.6/16_pedagogical_policy.json";
 
 const RUN_STATUS: Record<string, { label: string; cls: string; note: string }> = {
   queued: { label: "En cola", cls: "bg-pill text-ink", note: "El run está creado; el análisis empezará en segundos." },
-  running: { label: "Analizando…", cls: "bg-miel text-warn", note: "Fase E (evidencia) y luego fase D (decisión). Puede tardar 1–3 min." },
+  running: { label: "Analizando…", cls: "bg-miel text-warn", note: "Leyendo la clase y escribiendo el análisis. Suele tardar 3–4 min." },
   ready: { label: "Listo · verificado", cls: "bg-ok-soft text-ok", note: "E y D pasaron los gates y se releyeron del almacenamiento antes de marcar listo." },
   needs_review: { label: "Requiere revisión", cls: "bg-warn-soft text-warn", note: "La propuesta del modelo no pasó los gates deterministas. Se muestra marcada como NO validada." },
   failed: { label: "Falló", cls: "bg-bad-soft text-bad", note: "Error real del modelo o del servidor. No se sustituye por ningún ejemplo." },
@@ -141,7 +141,7 @@ export default function RunView({ id, vista }: { id: string; vista?: string }) {
         </div>
       </div>
 
-      {["queued", "running"].includes(run.status) && <Progress events={run.events} />}
+      {["queued", "running"].includes(run.status) && <Progress run={run} />}
       {run.status === "failed" && (
         <div className="mt-6 rounded-xl border border-bad/30 bg-bad-soft p-4 text-sm text-bad">
           <b>{run.error?.code}</b> — {run.error?.detail}
@@ -231,30 +231,79 @@ function buildIndex(run: any): Map<string, EvRef> {
   return m;
 }
 
-function Progress({ events }: { events: any[] }) {
-  const steps = [
-    ["llm_E", "Fase E · reconstruir evidencia (solo clase actual)"],
-    ["gate_E", "Gate E · citas literales, hablante, cobertura"],
-    ["history_snapshot", "Memoria · historial verificado / sembrado"],
-    ["llm_D", "Fase D · perfil, decisión y plan de grupo"],
-    ["gate_D", "Gate D · referencias, currículo, tiempos, LP"],
-    ["verify_and_mark_ready", "Guardar y releer (readback)"],
+function Elapsed({ since }: { since?: string }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  if (!since) return null;
+  const sec = Math.max(0, Math.round((now - new Date(since).getTime()) / 1000));
+  return <span className="font-mono text-xs text-muted">{Math.floor(sec / 60)}:{String(sec % 60).padStart(2, "0")}</span>;
+}
+
+function Progress({ run }: { run: any }) {
+  const events: any[] = run.events ?? [];
+  const steps: [string, string, "E" | "D" | null][] = [
+    ["llm_E", "Leyendo tu clase: quién dijo qué y con qué apoyo", "E"],
+    ["gate_E", "Comprobando citas literales y autoría", null],
+    ["history_snapshot", "Consultando la memoria de clases anteriores", null],
+    ["llm_D", "Escribiendo el perfil, la decisión y el plan de grupo", "D"],
+    ["gate_D", "Comprobando referencias, currículo y tiempos", null],
+    ["verify_and_mark_ready", "Guardando y releyendo antes de marcarlo listo", null],
   ];
+  const lastOf = (k: string) => [...events].reverse().find((e) => e.step.startsWith(k));
+  const currentIdx = steps.findIndex(([k]) => !lastOf(k));
+  const regen = events.some((e) => /^gate_[ED]$/.test(e.step) && !e.ok);
+  const prevAt = events.length ? events[events.length - 1].at : run.created_at;
+  const pr = run.progress;
   return (
-    <ol className="mt-6 space-y-2 rounded-2xl border border-line bg-card p-5">
-      <li className="mb-2 flex items-center gap-3"><Shimi pose="pensando" size={56} /><span className="font-display text-2xl font-bold">Shimi está pensando…</span></li>
-      {steps.map(([k, label]) => {
-        const ev = [...(events ?? [])].reverse().find((e) => e.step.startsWith(k));
-        return (
-          <li key={k} className="flex items-center gap-3 text-sm">
-            <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${ev ? (ev.ok ? "bg-ok text-crema" : "bg-warn text-crema") : "border border-line text-muted"}`}>{ev ? (ev.ok ? "✓" : "!") : "·"}</span>
-            <span className={ev ? "" : "text-muted"}>{label}</span>
-            {ev?.latency_ms ? <span className="text-xs text-muted">{(ev.latency_ms / 1000).toFixed(1)} s</span> : null}
-            {ev && !ev.ok && <span className="text-xs text-warn">{ev.detail}</span>}
-          </li>
-        );
-      })}
-    </ol>
+    <div className="mt-6 rounded-2xl border border-line bg-card p-5">
+      <div className="mb-3 flex items-center gap-3">
+        <Shimi pose="pensando" size={56} />
+        <div>
+          <p className="font-display text-2xl font-bold leading-none">Shimi está preparando tu clase…</p>
+          <p className="mt-1 text-xs text-muted">Suele tardar 3–4 minutos: la mayor parte es escribir el análisis con sus evidencias.</p>
+        </div>
+      </div>
+      <ol className="space-y-2">
+        {steps.map(([k, label, phase], i) => {
+          const ev = lastOf(k);
+          const active = i === currentIdx && run.status === "running";
+          const live = active && phase && pr?.phase === phase ? pr : null;
+          const pct = live ? Math.min(95, Math.round((live.chars / live.expected_chars) * 100)) : 0;
+          return (
+            <li key={k} className={`rounded-xl px-3 py-2 ${active ? "bg-polvo/50" : ""}`}>
+              <div className="flex items-center gap-3 text-sm">
+                <span className={`flex h-6 w-6 flex-none items-center justify-center rounded-full text-xs ${ev ? (ev.ok ? "bg-ok text-crema" : "bg-warn text-crema") : active ? "animate-pulse bg-ink text-crema" : "border border-line text-muted"}`}>{ev ? (ev.ok ? "✓" : "!") : active ? "…" : "·"}</span>
+                <span className={ev || active ? "font-semibold" : "text-muted"}>{label}{active && regen && phase ? " (segundo intento, corrigiendo)" : ""}</span>
+                <span className="ml-auto">
+                  {ev?.latency_ms ? <span className="text-xs text-muted">{(ev.latency_ms / 1000).toFixed(0)} s</span> : active ? <Elapsed since={prevAt} /> : null}
+                </span>
+              </div>
+              {live && live.chars === 0 && (
+                <p className="mt-2 animate-pulse pl-9 text-sm">Pensando antes de escribir: relaciona la evidencia con la memoria y el currículo…</p>
+              )}
+              {live && live.chars > 0 && (
+                <div className="mt-2 pl-9">
+                  <p className="text-sm">Ahora: <b>{live.section}</b></p>
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-line" aria-label="avance aproximado">
+                    <div className="h-full rounded-full bg-ink transition-all duration-700" style={{ width: `${pct}%` }} />
+                  </div>
+                  <p className="mt-1 text-[11px] text-muted">Avance aproximado · {Math.round(live.chars / 1000)} mil caracteres escritos</p>
+                  {live.sections_done.length > 0 && (
+                    <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                      {live.sections_done.map((x: string) => <li key={x} className="rounded-full bg-ok-soft px-2 py-0.5 text-[11px] font-bold text-ok">✓ {x}</li>)}
+                    </ul>
+                  )}
+                </div>
+              )}
+              {ev && !ev.ok && <p className="mt-1 pl-9 text-xs text-warn">{ev.detail}</p>}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 

@@ -47,6 +47,8 @@ export type StructuredOpts = {
   instructions: string;
   input: string;
   maxOutputTokens?: number;
+  /** Called with the text generated so far (streaming providers only). Used for live progress, never for results. */
+  onText?: (soFar: string) => void;
 };
 
 /** Provider switch (LLM_PROVIDER). Every provider returns raw JSON; the gates validate it afterwards. */

@@ -6,6 +6,7 @@ import { gateD, gateE, mergeLanguageProgress, type GateResult } from "@/contract
 import { SCHEMAS } from "@/contract/schemas";
 import { contractText, rulebookSections } from "./contract";
 import { callStructured, ModelError, modelId } from "./llm";
+import { progressReporter } from "./progress";
 import { appendEvent, commitAnalysis, getRun, markFailed, mutateRun, sha256, transitionRun, verifyAndMarkReady } from "./store";
 
 const REPAIR_ATTEMPTS = Number(process.env.GATE_REPAIR_ATTEMPTS ?? "1");
@@ -102,7 +103,7 @@ export async function runAnalysis(runId: string) {
     const e = await proposeWithGate(
       runId,
       "E",
-      (fb) => callStructured({ name: "shimi_evidence_v06", schema: SCHEMAS.E, instructions: eInstr + fb, input: dataBlock("CURRENT_SOURCE", inp.current) }),
+      (fb) => callStructured({ name: "shimi_evidence_v06", schema: SCHEMAS.E, instructions: eInstr + fb, input: dataBlock("CURRENT_SOURCE", inp.current), onText: progressReporter(runId, "E") }),
       (out) => gateE(inp, out),
     );
     await mutateRun(runId, (r) => {
@@ -134,12 +135,13 @@ export async function runAnalysis(runId: string) {
     const d = await proposeWithGate(
       runId,
       "D",
-      (fb) => callStructured({ name: "shimi_decision_v06", schema: SCHEMAS.D, instructions: dInstr + fb, input: dInput, maxOutputTokens: 64000 }),
+      (fb) => callStructured({ name: "shimi_decision_v06", schema: SCHEMAS.D, instructions: dInstr + fb, input: dInput, maxOutputTokens: 64000, onText: progressReporter(runId, "D") }),
       (out) => gateD(inp, frozenE, out),
     );
     await mutateRun(runId, (r) => {
       r.gate_results.D = d.g;
       r.D = d.out;
+      r.progress = null;
     });
     if (!d.g.ok) {
       await transitionRun(runId, "running", "needs_review");

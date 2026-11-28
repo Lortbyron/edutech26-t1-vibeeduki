@@ -2,7 +2,7 @@
 // Teacher review (schema 10). Lean scope (spec F6 recorte): approve as-is → approved_verified after readback;
 // reject → rejected; adjust → stays pending_review (Brief regeneration 02b is specified, not executed yet).
 import { validateSchema } from "@/contract/schemas";
-import { commitReview, getRun } from "@/server/store";
+import { commitReview, getArchivedRun, getRun } from "@/server/store";
 
 export async function POST(req: Request, ctx: RouteContext<"/api/runs/[id]/review">) {
   const { id } = await ctx.params;
@@ -10,7 +10,10 @@ export async function POST(req: Request, ctx: RouteContext<"/api/runs/[id]/revie
   const errors = validateSchema("review", review);
   if (errors.length) return Response.json({ error: "REVIEW_INVALID", errors }, { status: 400 });
   const run = await getRun(id);
-  if (!run) return Response.json({ error: "NOT_FOUND" }, { status: 404 });
+  if (!run) {
+    if (await getArchivedRun(id)) return Response.json({ error: "ARCHIVED_READ_ONLY" }, { status: 403 });
+    return Response.json({ error: "NOT_FOUND" }, { status: 404 });
+  }
   if (review.run_id !== id) return Response.json({ error: "RUN_MISMATCH" }, { status: 400 });
   const students = new Set((run.D?.students ?? []).map((s: any) => s.student_id));
   const reviewed = new Set(review.student_reviews.map((s: any) => s.student_id));

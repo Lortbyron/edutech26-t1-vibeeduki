@@ -1,0 +1,10 @@
+.env*
+!.env.example
+.data
+.venv
+.next
+node_modules
+evidence
+shimimini
+Sitio web Shimi con movimiento
+*.pdf

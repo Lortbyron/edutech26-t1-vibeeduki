@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { AppShell, NavItem, Shimi, type Pose } from "@/components/Shimi";
@@ -163,6 +163,8 @@ export default function Home() {
         </div>
       </header>
 
+      <PreviousRuns />
+
       <section className="mt-6 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
         <Card id="transcripcion">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -266,5 +268,44 @@ function Field({ label, wide, children }: { label: string; wide?: boolean; child
       <span className="text-xs font-bold tracking-wide">{label}</span>
       {children}
     </label>
+  );
+}
+
+type ArchivedRun = { run_id: string; session_id: string; objective: string; students: string[]; next_theme: string; history_status: string; status: string; review_status: string; model: string | null };
+
+function PreviousRuns() {
+  const [data, setData] = useState<{ archived: ArchivedRun[]; live_analysis: boolean } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/runs", { cache: "no-store" }).then((r) => r.json()).then((j) => alive && setData(j)).catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (!data || !data.archived.length) return null;
+  return (
+    <section className="mt-6">
+      <Card id="ejecuciones">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-display text-[24px] font-bold leading-none">Ejecuciones previas reales</h2>
+          <span className="text-xs text-muted">Solo lectura · ejecutadas antes con IA real, no son análisis nuevos</span>
+        </div>
+        {!data.live_analysis && (
+          <p className="mt-2 rounded-lg bg-crema p-2 text-sm">En esta versión publicada el análisis en vivo está desactivado (no hay proveedor de IA configurado). Puedes revisar estas ejecuciones reales y el formulario; al pulsar «Analizar» el run terminará en <b>failed</b> de forma visible.</p>
+        )}
+        <ul className="mt-3 grid gap-2 md:grid-cols-3">
+          {data.archived.map((r) => (
+            <li key={r.run_id}>
+              <Link href={`/runs/${r.run_id}`} className="block h-full rounded-xl border border-line p-3 text-sm hover:border-ink">
+                <p className="font-bold">{r.session_id} · {r.students.join(" / ")}</p>
+                <p className="text-muted">{r.objective}</p>
+                <p className="mt-1 text-xs">Próxima clase: {r.next_theme}</p>
+                <p className="mt-1 text-xs text-muted">Historial: {r.history_status} · {r.status}{r.review_status === "approved_verified" ? " · aprobado por docente" : ""}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </section>
   );
 }

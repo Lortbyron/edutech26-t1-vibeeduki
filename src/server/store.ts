@@ -87,6 +87,40 @@ export async function getRun(id: string): Promise<Run | null> {
   }
 }
 
+// Read-only copies of real runs executed earlier (demo-runs/). Shown labelled as previous executions,
+// never as a new run, and never writable (review is disabled on them).
+const ARCHIVE = path.join(process.cwd(), "demo-runs");
+export async function getArchivedRun(id: string): Promise<Run | null> {
+  try {
+    return JSON.parse(await readFile(path.join(ARCHIVE, `${id.replace(/[^a-zA-Z0-9-]/g, "")}.json`), "utf8")) as Run;
+  } catch {
+    return null;
+  }
+}
+export async function listArchivedRuns() {
+  const { readdir } = await import("node:fs/promises");
+  let files: string[] = [];
+  try {
+    files = (await readdir(ARCHIVE)).filter((f) => f.endsWith(".json"));
+  } catch {}
+  const runs = await Promise.all(files.map((f) => getArchivedRun(f.replace(/\.json$/, ""))));
+  return runs
+    .filter((r): r is Run => !!r)
+    .map((r) => ({
+      run_id: r.run_id,
+      session_id: r.input.current.session_id,
+      objective: r.input.current.objective,
+      students: r.input.current.participants.filter((p: any) => p.role === "student").map((p: any) => p.id),
+      next_theme: r.input.next_curriculum.theme,
+      history_status: r.input.history.history_status,
+      status: r.status,
+      review_status: r.review.status,
+      model: r.model,
+      created_at: r.created_at,
+    }))
+    .sort((a, b) => a.created_at.localeCompare(b.created_at));
+}
+
 async function save(run: Run) {
   run.updated_at = new Date().toISOString();
   await writeAtomic(runFile(run.run_id), JSON.stringify(run, null, 2));

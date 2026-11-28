@@ -99,6 +99,11 @@ export default function RunView({ id }: { id: string }) {
           EJEMPLO MANUAL · NO ES UNA EJECUCIÓN DE IA — datos escritos a mano del paquete v0.6 (07/08_NOT_EXECUTED)
         </div>
       )}
+      {run.archived && (
+        <div className="sticky top-0 z-30 -mx-4 mb-4 bg-sky-900 px-4 py-2 text-center text-sm text-sky-50 sm:-mx-6">
+          EJECUCIÓN PREVIA REAL · SOLO LECTURA — ejecutada el {new Date(run.created_at).toLocaleString()} con {run.model}; no es un análisis nuevo
+        </div>
+      )}
       {run.executed && run.status === "needs_review" && (
         <div className="sticky top-0 z-30 -mx-4 -mt-5 mb-5 bg-warn px-4 py-2 text-center text-sm font-semibold text-crema sm:-mx-8 sm:-mt-7">
           PROPUESTA NO VALIDADA — no pasó los gates; revisar antes de usar
@@ -138,7 +143,7 @@ export default function RunView({ id }: { id: string }) {
             {tab === "Implementar" && <Implementar D={D} color={color} openEv={setOpen} />}
             {tab === "Trazas" && <Trazas run={run} />}
           </div>
-          {run.executed && <Review run={run} validated={validated} onDone={load} />}
+          {run.executed && <Review run={run} validated={validated && !run.archived} onDone={load} />}
         </>
       )}
       {!D && run.E && run.status === "needs_review" && <div className="mt-6"><Trazas run={run} /></div>}
@@ -574,7 +579,7 @@ function Review({ run, validated, onDone }: any) {
           <button disabled={busy} onClick={() => send("reject")} className="btn-2 border-bad text-bad">Rechazar</button>
         </div>
       ) : (
-        <p className="mt-3 text-sm text-warn">No se puede aprobar: la propuesta no está validada (estado {run.status}).</p>
+        <p className="mt-3 text-sm text-warn">{run.archived ? "Ejecución previa en solo lectura: la revisión no se puede modificar desde esta copia." : `No se puede aprobar: la propuesta no está validada (estado ${run.status}).`}</p>
       )}
       {msg && <p className="mt-2 text-sm">{msg}</p>}
       <p className="mt-2 text-xs text-muted">Ajustar una prioridad y regenerar el Brief (prompt 02b) está especificado en el contrato, aún no ejecutado en esta demo.</p>

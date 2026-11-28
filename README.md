@@ -13,7 +13,7 @@ Hackathon EduTech 2026 · Track 1 · Demo: https://shimi-hackathon.vercel.app
 - **Luis** — pedagogía y producto (valida el criterio pedagógico).
 - **Mateo** — pitch y presentación (Show and Tell).
 
-**Pitch:** [`docs/pitch.pdf`](docs/pitch.pdf) · **Arquitectura:** [`docs/arquitectura.png`](docs/arquitectura.png) · **Formulario n8n:** https://minishimi.app.n8n.cloud/form/shimi-prepara-mi-proxima-clase
+**Pitch:** [`docs/pitch.pdf`](docs/pitch.pdf) · **Arquitectura:** [`docs/arquitectura.png`](docs/arquitectura.png) · **Infografía:** [`docs/rieles-de-shimi.html`](docs/rieles-de-shimi.html) (cómo los documentos guían a la IA) · **Formulario n8n:** https://minishimi.app.n8n.cloud/form/shimi-prepara-mi-proxima-clase
 
 Documentos de la entrega: [`PRIOR_WORK.md`](PRIOR_WORK.md) · [`AI_USAGE.md`](AI_USAGE.md) · [`data/README.md`](data/README.md) · [`LICENSE`](LICENSE) (MIT).
 

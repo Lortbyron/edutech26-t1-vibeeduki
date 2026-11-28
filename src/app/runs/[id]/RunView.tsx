@@ -71,7 +71,7 @@ export default function RunView({ id }: { id: string }) {
   );
   const color = (sid: string) => (students.indexOf(sid) % 2 === 0 ? "a" : "b");
 
-  if (notFound) return <Shell><p className="mt-10">Run no encontrado. <Link className="underline" href="/">Volver</Link></p></Shell>;
+  if (notFound) return <Shell><p className="mt-10">Run no encontrado. <Link className="underline" href="/nueva">Volver</Link></p></Shell>;
   if (!run) return <Shell><p className="mt-10 text-muted">Cargando…</p></Shell>;
 
   const st = RUN_STATUS[run.status] ?? RUN_STATUS.failed;
@@ -85,7 +85,7 @@ export default function RunView({ id }: { id: string }) {
   return (
     <AppShell
       nav={<>
-        <NavItem href="/" mark="←" label="Nueva clase" />
+        <NavItem href="/nueva" mark="←" label="Nueva clase" />
         {D && TABS.map((t, i) => <NavItem key={t} mark={TAB_MARK[i]} label={t} active={tab === t} onClick={() => setTab(t)} />)}
       </>}
       assistant={<>
@@ -150,7 +150,7 @@ export default function RunView({ id }: { id: string }) {
 const TAB_MARK = ["C", "D", "I", "T"];
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return <AppShell nav={<NavItem href="/" mark="←" label="Nueva clase" />} assistant={<Shimi pose="mirando" size={84} />}>{children}</AppShell>;
+  return <AppShell nav={<NavItem href="/nueva" mark="←" label="Nueva clase" />} assistant={<Shimi pose="mirando" size={84} />}>{children}</AppShell>;
 }
 
 function Kpi({ value, label }: { value: React.ReactNode; label: string }) {

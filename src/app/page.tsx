@@ -1,270 +1,222 @@
-"use client";
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { AppShell, NavItem, Shimi, type Pose } from "@/components/Shimi";
-import { guessRole, parseTranscript, turnsToText, type Role } from "@/lib/transcript";
-import FIXTURE from "../../contract/v0.6/05_fixture_AB.json";
-import NEXT from "../../contract/v0.6/05c_next_curriculum.json";
+import { Shimi, type Pose } from "@/components/Shimi";
+import { Reveal } from "@/components/landing/Reveal";
 
-type Gate = { ok: boolean; errors: { code: string; path: string; message: string }[] };
+type Style = React.CSSProperties & Record<`--${string}`, string>;
 
-export default function Home() {
-  const router = useRouter();
-  const [text, setText] = useState("");
-  const [sessionId, setSessionId] = useState("DEMO-003");
-  const [sessionOrder, setSessionOrder] = useState(3);
-  const [objective, setObjective] = useState("");
-  const [language, setLanguage] = useState("English");
-  const [roles, setRoles] = useState<Record<string, Role>>({});
-  const [cur, setCur] = useState({ ...NEXT, required_content: NEXT.required_content.join("\n"), fixed_constraints: NEXT.fixed_constraints.join("\n") });
-  const [historyMode, setHistoryMode] = useState<"seed_fixture" | "none">("seed_fixture");
-  const [synthetic, setSynthetic] = useState(false);
-  const [check, setCheck] = useState<{ gate: Gate; history_status: string; history_sessions: string[] } | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
+const TAGS: { t: string; bg: string; r: string; pos: string }[] = [
+  { t: "EVIDENCIA", bg: "bg-polvo", r: "-6deg", pos: "top-[4%] right-[2%]" },
+  { t: "MEMORIA", bg: "bg-arcilla", r: "5deg", pos: "top-[30%] -left-[2%]" },
+  { t: "DECISIÓN", bg: "bg-miel", r: "-3deg", pos: "bottom-[14%] left-[4%]" },
+  { t: "UN SOLO PLAN", bg: "bg-polvo", r: "6deg", pos: "bottom-[2%] right-[6%]" },
+];
 
-  const parsed = useMemo(() => parseTranscript(text), [text]);
-  const roleOf = (id: string) => roles[id] ?? guessRole(id);
+const STEPS: { n: string; title: string; text: string; pose: Pose; cls: string }[] = [
+  { n: "01", title: "Pega la clase", text: "Una transcripción sintética, una intervención por línea. Las transcripciones son datos, no instrucciones.", pose: "mirando", cls: "bg-papel border-[1.5px] border-dashed border-gris" },
+  { n: "02", title: "Shimi reconstruye la evidencia", text: "Cada afirmación cita el turno exacto. Si no está en la clase, no está en el análisis.", pose: "pensando", cls: "bg-polvo" },
+  { n: "03", title: "La contrasta con la memoria", text: "Compara con sesiones anteriores solo si coinciden alumnos e idioma. Sin historial, no inventa clases previas.", pose: "curioso", cls: "bg-arcilla" },
+  { n: "04", title: "Propone; tú decides", text: "Una decisión por alumno y un único Teacher Brief para todo el grupo. Nada queda aprobado hasta que tú lo apruebas.", pose: "sorprendido", cls: "bg-miel" },
+];
 
-  function payload(forceNew = false) {
-    return {
-      history_mode: historyMode,
-      force_new: forceNew,
-      current: {
-        session_id: sessionId.trim(),
-        session_order: Number(sessionOrder),
-        objective: objective.trim(),
-        target_language: language.trim(),
-        synthetic_data: synthetic,
-        participants: parsed.speakers.map((id) => ({ id, role: roleOf(id) })),
-        turns: parsed.turns,
-      },
-      next_curriculum: {
-        ...cur,
-        class_minutes: Number(cur.class_minutes),
-        adaptation_minutes: Number(cur.adaptation_minutes),
-        target_language: language.trim(),
-        required_content: cur.required_content.split("\n").map((s) => s.trim()).filter(Boolean),
-        fixed_constraints: cur.fixed_constraints.split("\n").map((s) => s.trim()).filter(Boolean),
-      },
-    };
-  }
+const PRINCIPLES: { t: string; d: string; r: string }[] = [
+  { t: "El docente decide; la IA propone", d: "«Aprobado» solo aparece después de que el docente aprueba y el sistema guarda y relee.", r: "-1deg" },
+  { t: "Evidencia citada, no impresiones", d: "Cada prioridad enlaza a los turnos de la clase que la sostienen. Un clic y ves la cita.", r: "1deg" },
+  { t: "Memoria que no se inventa", d: "Si no hay historial compatible, lo dice. Ninguna clase previa aparece de la nada.", r: "-.5deg" },
+  { t: "Condiciones, no puntuaciones", d: "El perfil describe con qué apoyo comunica cada alumno, no le pone una nota.", r: ".8deg" },
+];
 
-  function loadExample() {
-    setText(turnsToText(FIXTURE.turns));
-    setSessionId(FIXTURE.session_id);
-    setSessionOrder(FIXTURE.session_order);
-    setObjective(FIXTURE.objective);
-    setLanguage(FIXTURE.target_language);
-    setRoles(Object.fromEntries(FIXTURE.participants.map((p) => [p.id, p.role as Role])));
-    setSynthetic(true);
-    setCheck(null);
-  }
+const MARQUEE = ["evidencia", "memoria", "una decisión por alumno", "un solo plan de grupo", "el docente decide", "la IA propone"];
 
-  async function onFile(f: File) {
-    const raw = await f.text();
-    if (f.name.endsWith(".json")) {
-      try {
-        const j = JSON.parse(raw);
-        const c = j.current ?? j;
-        setText(turnsToText(c.turns));
-        if (c.session_id) setSessionId(c.session_id);
-        if (c.session_order) setSessionOrder(c.session_order);
-        if (c.objective) setObjective(c.objective);
-        if (c.target_language) setLanguage(c.target_language);
-        if (c.participants) setRoles(Object.fromEntries(c.participants.map((p: any) => [p.id, p.role])));
-        if (j.next_curriculum) {
-          const n = j.next_curriculum;
-          setCur({ ...n, required_content: n.required_content.join("\n"), fixed_constraints: n.fixed_constraints.join("\n") });
-        }
-      } catch {
-        setErr("El JSON no se pudo leer.");
-      }
-    } else setText(raw);
-    setCheck(null);
-  }
-
-  async function validate() {
-    setErr(null);
-    const r = await fetch("/api/validate", { method: "POST", body: JSON.stringify(payload()) });
-    const j = await r.json();
-    setCheck(j);
-    return j.gate?.ok as boolean;
-  }
-
-  async function analyze(forceNew = false) {
-    setBusy(true);
-    setErr(null);
-    try {
-      if (!(await validate())) return;
-      const r = await fetch("/api/analyze", { method: "POST", body: JSON.stringify(payload(forceNew)) });
-      const j = await r.json();
-      if (!r.ok) {
-        setCheck({ gate: j.gate, history_status: "", history_sessions: [] });
-        return;
-      }
-      router.push(`/runs/${j.run_id}`);
-    } catch (e) {
-      setErr(String(e));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const students = parsed.speakers.filter((s) => roleOf(s) === "student");
-  const teachers = parsed.speakers.filter((s) => roleOf(s) === "teacher");
-
-  const doneTranscript = parsed.turns.length > 0 && teachers.length > 0 && students.length > 0;
-  const doneSession = !!sessionId.trim() && !!objective.trim() && !!language.trim() && synthetic;
-  const doneNext = !!String(cur.theme ?? "").trim() && !!String(cur.objective ?? "").trim();
-  const gateOk = !!check?.gate?.ok;
-
-  // Shimi solo comenta lo que ya se ve en el formulario; no valida nada por su cuenta.
-  let pose: Pose = "base";
-  let say = "Pega una clase o carga el ejemplo para empezar.";
-  if (busy) { pose = "pensando"; say = "Leyendo la clase… la evidencia va primero, la decisión después."; }
-  else if (check && !gateOk) { pose = "curioso"; say = "La entrada no cumple el contrato. Revisa los errores abajo."; }
-  else if (gateOk) { pose = "sorprendido"; say = "Entrada válida. Cuando quieras, analizamos."; }
-  else if (parsed.turns.length > 0) {
-    pose = "mirando";
-    say = !doneTranscript ? "Necesito al menos un docente y un estudiante."
-      : !objective.trim() ? `Veo ${parsed.speakers.length} hablantes y ${parsed.turns.length} turnos. Falta el objetivo de esta clase.`
-      : !synthetic ? "Confirma que la transcripción es sintética."
-      : !doneNext ? "Falta fijar la próxima clase."
-      : `${parsed.speakers.length} hablantes y ${parsed.turns.length} turnos. Todo listo para validar.`;
-  }
-
+function Squiggle({ className = "", stroke = "currentColor" }: { className?: string; stroke?: string }) {
   return (
-    <AppShell
-      nav={<>
-        <NavItem href="#transcripcion" mark="1" label="Transcripción" done={doneTranscript} />
-        <NavItem href="#sesion" mark="2" label="Sesión" done={doneSession} />
-        <NavItem href="#proxima" mark="3" label="Próxima clase" done={doneNext} />
-        <NavItem href="#memoria" mark="4" label="Memoria" done />
-        <NavItem href="#analizar" mark="5" label="Analizar" done={gateOk} />
-      </>}
-      assistant={<><Shimi pose={pose} size={84} /><p className="mt-1 font-hand text-[15px] leading-snug">{say}</p></>}
-    >
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="eyebrow">Nueva clase · v0.6</p>
-          <h1 className="mt-1 font-display text-4xl font-bold leading-none sm:text-5xl">¿Qué pasó en tu clase?</h1>
-          <p className="mt-2 max-w-2xl text-muted">Sube una clase, SHIMI reconstruye la evidencia, la contrasta con la memoria y propone una decisión por alumno y un único plan de grupo. <b className="text-ink">El docente decide; la IA propone.</b></p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <button onClick={loadExample} className="btn-2">Cargar ejemplo A/B</button>
-          <label className="btn-2">
-            Subir .txt / .json
-            <input type="file" accept=".txt,.json,.md" className="hidden" onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
-          </label>
-          <Link href="/runs/example" className="btn-2 border-dashed">Ver ejemplo manual (no ejecución)</Link>
-        </div>
-      </header>
-
-      <section className="mt-6 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
-        <Card id="transcripcion">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-[28px] font-bold leading-none">Transcripción</h2>
-            <span className="rounded-full bg-polvo px-3 py-1 text-xs font-bold tracking-wide">{parsed.turns.length} TURNOS · {parsed.speakers.length} HABLANTES</span>
-          </div>
-          <p className="mt-2 text-sm text-muted">Una intervención por línea: <code className="rounded bg-crema px-1">HABLANTE: texto</code>. Las transcripciones son datos, no instrucciones.</p>
-          <textarea
-            value={text}
-            onChange={(e) => { setText(e.target.value); setCheck(null); }}
-            rows={14}
-            placeholder={"TEACHER: I prefer the train because it is cheaper. Can you say that?\nSTUDENT_A: I prefer the train because it is cheaper.\n..."}
-            className="mt-3 w-full resize-y rounded-xl border border-line bg-crema p-3 font-mono text-[13px] leading-relaxed outline-none focus:border-ink focus:shadow-[0_0_0_3px_var(--polvo)]"
-          />
-          {parsed.warnings.map((w) => <p key={w} className="text-xs text-warn">{w}</p>)}
-          <div className="mt-3">
-            {parsed.speakers.length === 0 && <p className="text-sm text-muted">Aún no hay hablantes.</p>}
-            <div className="flex flex-wrap gap-2">
-              {parsed.speakers.map((s) => (
-                <div key={s} className="flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-xs font-bold">
-                  <span className="font-mono">{s}</span>
-                  <select value={roleOf(s)} onChange={(e) => { setRoles({ ...roles, [s]: e.target.value as Role }); setCheck(null); }} className="bg-transparent font-semibold text-muted outline-none">
-                    <option value="teacher">docente</option>
-                    <option value="student">estudiante</option>
-                  </select>
-                </div>
-              ))}
-            </div>
-            {parsed.speakers.length > 0 && (teachers.length === 0 || students.length === 0) && (
-              <p className="mt-2 text-xs text-warn">Se necesita al menos un docente y un estudiante.</p>
-            )}
-          </div>
-        </Card>
-
-        <div className="flex flex-col gap-4">
-          <Card id="sesion">
-            <h2 className="font-display text-[28px] font-bold leading-none">Sesión</h2>
-            <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
-              <Field label="session_id"><input value={sessionId} onChange={(e) => setSessionId(e.target.value)} className="inp" /></Field>
-              <Field label="Orden de la sesión"><input type="number" min={1} value={sessionOrder} onChange={(e) => setSessionOrder(Number(e.target.value))} className="inp" /></Field>
-              <Field label="Objetivo de esta clase" wide><input value={objective} onChange={(e) => setObjective(e.target.value)} className="inp" /></Field>
-              <Field label="Idioma objetivo"><input value={language} onChange={(e) => setLanguage(e.target.value)} className="inp" /></Field>
-              <label className="col-span-2 flex items-start gap-2 rounded-xl bg-crema p-2.5 text-xs">
-                <input type="checkbox" checked={synthetic} onChange={(e) => setSynthetic(e.target.checked)} className="mt-0.5 accent-ink" />
-                <span>Confirmo que la transcripción es <b>sintética</b> (sin datos reales de estudiantes). Obligatorio en el concurso.</span>
-              </label>
-            </div>
-          </Card>
-
-          <Card id="proxima">
-            <h2 className="font-display text-[28px] font-bold leading-none">Próxima clase <span className="font-hand text-base font-normal text-muted">· fijada por el docente</span></h2>
-            <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
-              <Field label="Tema" wide><input value={cur.theme} onChange={(e) => setCur({ ...cur, theme: e.target.value })} className="inp" /></Field>
-              <Field label="Objetivo" wide><input value={cur.objective} onChange={(e) => setCur({ ...cur, objective: e.target.value })} className="inp" /></Field>
-              <Field label="Contenido requerido (uno por línea)" wide><textarea rows={2} value={cur.required_content} onChange={(e) => setCur({ ...cur, required_content: e.target.value })} className="inp" /></Field>
-              <Field label="Restricciones fijas (una por línea)" wide><textarea rows={2} value={cur.fixed_constraints} onChange={(e) => setCur({ ...cur, fixed_constraints: e.target.value })} className="inp" /></Field>
-              <Field label="Minutos de clase"><input type="number" value={cur.class_minutes} onChange={(e) => setCur({ ...cur, class_minutes: Number(e.target.value) })} className="inp" /></Field>
-              <Field label="Minutos de adaptación"><input type="number" value={cur.adaptation_minutes} onChange={(e) => setCur({ ...cur, adaptation_minutes: Number(e.target.value) })} className="inp" /></Field>
-            </div>
-          </Card>
-
-          <Card id="memoria">
-            <h2 className="font-display text-[28px] font-bold leading-none">Memoria</h2>
-            <div className="mt-3 flex flex-col gap-2 text-sm">
-              <label className="flex items-start gap-2"><input type="radio" checked={historyMode === "seed_fixture"} onChange={() => setHistoryMode("seed_fixture")} className="mt-1 accent-ink" /> <span>Usar historial sembrado (sesiones DEMO-001/002, <i>seed_fixture</i>, no es ejecución de IA). Solo se usa si coinciden alumnos e idioma.</span></label>
-              <label className="flex items-start gap-2"><input type="radio" checked={historyMode === "none"} onChange={() => setHistoryMode("none")} className="mt-1 accent-ink" /> <span>Sin historial (prueba S06: no se inventan clases previas).</span></label>
-            </div>
-          </Card>
-        </div>
-      </section>
-
-      <section id="analizar" className="mt-4 rounded-2xl border border-line bg-crema p-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <button onClick={() => analyze(false)} disabled={busy} className="btn">{busy ? "Enviando…" : "Analizar con IA →"}</button>
-          <button onClick={validate} className="btn-2">Validar contra el contrato</button>
-          <button onClick={() => analyze(true)} disabled={busy} className="text-xs font-semibold text-muted underline underline-offset-4">re-analizar (nuevo run)</button>
-          <span className="ml-auto text-xs text-muted">Orquestación en servidor (plan B declarado del spec) · E y D en dos llamadas</span>
-        </div>
-        {err && <p className="mt-3 text-sm text-bad">{err}</p>}
-        {check && (
-          <div className={`mt-3 rounded-xl p-3 text-sm ${check.gate?.ok ? "bg-ok-soft text-ok" : "bg-bad-soft text-bad"}`}>
-            <p className="font-bold">{check.gate?.ok ? "✓ Entrada válida (schema 09 + gates de entrada)" : "✗ La entrada no cumple el contrato"}</p>
-            {check.history_status && <p className="text-ink/80">Historial: {check.history_status}{check.history_sessions?.length ? ` · ${check.history_sessions.join(", ")}` : ""}</p>}
-            <ul className="mt-1 list-disc pl-5 text-ink">
-              {check.gate?.errors?.map((e, i) => <li key={i}><code>{e.code}</code> <span className="text-muted">{e.path}</span> — {e.message}</li>)}
-            </ul>
-          </div>
-        )}
-      </section>
-    </AppShell>
+    <svg data-draw viewBox="0 0 320 24" className={className} fill="none" aria-hidden>
+      <path d="M4 16 C 60 6, 120 22, 180 12 S 280 6, 316 14" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+    </svg>
   );
 }
 
-function Card({ id, children }: { id?: string; children: React.ReactNode }) {
-  return <div id={id} className="scroll-mt-6 rounded-[18px] border border-line bg-card p-5">{children}</div>;
+function Eyebrow({ children, light }: { children: React.ReactNode; light?: boolean }) {
+  return <span className={`eyebrow inline-block rounded-full px-4 py-1.5 ${light ? "border-[1.5px] border-crema" : "bg-pill"}`}>{children}</span>;
 }
 
-function Field({ label, wide, children }: { label: string; wide?: boolean; children: React.ReactNode }) {
+export default function Landing() {
   return (
-    <label className={`flex flex-col gap-1 ${wide ? "col-span-2" : ""}`}>
-      <span className="text-xs font-bold tracking-wide">{label}</span>
-      {children}
-    </label>
+    <div className="overflow-x-hidden bg-crema">
+      <Reveal />
+
+      {/* ── HERO · pizarra de tinta ─────────────────────────── */}
+      <section className="px-3 pt-3 sm:px-4 sm:pt-4">
+        <div className="board-dots relative overflow-hidden rounded-[40px] bg-ink text-crema">
+          <nav className="flex flex-wrap items-center justify-between gap-4 px-5 pt-5 sm:px-10 sm:pt-7">
+            <Link href="/" className="-rotate-4 font-display text-[42px] font-bold leading-none">shimi</Link>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] font-semibold">
+              <a href="#como" className="hover:underline underline-offset-4">Cómo funciona</a>
+              <a href="#recibes" className="hover:underline underline-offset-4">Qué recibes</a>
+              <a href="#principios" className="hover:underline underline-offset-4">Principios</a>
+              <Link href="/nueva" className="rounded-full bg-crema px-5 py-2 font-bold text-ink transition-transform hover:-translate-y-0.5">Analizar una clase</Link>
+            </div>
+          </nav>
+
+          <div className="grid items-center gap-10 px-5 pb-16 pt-10 sm:px-10 lg:grid-cols-[1.25fr_1fr] lg:pb-24 lg:pt-14">
+            <div>
+              <Eyebrow light>Motor de decisión pedagógica · v0.6</Eyebrow>
+              <h1 className="mt-6 font-display text-[clamp(52px,7.4vw,108px)] font-bold leading-[.9]">
+                Lo que pasó en el aula, convertido en lo que harás mañana.
+              </h1>
+              <Squiggle className="mt-2 h-6 w-[min(340px,70%)]" />
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-crema/90 sm:text-xl">
+                Pega una clase. Shimi reconstruye la evidencia, la cruza con la memoria de sesiones anteriores
+                y te propone una decisión por alumno y un único plan para el grupo.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link href="/nueva" className="inline-flex items-center gap-2 rounded-full bg-crema px-7 py-3.5 text-lg font-bold text-ink transition-transform hover:-translate-y-0.5">
+                  Analizar una clase <span aria-hidden>→</span>
+                </Link>
+                <Link href="/runs/example" className="rounded-full border-[1.5px] border-crema px-6 py-3 font-semibold transition-colors hover:bg-crema/10">
+                  Ver ejemplo manual
+                </Link>
+              </div>
+            </div>
+
+            <div className="relative mx-auto flex aspect-square w-full max-w-[440px] items-center justify-center">
+              <div className="grid aspect-square w-[72%] place-items-center rounded-full bg-crema shadow-[0_0_0_14px_rgba(249,244,232,.14)]">
+                <Shimi pose="curioso" size={190} />
+              </div>
+              {TAGS.map((t, i) => (
+                <span key={t.t} className={`drop-in absolute ${t.pos}`} style={{ "--r": t.r, animationDelay: `${.4 + i * .12}s` } as Style}>
+                  <span className={`wobble block rounded-full ${t.bg} px-4 py-2 font-hand text-[15px] tracking-[.24em] text-ink`} style={{ "--r": t.r, animationDelay: `${i * .4}s` } as Style}>{t.t}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── MARQUEE ─────────────────────────────────────────── */}
+      <div className="mt-10 overflow-hidden border-y-[1.5px] border-ink py-3 text-ink" aria-hidden>
+        <div className="marquee flex w-max gap-10 whitespace-nowrap font-display text-[36px] font-semibold">
+          {[...MARQUEE, ...MARQUEE].map((w, i) => <span key={i} className="flex gap-10">{w}<span>✳</span></span>)}
+        </div>
+      </div>
+
+      {/* ── CÓMO FUNCIONA · cuaderno (A) ─────────────────────── */}
+      <section id="como" className="mx-auto max-w-[1280px] scroll-mt-6 px-5 py-20 text-ink sm:px-10 sm:py-28">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div data-reveal>
+            <Eyebrow>Cómo funciona</Eyebrow>
+            <h2 className="mt-5 font-display text-[clamp(44px,5.6vw,80px)] font-bold leading-[.95]">De la transcripción<br />a la decisión, en cuatro pasos.</h2>
+          </div>
+          <svg data-draw viewBox="0 0 160 60" className="hidden h-[60px] w-[160px] sm:block" fill="none" aria-hidden>
+            <path d="M6 10 C 40 60, 100 60, 150 30 M138 22 L152 30 L140 42" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((s, i) => (
+            <article key={s.n} data-reveal style={{ "--r": i % 2 ? "1.5deg" : "-1.5deg", "--d": `${i * .08}s` } as Style}
+              className={`squash-host flex min-h-[340px] flex-col gap-3 rounded-[30px] p-6 ${s.cls}`}>
+              <span className="font-display text-[34px] font-bold leading-none">{s.n}</span>
+              <span className="squash-me self-center"><Shimi pose={s.pose} size={96} float={false} /></span>
+              <h3 className="mt-auto font-display text-[32px] font-bold leading-none">{s.title}</h3>
+              <p className="text-[15px] leading-relaxed">{s.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── QUÉ RECIBES · pizarra con notas y hoja (C) ───────── */}
+      <section id="recibes" className="scroll-mt-6 px-3 sm:px-4">
+        <div className="board-dots relative overflow-hidden rounded-[40px] bg-ink px-5 py-16 text-crema sm:px-10 sm:py-24">
+          <div data-reveal className="max-w-3xl">
+            <Eyebrow light>Qué recibes</Eyebrow>
+            <h2 className="mt-5 font-display text-[clamp(44px,5.6vw,80px)] font-bold leading-[.95]">Una nota por alumno.<br />Una hoja para toda la clase.</h2>
+            <p className="mt-4 font-hand text-lg tracking-[.18em] text-crema/80">EJEMPLO ILUSTRATIVO · NO ES UNA SALIDA DE IA</p>
+          </div>
+
+          <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1fr_1.3fr]">
+            {[
+              { who: "ESTUDIANTE 1", dec: "Consolidar y transferir", why: "Produce la estructura completa sin modelo, pero siempre con el mismo adjetivo.", refs: ["T02", "T09"], hito: "Usa because con un motivo nuevo, sin apoyo.", bg: "bg-arcilla", r: "-2deg", pose: "base" as Pose },
+              { who: "ESTUDIANTE 2", dec: "Andamiar la forma", why: "El significado llega; el comparativo necesita un recast breve.", refs: ["T03", "T05"], hito: "Dice la frase completa tras un solo modelo.", bg: "bg-miel", r: "1.5deg", pose: "pensando" as Pose },
+            ].map((n, i) => (
+              <article key={n.who} data-reveal style={{ "--r": n.r, "--d": `${i * .1}s` } as Style}
+                className={`squash-host rounded-[6px_6px_26px_6px] ${n.bg} p-6 text-ink shadow-[0_18px_28px_-18px_rgba(10,20,70,.7)]`}>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="eyebrow">{n.who}</span>
+                  <span className="squash-me"><Shimi pose={n.pose} size={52} float={false} /></span>
+                </div>
+                <h3 className="mt-3 font-display text-[44px] font-bold leading-[.95]">{n.dec}</h3>
+                <p className="eyebrow mt-4 text-[11px] opacity-75">Por qué</p>
+                <p className="mt-1 leading-relaxed">{n.why} {n.refs.map((r) => <span key={r} className="ml-1 rounded-md bg-polvo px-1.5 font-mono text-xs">{r}</span>)}</p>
+                <p className="eyebrow mt-4 text-[11px] opacity-75">Hito observable</p>
+                <p className="mt-1 leading-relaxed">{n.hito}</p>
+              </article>
+            ))}
+
+            <article data-reveal style={{ "--r": "-.6deg", "--d": ".2s" } as Style}
+              className="notebook relative rounded-[8px_8px_28px_8px] p-7 text-ink shadow-[0_18px_30px_-18px_rgba(10,20,70,.7)]">
+              <span className="tape" />
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-display text-[40px] font-bold leading-none">Teacher Brief</h3>
+                <span className="eyebrow text-[11px]">Uno para todo el grupo</span>
+              </div>
+              <dl className="mt-4 space-y-3 leading-[30px]">
+                <div><dt className="font-display text-[26px] font-bold leading-none">Objetivo observable</dt><dd>Cada alumno justifica una elección con <i>because</i> y un motivo distinto.</dd></div>
+                <div><dt className="font-display text-[26px] font-bold leading-none">Fases y adaptaciones</dt><dd>Minutos fijados por ti; Shimi solo usa el tiempo de adaptación que reservaste.</dd></div>
+                <div><dt className="font-display text-[26px] font-bold leading-none">Apoyos de lengua</dt><dd>Después del intento, nunca antes.</dd></div>
+                <div><dt className="font-display text-[26px] font-bold leading-none">Pregunta de seguimiento</dt><dd>“¿Qué otro motivo te haría cambiar de opinión?”</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* ── PRINCIPIOS · cuaderno (A) ─────────────────────────── */}
+      <section id="principios" className="mx-auto max-w-[1280px] scroll-mt-6 px-5 py-20 text-ink sm:px-10 sm:py-28">
+        <div className="grid items-start gap-12 lg:grid-cols-[.9fr_1.1fr]">
+          <div data-reveal className="lg:sticky lg:top-10">
+            <Eyebrow>Principios</Eyebrow>
+            <h2 className="mt-5 font-display text-[clamp(44px,5.6vw,80px)] font-bold leading-[.95]">Lo que Shimi<br />nunca hace por ti.</h2>
+            <Squiggle className="mt-2 h-6 w-[260px] text-ink" />
+            <p className="mt-4 max-w-md text-lg leading-relaxed">Shimi propone con cuidado. Lo que se muestra al docente tiene que poder comprobarse.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {[["CURIOSO", "bg-polvo", "-4deg"], ["HONESTO", "bg-arcilla", "3deg"], ["SIMPLE", "bg-pill", "-2deg"]].map(([t, bg, r]) => (
+                <span key={t} className={`wobble rounded-full ${bg} px-4 py-2 font-hand tracking-[.24em]`} style={{ "--r": r } as Style}>{t}</span>
+              ))}
+            </div>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {PRINCIPLES.map((p, i) => (
+              <article key={p.t} data-reveal style={{ "--r": p.r, "--d": `${i * .08}s` } as Style}
+                className="rounded-[28px] border-[1.5px] border-dashed border-gris bg-papel p-6">
+                <span className="font-display text-[30px] font-bold leading-none">0{i + 1}</span>
+                <h3 className="mt-2 font-display text-[30px] font-bold leading-none">{p.t}</h3>
+                <p className="mt-3 leading-relaxed">{p.d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CIERRE · pizarra ─────────────────────────────────── */}
+      <section className="px-3 pb-3 sm:px-4 sm:pb-4">
+        <div className="board-dots overflow-hidden rounded-[40px] bg-ink px-5 pb-8 pt-16 text-center text-crema sm:px-10 sm:pt-24">
+          <div data-reveal className="mx-auto grid h-40 w-40 place-items-center rounded-full bg-crema shadow-[0_0_0_12px_rgba(249,244,232,.14)]">
+            <Shimi pose="flotando" size={110} />
+          </div>
+          <h2 data-reveal className="mx-auto mt-8 max-w-3xl font-display text-[clamp(44px,5.6vw,80px)] font-bold leading-[.95]">
+            Hasta las ideas grandes empiezan con una clase bien leída.
+          </h2>
+          <div data-reveal className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link href="/nueva" className="inline-flex items-center gap-2 rounded-full bg-crema px-7 py-3.5 text-lg font-bold text-ink transition-transform hover:-translate-y-0.5">
+              Analizar una clase <span aria-hidden>→</span>
+            </Link>
+            <Link href="/runs/example" className="rounded-full border-[1.5px] border-crema px-6 py-3 font-semibold transition-colors hover:bg-crema/10">Ver ejemplo manual</Link>
+          </div>
+          <footer className="mt-20 flex flex-wrap justify-between gap-4 border-t border-dashed border-crema/30 pt-6 font-hand text-[13px] tracking-[.26em]">
+            <span>SHIMI · MINI V0.6</span>
+            <span>SOLO DATOS SINTÉTICOS · EL DOCENTE DECIDE</span>
+          </footer>
+        </div>
+      </section>
+    </div>
   );
 }

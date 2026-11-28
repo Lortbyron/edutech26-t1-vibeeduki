@@ -83,3 +83,17 @@ Rápido 0.2–0.4 s (hover) · medio 0.8 s (apariciones) · lento 2–3 s (bucle
 
 Tuteo cercano y preguntas abiertas ("¿Qué pasó en tu clase?"), pero sin maquillar la verdad del sistema:
 los avisos de "no validado", "ejemplo manual" y "no ejecutado" se escriben literal y en banda de color sólido.
+
+## 8. Landing (`/`)
+
+Mezcla: predomina la variante C "Pizarra de tinta" (bloques `bg-ink` con puntos `board-dots`, notas
+adhesivas por alumno, hoja con cinta `tape`), con secciones de la variante A "Cuaderno" sobre crema
+(pasos 01–04 en tarjetas de color plano, números en Caveat, subrayado a mano, etiquetas rotadas).
+Ritmo: tinta → crema → tinta → crema → tinta. La app de trabajo (variante B) empieza en `/nueva`.
+
+- Shimi va siempre sobre crema (círculo `bg-crema` o tarjeta): sus sprites son tinta sobre transparente.
+- El ejemplo de "Qué recibes" lleva el aviso literal "EJEMPLO ILUSTRATIVO · NO ES UNA SALIDA DE IA".
+  Sin métricas, testimonios ni logos inventados.
+- Movimiento sin librerías (`src/components/landing/Reveal.tsx` + CSS): aparecer al hacer scroll,
+  trazos que se dibujan, etiquetas que caen y se balancean, marquesina, aplastar al pasar el cursor.
+  El contenido solo se oculta cuando el script ya corre (`.reveal-on`), y todo respeta `prefers-reduced-motion`.

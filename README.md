@@ -49,6 +49,10 @@ puede desconectarse de lo que realmente se observó.
 
 ## Arquitectura
 
+![Arquitectura de SHIMI](docs/arquitectura.png)
+
+_Fuente editable: [`docs/arquitectura.mmd`](docs/arquitectura.mmd)._
+
 ```mermaid
 flowchart LR
   subgraph Navegador

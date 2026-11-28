@@ -1,0 +1,45 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Helvetica, Arial, sans-serif","fontSize":"16px","primaryColor":"#FFFDF8","primaryBorderColor":"#1E3FA8","primaryTextColor":"#1E3FA8","lineColor":"#1E3FA8","clusterBkg":"#FCF9F1","clusterBorder":"#C9C2B8","edgeLabelBackground":"#F9F4E8"}}}%%
+flowchart TB
+  classDef user fill:#FAEBCB,stroke:#1E3FA8,color:#1E3FA8,font-weight:bold
+  classDef app fill:#FFFDF8,stroke:#1E3FA8,color:#1E3FA8
+  classDef guard fill:#D6E1F4,stroke:#1E3FA8,color:#1E3FA8
+  classDef ext fill:#EDE7DB,stroke:#5C6B9C,color:#1E3FA8,stroke-dasharray:5 3
+
+  P(["Profesor"]):::user
+
+  subgraph N8N["n8n Cloud · automatización"]
+    direction LR
+    F["Formulario<br/>Prepara mi próxima clase"]:::app --> PF{{"Filtro de privacidad<br/>sin IA: bloquea correos,<br/>teléfonos, cédulas, nombres"}}:::guard
+    PF -- "datos personales" --> GB["Gmail: no se analizó<br/>y por qué"]:::app
+    W["Espera y consulta<br/>el estado"]:::app --> G["Gmail: tu próxima clase<br/>está lista / requiere revisión"]:::app
+  end
+
+  subgraph SHIMI["SHIMI · Next.js 16 en Vercel"]
+    direction LR
+    UI["Web del profesor<br/>Memoria y Ruta pedagógica"]:::app
+    IN["Entrada validada<br/>schema 09 + gates"]:::guard
+    E["Fase E · Evidencia<br/>solo la clase actual"]:::app
+    GE{{"Gate E<br/>citas y autoría"}}:::guard
+    D["Fase D · Decisión<br/>perfil · prioridad · guía<br/>plan único de grupo"]:::app
+    GD{{"Gate D<br/>referencias, currículo,<br/>tiempos, Language Progress"}}:::guard
+    RB["Guardar y releer<br/>solo entonces: listo"]:::guard
+    RV(["Revisión docente<br/>el profesor aprueba"]):::user
+    IN --> E --> GE --> D --> GD --> RB --> RV
+  end
+
+  LLM["Claude Opus 5.5<br/>API de Anthropic"]:::ext
+  DB[("Supabase Postgres<br/>runs versionados · RLS")]:::ext
+  MEM[("Memoria pedagógica<br/>clases anteriores")]:::ext
+
+  P --> F
+  P --> UI --> IN
+  PF -- "limpia · POST /api/intake" --> IN
+  IN --> W
+  E -.-> LLM
+  D -.-> LLM
+  MEM -.-> D
+  RB --> DB
+  RV --> DB
+  W -. "GET /summary" .-> DB
+  G --> P
+  GB --> P

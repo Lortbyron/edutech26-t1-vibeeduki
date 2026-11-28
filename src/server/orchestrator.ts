@@ -22,7 +22,14 @@ function gateFeedback(g: GateResult) {
   );
 }
 
-const E_SERVER_NOTES = (sessionId: string) => `
+// ADR-007 (validado por Luis): situación comunicativa ≠ apoyo. Nota del servidor; el contrato v0.6 no se edita.
+const SUPPORT_NOTE = `
+PRECISIÓN PEDAGÓGICA ADR-007 (validada por el responsable pedagógico; complementa, no sustituye, el contrato):
+distingue tres funciones del turno docente: (1) consigna o pregunta que solo crea la situación comunicativa: NO es apoyo a la comprensión ni a la formulación; (2) intervención que ayuda a comprender (reformula, simplifica o ejemplifica): apoyo a la comprensión; (3) intervención que da recursos para formular (modelo, palabra, inicio de frase, sentido sugerido): apoyo a la formulación. Responder a una pregunta abierta no convierte la respuesta en comprensión asistida. Modelar antes de una tarea puede ser adecuado: regístralo como exposición y conserva esas condiciones.`;
+
+const E_SERVER_NOTES = (sessionId: string) => SUPPORT_NOTE + `
+EN E: no uses support="guided_question" solo porque hubo una pregunta que abrió el turno; si no hubo otra ayuda usa "none_observed" (o "prior_teacher_exposure" si la forma se oyó antes).
+
 RESTRICCIONES QUE EL SERVIDOR VERIFICA (derivadas del contrato, no son datos del caso):
 - schema_version = "0.6"; session_id = "${sessionId}".
 - Incluye cada participante con role=student exactamente una vez en students, aunque evidence quede vacío.
@@ -30,7 +37,9 @@ RESTRICCIONES QUE EL SERVIDOR VERIFICA (derivadas del contrato, no son datos del
 - quote es una subcadena literal exacta del texto del turno (mismo idioma, mismas mayúsculas y puntuación).
 - context_turn_ids solo contiene ids de turnos existentes.`;
 
-const D_SERVER_NOTES = (inp: any) => `
+const D_SERVER_NOTES = (inp: any) => SUPPORT_NOTE + `
+EN D: language_profile comprehension con status "supported" solo si hubo una intervención del tipo (2).
+
 RESTRICCIONES QUE EL SERVIDOR VERIFICA (derivadas del contrato, no son datos del caso):
 - session_id = "${inp.current.session_id}"; un objeto por estudiante de current (role=student), exactamente una vez.
 - evidence_ids solo de la E congelada de ESE estudiante; historical_evidence_ids solo de history.sessions de ESE estudiante. Nunca ids de otro estudiante o inventados.

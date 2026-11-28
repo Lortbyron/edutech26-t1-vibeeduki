@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// Lean persistence: one JSON file per run (local disk). Plays the role of the Supabase RPCs of the spec:
+// Lean persistence: one JSON document per run (Supabase JSONB or local file, see persist.ts). Plays the role of the Supabase RPCs of the spec:
 // create_run (idempotent), transition_run (optimistic), commit_analysis, verify_and_mark_ready (readback),
 // commit_review, mark_failed. `ready` and `approved_verified` are ONLY set here, after re-reading from disk.
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { backend, readIdem, readRun, writeIdem, writeRun } from "./persist";
 
 export type RunStatus = "queued" | "running" | "ready" | "needs_review" | "failed";
 
@@ -26,7 +27,7 @@ export type Run = {
   created_at: string;
   updated_at: string;
   orchestration: "server_fallback";
-  persistence: "local_json_file";
+  persistence: "local_json_file" | "supabase_jsonb";
   prompt_version: string;
   schema_version: string;
   model: string | null;
@@ -48,9 +49,6 @@ export type Run = {
   };
 };
 
-const ROOT = process.env.SHIMI_DATA_DIR || (process.env.VERCEL ? "/tmp/shimi" : path.join(process.cwd(), ".data"));
-const RUNS = path.join(ROOT, "runs");
-const IDEM = path.join(ROOT, "idem");
 
 export const sha256 = (x: unknown) => createHash("sha256").update(typeof x === "string" ? x : canonical(x)).digest("hex");
 
@@ -70,21 +68,10 @@ async function withLock<T>(id: string, fn: () => Promise<T>): Promise<T> {
   return next;
 }
 
-async function writeAtomic(file: string, data: string) {
-  await mkdir(path.dirname(file), { recursive: true });
-  const tmp = `${file}.${randomUUID()}.tmp`;
-  await writeFile(tmp, data, "utf8");
-  await rename(tmp, file);
-}
 
-const runFile = (id: string) => path.join(RUNS, `${id.replace(/[^a-zA-Z0-9-]/g, "")}.json`);
 
 export async function getRun(id: string): Promise<Run | null> {
-  try {
-    return JSON.parse(await readFile(runFile(id), "utf8")) as Run;
-  } catch {
-    return null;
-  }
+  return (await readRun(id)) as Run | null;
 }
 
 // Read-only copies of real runs executed earlier (demo-runs/). Shown labelled as previous executions,
@@ -123,15 +110,15 @@ export async function listArchivedRuns() {
 
 async function save(run: Run) {
   run.updated_at = new Date().toISOString();
-  await writeAtomic(runFile(run.run_id), JSON.stringify(run, null, 2));
+  await writeRun(run);
 }
 
 /** create_run: same idempotency key returns the existing run instead of creating a second one. */
 export async function createRun(input: any, idempotencyKey: string, historyProvenance: string): Promise<{ run: Run; created: boolean }> {
   return withLock(`idem:${idempotencyKey}`, async () => {
-    const idemFile = path.join(IDEM, idempotencyKey);
     try {
-      const existing = await getRun((await readFile(idemFile, "utf8")).trim());
+      const prevId = await readIdem(idempotencyKey);
+      const existing = prevId ? await getRun(prevId) : null;
       // a failed run is terminal: retrying creates a new run (the failed one is kept, never deleted)
       if (existing && existing.status !== "failed") return { run: existing, created: false };
     } catch {}
@@ -144,7 +131,7 @@ export async function createRun(input: any, idempotencyKey: string, historyProve
       created_at: now,
       updated_at: now,
       orchestration: "server_fallback",
-      persistence: "local_json_file",
+      persistence: backend(),
       prompt_version: "0.6",
       schema_version: "0.6",
       model: null,
@@ -162,7 +149,7 @@ export async function createRun(input: any, idempotencyKey: string, historyProve
       review: { status: "pending_review", versions: [], readback: null },
     };
     await save(run);
-    await writeAtomic(idemFile, run.run_id);
+    await writeIdem(idempotencyKey, run.run_id);
     return { run, created: true };
   });
 }

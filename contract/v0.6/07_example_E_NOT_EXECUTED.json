@@ -1,0 +1,124 @@
+{
+  "schema_version": "0.6",
+  "session_id": "DEMO-003",
+  "students": [
+    {
+      "student_id": "STUDENT_A",
+      "evidence": [
+        {
+          "evidence_id": "DEMO-003:EV-A-01",
+          "turn_id": "T02",
+          "context_turn_ids": [
+            "T01"
+          ],
+          "quote": "I prefer the train because it is cheaper.",
+          "meaning_origin": "teacher",
+          "form_origin": "teacher",
+          "production_mode": "repetition_after_teacher_model",
+          "support": "immediate_teacher_model",
+          "observed": "Repite literalmente la oración de T01.",
+          "phenomenon": "Repetición de una preferencia justificada.",
+          "interpretation": "Participación con un modelo completo.",
+          "derivation": "T01 suministra tanto elección como razón; T02 reproduce ambas.",
+          "limits": "No prueba elección propia ni comprensión semántica.",
+          "counterevidence": []
+        },
+        {
+          "evidence_id": "DEMO-003:EV-A-02",
+          "turn_id": "T08",
+          "context_turn_ids": [
+            "T07",
+            "T09",
+            "T10"
+          ],
+          "quote": "Because... I don't know how to say it.",
+          "meaning_origin": "uncertain",
+          "form_origin": "learner",
+          "production_mode": "help_request",
+          "support": "guided_question",
+          "observed": "Inicia con Because y declara no saber cómo decirlo.",
+          "phenomenon": "Fricción expresiva y señalización de necesidad de ayuda.",
+          "interpretation": "No completa una razón propia en esta ocasión.",
+          "derivation": "T07 solicita motivo, T08 no lo completa y T09 ofrece una razón.",
+          "limits": "No sabemos si tenía una razón en mente ni si entendió toda la consigna.",
+          "counterevidence": []
+        },
+        {
+          "evidence_id": "DEMO-003:EV-A-03",
+          "turn_id": "T10",
+          "context_turn_ids": [
+            "T07",
+            "T08",
+            "T09"
+          ],
+          "quote": "Yes, because it is comfortable.",
+          "meaning_origin": "teacher",
+          "form_origin": "teacher",
+          "production_mode": "guided_response",
+          "support": "suggested_meaning",
+          "observed": "Acepta la razón sugerida por el docente.",
+          "phenomenon": "Continuación con apoyo.",
+          "interpretation": "Sostiene el intercambio utilizando significado ofrecido.",
+          "derivation": "T09 contiene comfortable y T10 lo reproduce.",
+          "limits": "No acredita autoría del motivo ni adquisición.",
+          "counterevidence": []
+        }
+      ],
+      "source_limits": [
+        "Extracto breve; sin audio ni historial."
+      ]
+    },
+    {
+      "student_id": "STUDENT_B",
+      "evidence": [
+        {
+          "evidence_id": "DEMO-003:EV-B-01",
+          "turn_id": "T04",
+          "context_turn_ids": [
+            "T01",
+            "T03"
+          ],
+          "quote": "I prefer the bus because I can see the mountains.",
+          "meaning_origin": "learner",
+          "form_origin": "co_constructed",
+          "production_mode": "situated_own_use",
+          "support": "prior_teacher_exposure",
+          "observed": "Elige bus y menciona las montañas.",
+          "phenomenon": "Preferencia y justificación con significado propio.",
+          "interpretation": "Expresa una razón propia situada.",
+          "derivation": "La elección y la razón difieren de T01; la estructura causal ya se había ofrecido.",
+          "limits": "No demuestra autonomía formal completa ni transferencia.",
+          "counterevidence": [
+            "T01 expone el patrón I prefer ... because ... antes de la respuesta."
+          ]
+        },
+        {
+          "evidence_id": "DEMO-003:EV-B-02",
+          "turn_id": "T06",
+          "context_turn_ids": [
+            "T01",
+            "T04",
+            "T05"
+          ],
+          "quote": "Because I like nature, and I can take pictures.",
+          "meaning_origin": "learner",
+          "form_origin": "uncertain",
+          "production_mode": "situated_own_use",
+          "support": "guided_question",
+          "observed": "Amplía con naturaleza y fotografía.",
+          "phenomenon": "Expansión causal de una razón.",
+          "interpretation": "Puede desarrollar una explicación breve en este intercambio.",
+          "derivation": "T05 pregunta por el motivo y T06 aporta dos ideas pertinentes no suministradas en T05.",
+          "limits": "No prueba argumento ante desacuerdo o estabilidad en otro contexto. La exposición al patrón causal de T01 limita la independencia formal.",
+          "counterevidence": []
+        }
+      ],
+      "source_limits": [
+        "Exposición a T01; sin audio ni historial."
+      ]
+    }
+  ],
+  "global_limits": [
+    "Datos sintéticos. No se infiere dominio global o aprendizaje estable."
+  ]
+}

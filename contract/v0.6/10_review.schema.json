@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "base_version": {
+      "type": "integer"
+    },
+    "teacher_id": {
+      "type": "string"
+    },
+    "student_reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "student_id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "adjust",
+              "reject"
+            ]
+          },
+          "effective_priority": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "student_id",
+          "action",
+          "effective_priority",
+          "rationale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "group_action": {
+      "type": "string",
+      "enum": [
+        "approve",
+        "adjust",
+        "reject"
+      ]
+    },
+    "group_curriculum_theme": {
+      "type": "string"
+    },
+    "group_curriculum_objective": {
+      "type": "string"
+    },
+    "teacher_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "base_version",
+    "teacher_id",
+    "student_reviews",
+    "group_action",
+    "group_curriculum_theme",
+    "group_curriculum_objective",
+    "teacher_note"
+  ],
+  "additionalProperties": false
+}

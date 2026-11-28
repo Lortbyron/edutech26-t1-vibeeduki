@@ -1,0 +1,828 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "0.6"
+      ]
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "students": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "student_id": {
+            "type": "string"
+          },
+          "language_profile": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dimension": {
+                  "type": "string",
+                  "enum": [
+                    "comprehension",
+                    "expression",
+                    "vocabulary",
+                    "functional_grammar",
+                    "discourse",
+                    "interaction",
+                    "communicative_strategies",
+                    "autonomy_transfer"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "no_evidence",
+                    "supported",
+                    "situated_own_use",
+                    "independent_observed",
+                    "transfer_observed"
+                  ]
+                },
+                "observed": {
+                  "type": "string"
+                },
+                "observed_difficulty": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "still_unknown": {
+                  "type": "string"
+                },
+                "historical_evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "dimension",
+                "status",
+                "observed",
+                "observed_difficulty",
+                "evidence_ids",
+                "still_unknown",
+                "historical_evidence_ids"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "priority": {
+            "type": "object",
+            "properties": {
+              "statement": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rule_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "M01",
+                    "M02",
+                    "M03",
+                    "M04",
+                    "M05",
+                    "M06",
+                    "M07",
+                    "M08",
+                    "M09",
+                    "M10"
+                  ]
+                }
+              },
+              "alternative": {
+                "type": "string"
+              },
+              "milestone": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "proposed"
+                ]
+              },
+              "historical_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "statement",
+              "reason",
+              "evidence_ids",
+              "rule_ids",
+              "alternative",
+              "milestone",
+              "status",
+              "historical_evidence_ids"
+            ],
+            "additionalProperties": false
+          },
+          "teacher_guidance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "teacher_turn_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "observed_move": {
+                  "type": "string"
+                },
+                "observed_response": {
+                  "type": "string"
+                },
+                "pedagogical_value": {
+                  "type": "string"
+                },
+                "evidence_limit": {
+                  "type": "string"
+                },
+                "recommendation": {
+                  "type": "string"
+                },
+                "timing": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "string"
+                },
+                "adapt_if": {
+                  "type": "string"
+                },
+                "next_evidence": {
+                  "type": "string"
+                },
+                "decision_rule": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "teacher_turn_ids",
+                "evidence_ids",
+                "observed_move",
+                "observed_response",
+                "pedagogical_value",
+                "evidence_limit",
+                "recommendation",
+                "timing",
+                "example",
+                "adapt_if",
+                "next_evidence",
+                "decision_rule"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "longitudinal_interpretation": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string"
+              },
+              "watchlist": {
+                "type": "string"
+              },
+              "discovery": {
+                "type": "string"
+              },
+              "counterevidence": {
+                "type": "string"
+              },
+              "comparability_limit": {
+                "type": "string"
+              },
+              "current_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "historical_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "previous_decision_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "followup_status": {
+                "type": "string",
+                "enum": [
+                  "observed_consistent",
+                  "observed_different",
+                  "unknown",
+                  "no_previous_decision"
+                ]
+              },
+              "followup_reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "summary",
+              "watchlist",
+              "discovery",
+              "counterevidence",
+              "comparability_limit",
+              "current_evidence_ids",
+              "historical_evidence_ids",
+              "previous_decision_id",
+              "followup_status",
+              "followup_reason"
+            ],
+            "additionalProperties": false
+          },
+          "route_horizon": {
+            "type": "object",
+            "properties": {
+              "now": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string"
+              },
+              "later": {
+                "type": "string"
+              },
+              "open_threads": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "deferred_threads": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "observable_milestone": {
+                "type": "string"
+              },
+              "trajectory_steps": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "horizon": {
+                      "type": "string",
+                      "enum": [
+                        "NOW",
+                        "NEXT",
+                        "LATER"
+                      ]
+                    },
+                    "task_theme": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "communicative_function": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "linguistic_focus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "observable_milestone": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "horizon",
+                    "task_theme",
+                    "communicative_function",
+                    "linguistic_focus",
+                    "observable_milestone"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "now",
+              "next",
+              "later",
+              "open_threads",
+              "deferred_threads",
+              "observable_milestone",
+              "trajectory_steps"
+            ],
+            "additionalProperties": false
+          },
+          "reach_control": {
+            "type": "object",
+            "properties": {
+              "reach": {
+                "type": "string",
+                "minLength": 1
+              },
+              "control": {
+                "type": "string",
+                "minLength": 1
+              },
+              "current_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "historical_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "limitations": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "reach",
+              "control",
+              "current_evidence_ids",
+              "historical_evidence_ids",
+              "limitations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "student_id",
+          "language_profile",
+          "priority",
+          "teacher_guidance",
+          "longitudinal_interpretation",
+          "route_horizon",
+          "reach_control"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "global_limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "group_teacher_brief": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft_proposed"
+          ]
+        },
+        "curriculum_theme": {
+          "type": "string"
+        },
+        "curriculum_objective": {
+          "type": "string"
+        },
+        "curriculum_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "class_minutes": {
+          "type": "integer"
+        },
+        "adaptation_minutes": {
+          "type": "integer"
+        },
+        "unchanged_plan_minutes": {
+          "type": "integer"
+        },
+        "quick_view": {
+          "type": "string"
+        },
+        "observable_objective": {
+          "type": "string"
+        },
+        "continuity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "student_id": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "student_id",
+              "summary",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "preparation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "material": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "student_instruction": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "cost_usd": {
+                    "type": "integer"
+                  },
+                  "details": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "cost_usd",
+                  "details"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "constraint": {
+              "type": "string"
+            },
+            "followup_prompt": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "student_instruction",
+            "options",
+            "constraint",
+            "followup_prompt"
+          ],
+          "additionalProperties": false
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "minutes": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "common_instruction": {
+                "type": "string"
+              },
+              "student_action": {
+                "type": "string"
+              },
+              "teacher_action": {
+                "type": "string"
+              },
+              "transition": {
+                "type": "string"
+              },
+              "adaptations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "student_id": {
+                      "type": "string"
+                    },
+                    "priority_ref": {
+                      "type": "string"
+                    },
+                    "when": {
+                      "type": "string"
+                    },
+                    "teacher_move": {
+                      "type": "string"
+                    },
+                    "exact_language": {
+                      "type": "string"
+                    },
+                    "expected_evidence": {
+                      "type": "string"
+                    },
+                    "continue_if": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "student_id",
+                    "priority_ref",
+                    "when",
+                    "teacher_move",
+                    "exact_language",
+                    "expected_evidence",
+                    "continue_if"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "minutes",
+              "name",
+              "common_instruction",
+              "student_action",
+              "teacher_action",
+              "transition",
+              "adaptations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "language_feedback": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "student_id": {
+                "type": "string"
+              },
+              "condition": {
+                "type": "string"
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "example": {
+                "type": "string"
+              },
+              "variation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "student_id",
+              "condition",
+              "pattern",
+              "example",
+              "variation"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "route_and_pending": {
+          "type": "string"
+        },
+        "required_content": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "curriculum_theme",
+        "curriculum_objective",
+        "curriculum_constraints",
+        "class_minutes",
+        "adaptation_minutes",
+        "unchanged_plan_minutes",
+        "quick_view",
+        "observable_objective",
+        "continuity",
+        "preparation",
+        "material",
+        "phases",
+        "language_feedback",
+        "route_and_pending",
+        "required_content"
+      ],
+      "additionalProperties": false
+    },
+    "language_progress_transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "student_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_language": {
+            "type": "string",
+            "minLength": 1
+          },
+          "construct_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "item": {
+            "type": "string",
+            "minLength": 1
+          },
+          "item_type": {
+            "type": "string",
+            "enum": [
+              "word",
+              "chunk",
+              "functional_pattern",
+              "communicative_strategy"
+            ]
+          },
+          "communicative_function": {
+            "type": "string",
+            "minLength": 1
+          },
+          "first_session_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "first_session_order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "event": {
+            "type": "object",
+            "properties": {
+              "transition_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "session_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "session_order": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "from_state": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  null,
+                  "NEW",
+                  "NEGOTIATED",
+                  "CORRECTED",
+                  "RECYCLED",
+                  "REACTIVATED",
+                  "CONSOLIDATED_IN_NEW_CONTEXT",
+                  "CONSOLIDATED",
+                  "STORED/EXCLUDED",
+                  "PENDING_NOT_ACQUIRED"
+                ]
+              },
+              "state_normalized": {
+                "type": "string",
+                "enum": [
+                  "NEW",
+                  "NEGOTIATED",
+                  "CORRECTED",
+                  "RECYCLED",
+                  "REACTIVATED",
+                  "CONSOLIDATED_IN_NEW_CONTEXT",
+                  "CONSOLIDATED",
+                  "STORED/EXCLUDED",
+                  "PENDING_NOT_ACQUIRED"
+                ]
+              },
+              "state_detail": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "autonomy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "consolidation_basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "limitations": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "transition_id",
+              "session_id",
+              "session_order",
+              "from_state",
+              "state_normalized",
+              "state_detail",
+              "evidence_ids",
+              "autonomy",
+              "consolidation_basis",
+              "limitations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "item_id",
+          "student_id",
+          "target_language",
+          "construct_key",
+          "item",
+          "item_type",
+          "communicative_function",
+          "first_session_id",
+          "first_session_order",
+          "event"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "session_id",
+    "students",
+    "global_limits",
+    "group_teacher_brief",
+    "language_progress_transitions"
+  ],
+  "additionalProperties": false
+}

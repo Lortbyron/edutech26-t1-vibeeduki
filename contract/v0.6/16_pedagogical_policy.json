@@ -1,0 +1,86 @@
+{
+  "version": "0.6",
+  "purpose": "Motor de continuidad y decisión pedagógica",
+  "rulebook": "00_rulebook.md",
+  "rules": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16"
+  ],
+  "decision_rules": {
+    "M01": "Fuente insuficiente: observar o aclarar, no inferir",
+    "M02": "Repetición: oportunidad de significado propio",
+    "M03": "Fricción: aclarar intención y apoyo graduado",
+    "M04": "Significado propio: ampliar o contrastar",
+    "M05": "Comprensión ambigua: interpretar/actuar",
+    "M06": "Reach supera control: patrón focal",
+    "M07": "Reparación: preservar estrategia",
+    "M08": "Contraevidencia: revisar hipótesis",
+    "M09": "Reutilización: comprobar nuevo contexto",
+    "M10": "Autoridad docente: revisión y versionado"
+  },
+  "profile_dimensions": [
+    "comprehension",
+    "expression",
+    "vocabulary",
+    "functional_grammar",
+    "discourse",
+    "interaction",
+    "communicative_strategies",
+    "autonomy_transfer"
+  ],
+  "language_progress_states": [
+    "NEW",
+    "NEGOTIATED",
+    "CORRECTED",
+    "RECYCLED",
+    "REACTIVATED",
+    "CONSOLIDATED_IN_NEW_CONTEXT",
+    "CONSOLIDATED",
+    "STORED/EXCLUDED",
+    "PENDING_NOT_ACQUIRED"
+  ],
+  "constraints": {
+    "synthetic_only": true,
+    "source_first": true,
+    "separate_meaning_form": true,
+    "history_by_relevance": true,
+    "max_primary_priorities_per_student": 1,
+    "max_secondary_supports": 2,
+    "preserve_teacher_curriculum": true,
+    "single_group_brief": true,
+    "adaptation_minutes_from_teacher": true,
+    "automatic_consolidation_promotion": false,
+    "teacher_review_required": true,
+    "verified_readback_required": true,
+    "global_cefr_or_percent_scores": false
+  },
+  "demo_fixture": {
+    "sessions": 3,
+    "students": 2,
+    "class_minutes": 45,
+    "shared_adaptation_minutes": 15,
+    "phase_minutes": [
+      3,
+      5,
+      5,
+      2
+    ],
+    "template": "choice_budget",
+    "if_incompatible": "needs_review"
+  },
+  "note": "Propuesta de configuración mini; no es un release RC2, no garantiza ejecución ni validez pedagógica. Consultar Rulebook y prompts completos."
+}

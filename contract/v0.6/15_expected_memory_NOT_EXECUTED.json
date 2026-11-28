@@ -1,0 +1,104 @@
+{
+  "records": [
+    {
+      "item_id": "LP-A-REASON",
+      "student_id": "STUDENT_A",
+      "target_language": "English",
+      "construct_key": "justify_preference_because",
+      "item": "[preference] because [reason]",
+      "item_type": "functional_pattern",
+      "communicative_function": "Justificar una preferencia",
+      "first_session_id": "DEMO-001",
+      "first_session_order": 1,
+      "events": [
+        {
+          "transition_id": "LP-A-REASON:DEMO-001",
+          "session_id": "DEMO-001",
+          "session_order": 1,
+          "from_state": null,
+          "state_normalized": "PENDING_NOT_ACQUIRED",
+          "state_detail": "Reproduce preferencia causal del docente.",
+          "evidence_ids": [
+            "DEMO-001:EV-A-01"
+          ],
+          "autonomy": "Forma y significado modelados.",
+          "consolidation_basis": "Sin evidencia suficiente de adquisición.",
+          "limitations": "La frase repetida no prueba autonomía."
+        },
+        {
+          "transition_id": "LP-A-REASON:DEMO-002",
+          "session_id": "DEMO-002",
+          "session_order": 2,
+          "from_state": "PENDING_NOT_ACQUIRED",
+          "state_normalized": "NEGOTIATED",
+          "state_detail": "Intenta razón propia, negocia divertido/fun y completa con ayuda.",
+          "evidence_ids": [
+            "DEMO-002:EV-A-01",
+            "DEMO-002:EV-A-02"
+          ],
+          "autonomy": "Significado iniciado por estudiante, forma co-construida.",
+          "consolidation_basis": "Muestra de negociación, no consolidación.",
+          "limitations": "No sabemos retención posterior ni independencia formal."
+        },
+        {
+          "transition_id": "LP-A-REASON:DEMO-003",
+          "session_id": "DEMO-003",
+          "session_order": 3,
+          "from_state": "NEGOTIATED",
+          "state_normalized": "NEGOTIATED",
+          "state_detail": "Nueva muestra asistida y fricción; se mantiene estado histórico de negociación, no se acredita nueva negociación léxica ni pérdida.",
+          "evidence_ids": [
+            "DEMO-003:EV-A-01",
+            "DEMO-003:EV-A-02",
+            "DEMO-003:EV-A-03"
+          ],
+          "autonomy": "Modelo inmediato y significado sugerido; intento propio incompleto.",
+          "consolidation_basis": "Se conserva la negociación previa; no hay base para consolidar.",
+          "limitations": "No comparar automáticamente condiciones distintas ni declarar regresión."
+        }
+      ]
+    },
+    {
+      "item_id": "LP-B-REASON",
+      "student_id": "STUDENT_B",
+      "target_language": "English",
+      "construct_key": "justify_preference_because",
+      "item": "[preference] because [reason]",
+      "item_type": "functional_pattern",
+      "communicative_function": "Justificar una preferencia",
+      "first_session_id": "DEMO-002",
+      "first_session_order": 2,
+      "events": [
+        {
+          "transition_id": "LP-B-REASON:DEMO-002",
+          "session_id": "DEMO-002",
+          "session_order": 2,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Primera aparición registrada de justificación causal propia.",
+          "evidence_ids": [
+            "DEMO-002:EV-B-01"
+          ],
+          "autonomy": "Significado propio; exposición previa al modelo.",
+          "consolidation_basis": "Primera muestra válida, no consolidación.",
+          "limitations": "Forma independiente no demostrada."
+        },
+        {
+          "transition_id": "LP-B-REASON:DEMO-003",
+          "session_id": "DEMO-003",
+          "session_order": 3,
+          "from_state": "NEW",
+          "state_normalized": "RECYCLED",
+          "state_detail": "Reutiliza la función causal con razones propias en viajes.",
+          "evidence_ids": [
+            "DEMO-003:EV-B-01",
+            "DEMO-003:EV-B-02"
+          ],
+          "autonomy": "Significado propio; exposición causal previa documentada.",
+          "consolidation_basis": "Reaparición en otro contexto, no basta para consolidación.",
+          "limitations": "No se demuestra transferencia autónoma estable."
+        }
+      ]
+    }
+  ]
+}

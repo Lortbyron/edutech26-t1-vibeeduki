@@ -1,0 +1,160 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "0.6"
+      ]
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "students": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "student_id": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "evidence_id": {
+                  "type": "string"
+                },
+                "turn_id": {
+                  "type": "string"
+                },
+                "context_turn_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "meaning_origin": {
+                  "type": "string",
+                  "enum": [
+                    "learner",
+                    "teacher",
+                    "material",
+                    "co_constructed",
+                    "uncertain",
+                    "not_applicable"
+                  ]
+                },
+                "form_origin": {
+                  "type": "string",
+                  "enum": [
+                    "learner",
+                    "teacher",
+                    "material",
+                    "co_constructed",
+                    "uncertain",
+                    "not_applicable"
+                  ]
+                },
+                "production_mode": {
+                  "type": "string",
+                  "enum": [
+                    "repetition_after_teacher_model",
+                    "guided_response",
+                    "situated_own_use",
+                    "spontaneous",
+                    "reading",
+                    "prepared",
+                    "repair",
+                    "help_request",
+                    "other",
+                    "uncertain"
+                  ]
+                },
+                "support": {
+                  "type": "string",
+                  "enum": [
+                    "immediate_teacher_model",
+                    "prior_teacher_exposure",
+                    "guided_question",
+                    "suggested_meaning",
+                    "scaffolding",
+                    "none_observed",
+                    "unknown"
+                  ]
+                },
+                "observed": {
+                  "type": "string"
+                },
+                "phenomenon": {
+                  "type": "string"
+                },
+                "interpretation": {
+                  "type": "string"
+                },
+                "derivation": {
+                  "type": "string"
+                },
+                "limits": {
+                  "type": "string"
+                },
+                "counterevidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "evidence_id",
+                "turn_id",
+                "context_turn_ids",
+                "quote",
+                "meaning_origin",
+                "form_origin",
+                "production_mode",
+                "support",
+                "observed",
+                "phenomenon",
+                "interpretation",
+                "derivation",
+                "limits",
+                "counterevidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "source_limits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "student_id",
+          "evidence",
+          "source_limits"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "global_limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "session_id",
+    "students",
+    "global_limits"
+  ],
+  "additionalProperties": false
+}

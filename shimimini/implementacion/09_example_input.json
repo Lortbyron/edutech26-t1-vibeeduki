@@ -1,0 +1,449 @@
+{
+  "current": {
+    "session_id": "DEMO-003",
+    "objective": "Express and justify a travel preference",
+    "target_language": "English",
+    "synthetic_data": true,
+    "participants": [
+      {
+        "id": "STUDENT_A",
+        "role": "student"
+      },
+      {
+        "id": "STUDENT_B",
+        "role": "student"
+      },
+      {
+        "id": "TEACHER",
+        "role": "teacher"
+      }
+    ],
+    "turns": [
+      {
+        "id": "T01",
+        "speaker_id": "TEACHER",
+        "text": "I prefer the train because it is cheaper. Can you say that?"
+      },
+      {
+        "id": "T02",
+        "speaker_id": "STUDENT_A",
+        "text": "I prefer the train because it is cheaper."
+      },
+      {
+        "id": "T03",
+        "speaker_id": "TEACHER",
+        "text": "What about you? How would you travel?"
+      },
+      {
+        "id": "T04",
+        "speaker_id": "STUDENT_B",
+        "text": "I prefer the bus because I can see the mountains."
+      },
+      {
+        "id": "T05",
+        "speaker_id": "TEACHER",
+        "text": "Why do you like travelling through the mountains?"
+      },
+      {
+        "id": "T06",
+        "speaker_id": "STUDENT_B",
+        "text": "Because I like nature, and I can take pictures."
+      },
+      {
+        "id": "T07",
+        "speaker_id": "TEACHER",
+        "text": "Student A, can you tell me why you prefer the train?"
+      },
+      {
+        "id": "T08",
+        "speaker_id": "STUDENT_A",
+        "text": "Because... I don't know how to say it."
+      },
+      {
+        "id": "T09",
+        "speaker_id": "TEACHER",
+        "text": "Because it is comfortable?"
+      },
+      {
+        "id": "T10",
+        "speaker_id": "STUDENT_A",
+        "text": "Yes, because it is comfortable."
+      }
+    ],
+    "session_order": 3
+  },
+  "next_curriculum": {
+    "theme": "Weekend activities and making plans",
+    "objective": "Express and justify preferences when planning a weekend",
+    "required_content": [
+      "weekend activities",
+      "express preferences and give reasons"
+    ],
+    "fixed_constraints": [
+      "Keep the teacher-selected curriculum theme and objective.",
+      "One shared classroom activity; adaptations are embedded in the same phases."
+    ],
+    "class_minutes": 45,
+    "adaptation_minutes": 15,
+    "target_language": "English",
+    "teacher_context": "Grupo ficticio; el docente sigue su secuencia curricular. El bloque de 15 minutos se inserta en una clase de 45 minutos; los demás 30 minutos permanecen en su plan."
+  },
+  "history": {
+    "history_status": "available_fixture",
+    "sessions": [
+      {
+        "source": {
+          "session_id": "DEMO-001",
+          "session_order": 1,
+          "objective": "Express food preferences",
+          "target_language": "English",
+          "synthetic_data": true,
+          "participants": [
+            {
+              "id": "STUDENT_A",
+              "role": "student"
+            },
+            {
+              "id": "STUDENT_B",
+              "role": "student"
+            },
+            {
+              "id": "TEACHER",
+              "role": "teacher"
+            }
+          ],
+          "turns": [
+            {
+              "id": "T01",
+              "speaker_id": "TEACHER",
+              "text": "I like pizza because it is delicious. Please repeat."
+            },
+            {
+              "id": "T02",
+              "speaker_id": "STUDENT_A",
+              "text": "I like pizza because it is delicious."
+            },
+            {
+              "id": "T03",
+              "speaker_id": "TEACHER",
+              "text": "What food do you like?"
+            },
+            {
+              "id": "T04",
+              "speaker_id": "STUDENT_B",
+              "text": "I like pasta."
+            }
+          ]
+        },
+        "evidence": {
+          "schema_version": "0.6",
+          "session_id": "DEMO-001",
+          "students": [
+            {
+              "student_id": "STUDENT_A",
+              "evidence": [
+                {
+                  "evidence_id": "DEMO-001:EV-A-01",
+                  "turn_id": "T02",
+                  "context_turn_ids": [
+                    "T01"
+                  ],
+                  "quote": "I like pizza because it is delicious.",
+                  "meaning_origin": "teacher",
+                  "form_origin": "teacher",
+                  "production_mode": "repetition_after_teacher_model",
+                  "support": "immediate_teacher_model",
+                  "observed": "Repite la frase completa.",
+                  "phenomenon": "Preferencia causal modelada.",
+                  "interpretation": "Participa mediante repetición.",
+                  "derivation": "T01 proporciona forma y razón.",
+                  "limits": "No demuestra significado propio.",
+                  "counterevidence": []
+                }
+              ],
+              "source_limits": [
+                "Fragmento sintético breve."
+              ]
+            },
+            {
+              "student_id": "STUDENT_B",
+              "evidence": [
+                {
+                  "evidence_id": "DEMO-001:EV-B-01",
+                  "turn_id": "T04",
+                  "context_turn_ids": [
+                    "T03",
+                    "T01"
+                  ],
+                  "quote": "I like pasta.",
+                  "meaning_origin": "learner",
+                  "form_origin": "uncertain",
+                  "production_mode": "situated_own_use",
+                  "support": "prior_teacher_exposure",
+                  "observed": "Responde con otra comida.",
+                  "phenomenon": "Preferencia situada.",
+                  "interpretation": "Selecciona pasta; no ofrece razón.",
+                  "derivation": "T03 pide preferencia; T01 contiene un modelo de I like.",
+                  "limits": "No prueba control formal ni incapacidad de justificar.",
+                  "counterevidence": []
+                }
+              ],
+              "source_limits": [
+                "Fragmento sintético breve."
+              ]
+            }
+          ],
+          "global_limits": [
+            "Fixture sintético; no ejecución de IA."
+          ]
+        },
+        "fixture_status": "authored_synthetic_not_executed"
+      },
+      {
+        "source": {
+          "session_id": "DEMO-002",
+          "session_order": 2,
+          "objective": "Express leisure preferences",
+          "target_language": "English",
+          "synthetic_data": true,
+          "participants": [
+            {
+              "id": "STUDENT_A",
+              "role": "student"
+            },
+            {
+              "id": "STUDENT_B",
+              "role": "student"
+            },
+            {
+              "id": "TEACHER",
+              "role": "teacher"
+            }
+          ],
+          "turns": [
+            {
+              "id": "T01",
+              "speaker_id": "TEACHER",
+              "text": "What do you like doing after school? Why?"
+            },
+            {
+              "id": "T02",
+              "speaker_id": "STUDENT_A",
+              "text": "I like football because... How do you say divertido?"
+            },
+            {
+              "id": "T03",
+              "speaker_id": "TEACHER",
+              "text": "Fun."
+            },
+            {
+              "id": "T04",
+              "speaker_id": "STUDENT_A",
+              "text": "Because it is fun."
+            },
+            {
+              "id": "T05",
+              "speaker_id": "TEACHER",
+              "text": "What about you?"
+            },
+            {
+              "id": "T06",
+              "speaker_id": "STUDENT_B",
+              "text": "I prefer football because I play with my friends."
+            }
+          ]
+        },
+        "evidence": {
+          "schema_version": "0.6",
+          "session_id": "DEMO-002",
+          "students": [
+            {
+              "student_id": "STUDENT_A",
+              "evidence": [
+                {
+                  "evidence_id": "DEMO-002:EV-A-01",
+                  "turn_id": "T02",
+                  "context_turn_ids": [
+                    "T01",
+                    "T03",
+                    "T04"
+                  ],
+                  "quote": "I like football because... How do you say divertido?",
+                  "meaning_origin": "learner",
+                  "form_origin": "co_constructed",
+                  "production_mode": "help_request",
+                  "support": "guided_question",
+                  "observed": "Elige fútbol e inicia una razón; pide traducción de divertido.",
+                  "phenomenon": "Búsqueda léxica y petición de ayuda.",
+                  "interpretation": "Indicio de intención propia y estrategia de recuperación.",
+                  "derivation": "La palabra divertido procede del estudiante; el profesor luego traduce.",
+                  "limits": "No demuestra justificación completa sin ayuda.",
+                  "counterevidence": []
+                },
+                {
+                  "evidence_id": "DEMO-002:EV-A-02",
+                  "turn_id": "T04",
+                  "context_turn_ids": [
+                    "T02",
+                    "T03"
+                  ],
+                  "quote": "Because it is fun.",
+                  "meaning_origin": "learner",
+                  "form_origin": "co_constructed",
+                  "production_mode": "guided_response",
+                  "support": "scaffolding",
+                  "observed": "Completa la razón después de recibir fun.",
+                  "phenomenon": "Reutilización inmediata de apoyo léxico.",
+                  "interpretation": "Expresa la razón propia con ayuda.",
+                  "derivation": "T02 aporta divertido y T03 la traducción.",
+                  "limits": "No prueba recuperación independiente.",
+                  "counterevidence": []
+                }
+              ],
+              "source_limits": [
+                "Fragmento sintético breve."
+              ]
+            },
+            {
+              "student_id": "STUDENT_B",
+              "evidence": [
+                {
+                  "evidence_id": "DEMO-002:EV-B-01",
+                  "turn_id": "T06",
+                  "context_turn_ids": [
+                    "T01",
+                    "T02",
+                    "T04",
+                    "T05"
+                  ],
+                  "quote": "I prefer football because I play with my friends.",
+                  "meaning_origin": "learner",
+                  "form_origin": "uncertain",
+                  "production_mode": "situated_own_use",
+                  "support": "prior_teacher_exposure",
+                  "observed": "Elige fútbol y menciona a sus amigos.",
+                  "phenomenon": "Justificación propia situada.",
+                  "interpretation": "Aporta una razón propia.",
+                  "derivation": "Ha oído because en respuestas previas; no hay modelo inmediato del docente para esta frase.",
+                  "limits": "No demuestra autonomía formal plena.",
+                  "counterevidence": []
+                }
+              ],
+              "source_limits": [
+                "Fragmento sintético breve."
+              ]
+            }
+          ],
+          "global_limits": [
+            "Fixture sintético; no ejecución de IA."
+          ]
+        },
+        "fixture_status": "authored_synthetic_not_executed"
+      }
+    ],
+    "previous_effective_decisions": [
+      {
+        "decision_id": "HIST-A-002",
+        "student_id": "STUDENT_A",
+        "session_id": "DEMO-002",
+        "status": "approved_verified_fixture",
+        "priority": "Recuperar una razón propia con ayuda léxica ajustada.",
+        "evidence_ids": [
+          "DEMO-002:EV-A-01",
+          "DEMO-002:EV-A-02"
+        ],
+        "implementation": "Pedir razón antes de sugerir contenido; ofrecer palabra si hace falta."
+      },
+      {
+        "decision_id": "HIST-B-002",
+        "student_id": "STUDENT_B",
+        "session_id": "DEMO-002",
+        "status": "approved_verified_fixture",
+        "priority": "Ampliar una justificación propia en otro tema.",
+        "evidence_ids": [
+          "DEMO-002:EV-B-01"
+        ],
+        "implementation": "Formular una pregunta abierta y pedir una razón adicional."
+      }
+    ],
+    "limitations": [
+      "Registros sintéticos redactados manualmente para probar el flujo; no representan datos o aprobaciones reales.",
+      "El historial es reducido; no demuestra adquisición estable."
+    ],
+    "language_progress": [
+      {
+        "item_id": "LP-A-REASON",
+        "student_id": "STUDENT_A",
+        "target_language": "English",
+        "construct_key": "justify_preference_because",
+        "item": "[preference] because [reason]",
+        "item_type": "functional_pattern",
+        "communicative_function": "Justificar una preferencia",
+        "first_session_id": "DEMO-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "LP-A-REASON:DEMO-001",
+            "session_id": "DEMO-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "PENDING_NOT_ACQUIRED",
+            "state_detail": "Reproduce preferencia causal del docente.",
+            "evidence_ids": [
+              "DEMO-001:EV-A-01"
+            ],
+            "autonomy": "Forma y significado modelados.",
+            "consolidation_basis": "Sin evidencia suficiente de adquisición.",
+            "limitations": "La frase repetida no prueba autonomía."
+          },
+          {
+            "transition_id": "LP-A-REASON:DEMO-002",
+            "session_id": "DEMO-002",
+            "session_order": 2,
+            "from_state": "PENDING_NOT_ACQUIRED",
+            "state_normalized": "NEGOTIATED",
+            "state_detail": "Intenta razón propia, negocia divertido/fun y completa con ayuda.",
+            "evidence_ids": [
+              "DEMO-002:EV-A-01",
+              "DEMO-002:EV-A-02"
+            ],
+            "autonomy": "Significado iniciado por estudiante, forma co-construida.",
+            "consolidation_basis": "Muestra de negociación, no consolidación.",
+            "limitations": "No sabemos retención posterior ni independencia formal."
+          }
+        ]
+      },
+      {
+        "item_id": "LP-B-REASON",
+        "student_id": "STUDENT_B",
+        "target_language": "English",
+        "construct_key": "justify_preference_because",
+        "item": "[preference] because [reason]",
+        "item_type": "functional_pattern",
+        "communicative_function": "Justificar una preferencia",
+        "first_session_id": "DEMO-002",
+        "first_session_order": 2,
+        "events": [
+          {
+            "transition_id": "LP-B-REASON:DEMO-002",
+            "session_id": "DEMO-002",
+            "session_order": 2,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Primera aparición registrada de justificación causal propia.",
+            "evidence_ids": [
+              "DEMO-002:EV-B-01"
+            ],
+            "autonomy": "Significado propio; exposición previa al modelo.",
+            "consolidation_basis": "Primera muestra válida, no consolidación.",
+            "limitations": "Forma independiente no demostrada."
+          }
+        ]
+      }
+    ],
+    "continuity_notes": {
+      "status": "not_documented",
+      "notes": []
+    }
+  }
+}

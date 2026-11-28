@@ -1,0 +1,16 @@
+{
+  "theme": "Weekend activities and making plans",
+  "objective": "Express and justify preferences when planning a weekend",
+  "required_content": [
+    "weekend activities",
+    "express preferences and give reasons"
+  ],
+  "fixed_constraints": [
+    "Keep the teacher-selected curriculum theme and objective.",
+    "One shared classroom activity; adaptations are embedded in the same phases."
+  ],
+  "class_minutes": 45,
+  "adaptation_minutes": 15,
+  "target_language": "English",
+  "teacher_context": "Grupo ficticio; el docente sigue su secuencia curricular. El bloque de 15 minutos se inserta en una clase de 45 minutos; los demás 30 minutos permanecen en su plan."
+}

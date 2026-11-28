@@ -1,0 +1,674 @@
+{
+  "type": "object",
+  "properties": {
+    "current": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "session_order": {
+          "type": "integer"
+        },
+        "objective": {
+          "type": "string"
+        },
+        "target_language": {
+          "type": "string"
+        },
+        "synthetic_data": {
+          "type": "boolean"
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "teacher",
+                  "student"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "role"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "turns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "speaker_id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "speaker_id",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "session_id",
+        "session_order",
+        "objective",
+        "target_language",
+        "synthetic_data",
+        "participants",
+        "turns"
+      ],
+      "additionalProperties": false
+    },
+    "next_curriculum": {
+      "type": "object",
+      "properties": {
+        "theme": {
+          "type": "string"
+        },
+        "objective": {
+          "type": "string"
+        },
+        "required_content": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fixed_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "class_minutes": {
+          "type": "integer"
+        },
+        "adaptation_minutes": {
+          "type": "integer"
+        },
+        "target_language": {
+          "type": "string"
+        },
+        "teacher_context": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "theme",
+        "objective",
+        "required_content",
+        "fixed_constraints",
+        "class_minutes",
+        "adaptation_minutes",
+        "target_language",
+        "teacher_context"
+      ],
+      "additionalProperties": false
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "history_status": {
+          "type": "string",
+          "enum": [
+            "available_fixture",
+            "available_verified",
+            "unavailable",
+            "no_prior_history"
+          ]
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string"
+                  },
+                  "session_order": {
+                    "type": "integer"
+                  },
+                  "objective": {
+                    "type": "string"
+                  },
+                  "target_language": {
+                    "type": "string"
+                  },
+                  "synthetic_data": {
+                    "type": "boolean"
+                  },
+                  "participants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "teacher",
+                            "student"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "role"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "turns": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "speaker_id": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "speaker_id",
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "session_id",
+                  "session_order",
+                  "objective",
+                  "target_language",
+                  "synthetic_data",
+                  "participants",
+                  "turns"
+                ],
+                "additionalProperties": false
+              },
+              "evidence": {
+                "type": "object",
+                "properties": {
+                  "schema_version": {
+                    "type": "string",
+                    "enum": [
+                      "0.6"
+                    ]
+                  },
+                  "session_id": {
+                    "type": "string"
+                  },
+                  "students": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "student_id": {
+                          "type": "string"
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "turn_id": {
+                                "type": "string"
+                              },
+                              "context_turn_ids": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "quote": {
+                                "type": "string"
+                              },
+                              "meaning_origin": {
+                                "type": "string",
+                                "enum": [
+                                  "learner",
+                                  "teacher",
+                                  "material",
+                                  "co_constructed",
+                                  "uncertain",
+                                  "not_applicable"
+                                ]
+                              },
+                              "form_origin": {
+                                "type": "string",
+                                "enum": [
+                                  "learner",
+                                  "teacher",
+                                  "material",
+                                  "co_constructed",
+                                  "uncertain",
+                                  "not_applicable"
+                                ]
+                              },
+                              "production_mode": {
+                                "type": "string",
+                                "enum": [
+                                  "repetition_after_teacher_model",
+                                  "guided_response",
+                                  "situated_own_use",
+                                  "spontaneous",
+                                  "reading",
+                                  "prepared",
+                                  "repair",
+                                  "help_request",
+                                  "other",
+                                  "uncertain"
+                                ]
+                              },
+                              "support": {
+                                "type": "string",
+                                "enum": [
+                                  "immediate_teacher_model",
+                                  "prior_teacher_exposure",
+                                  "guided_question",
+                                  "suggested_meaning",
+                                  "scaffolding",
+                                  "none_observed",
+                                  "unknown"
+                                ]
+                              },
+                              "observed": {
+                                "type": "string"
+                              },
+                              "phenomenon": {
+                                "type": "string"
+                              },
+                              "interpretation": {
+                                "type": "string"
+                              },
+                              "derivation": {
+                                "type": "string"
+                              },
+                              "limits": {
+                                "type": "string"
+                              },
+                              "counterevidence": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "evidence_id",
+                              "turn_id",
+                              "context_turn_ids",
+                              "quote",
+                              "meaning_origin",
+                              "form_origin",
+                              "production_mode",
+                              "support",
+                              "observed",
+                              "phenomenon",
+                              "interpretation",
+                              "derivation",
+                              "limits",
+                              "counterevidence"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "source_limits": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "student_id",
+                        "evidence",
+                        "source_limits"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "global_limits": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "schema_version",
+                  "session_id",
+                  "students",
+                  "global_limits"
+                ],
+                "additionalProperties": false
+              },
+              "fixture_status": {
+                "type": "string",
+                "enum": [
+                  "authored_synthetic_not_executed",
+                  "verified_runtime"
+                ]
+              }
+            },
+            "required": [
+              "source",
+              "evidence",
+              "fixture_status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "previous_effective_decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "decision_id": {
+                "type": "string"
+              },
+              "student_id": {
+                "type": "string"
+              },
+              "session_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "approved_verified_fixture",
+                  "approved_verified"
+                ]
+              },
+              "priority": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "implementation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "decision_id",
+              "student_id",
+              "session_id",
+              "status",
+              "priority",
+              "evidence_ids",
+              "implementation"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "language_progress": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "student_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target_language": {
+                "type": "string",
+                "minLength": 1
+              },
+              "construct_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "item": {
+                "type": "string",
+                "minLength": 1
+              },
+              "item_type": {
+                "type": "string",
+                "enum": [
+                  "word",
+                  "chunk",
+                  "functional_pattern",
+                  "communicative_strategy"
+                ]
+              },
+              "communicative_function": {
+                "type": "string",
+                "minLength": 1
+              },
+              "first_session_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "first_session_order": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "events": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "transition_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "session_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "session_order": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "from_state": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        null,
+                        "NEW",
+                        "NEGOTIATED",
+                        "CORRECTED",
+                        "RECYCLED",
+                        "REACTIVATED",
+                        "CONSOLIDATED_IN_NEW_CONTEXT",
+                        "CONSOLIDATED",
+                        "STORED/EXCLUDED",
+                        "PENDING_NOT_ACQUIRED"
+                      ]
+                    },
+                    "state_normalized": {
+                      "type": "string",
+                      "enum": [
+                        "NEW",
+                        "NEGOTIATED",
+                        "CORRECTED",
+                        "RECYCLED",
+                        "REACTIVATED",
+                        "CONSOLIDATED_IN_NEW_CONTEXT",
+                        "CONSOLIDATED",
+                        "STORED/EXCLUDED",
+                        "PENDING_NOT_ACQUIRED"
+                      ]
+                    },
+                    "state_detail": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "autonomy": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "consolidation_basis": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "limitations": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "transition_id",
+                    "session_id",
+                    "session_order",
+                    "from_state",
+                    "state_normalized",
+                    "state_detail",
+                    "evidence_ids",
+                    "autonomy",
+                    "consolidation_basis",
+                    "limitations"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "item_id",
+              "student_id",
+              "target_language",
+              "construct_key",
+              "item",
+              "item_type",
+              "communicative_function",
+              "first_session_id",
+              "first_session_order",
+              "events"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "continuity_notes": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "not_documented",
+                "available"
+              ]
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "student_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "theme_personal",
+                      "commitment",
+                      "preference"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "student_id",
+                  "kind",
+                  "text",
+                  "evidence_ids"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "status",
+            "notes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "history_status",
+        "sessions",
+        "previous_effective_decisions",
+        "limitations",
+        "language_progress",
+        "continuity_notes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "current",
+    "next_curriculum",
+    "history"
+  ],
+  "additionalProperties": false
+}

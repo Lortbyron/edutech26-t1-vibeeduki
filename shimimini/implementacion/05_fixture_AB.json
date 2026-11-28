@@ -1,0 +1,73 @@
+{
+  "session_id": "DEMO-003",
+  "objective": "Express and justify a travel preference",
+  "target_language": "English",
+  "synthetic_data": true,
+  "participants": [
+    {
+      "id": "STUDENT_A",
+      "role": "student"
+    },
+    {
+      "id": "STUDENT_B",
+      "role": "student"
+    },
+    {
+      "id": "TEACHER",
+      "role": "teacher"
+    }
+  ],
+  "turns": [
+    {
+      "id": "T01",
+      "speaker_id": "TEACHER",
+      "text": "I prefer the train because it is cheaper. Can you say that?"
+    },
+    {
+      "id": "T02",
+      "speaker_id": "STUDENT_A",
+      "text": "I prefer the train because it is cheaper."
+    },
+    {
+      "id": "T03",
+      "speaker_id": "TEACHER",
+      "text": "What about you? How would you travel?"
+    },
+    {
+      "id": "T04",
+      "speaker_id": "STUDENT_B",
+      "text": "I prefer the bus because I can see the mountains."
+    },
+    {
+      "id": "T05",
+      "speaker_id": "TEACHER",
+      "text": "Why do you like travelling through the mountains?"
+    },
+    {
+      "id": "T06",
+      "speaker_id": "STUDENT_B",
+      "text": "Because I like nature, and I can take pictures."
+    },
+    {
+      "id": "T07",
+      "speaker_id": "TEACHER",
+      "text": "Student A, can you tell me why you prefer the train?"
+    },
+    {
+      "id": "T08",
+      "speaker_id": "STUDENT_A",
+      "text": "Because... I don't know how to say it."
+    },
+    {
+      "id": "T09",
+      "speaker_id": "TEACHER",
+      "text": "Because it is comfortable?"
+    },
+    {
+      "id": "T10",
+      "speaker_id": "STUDENT_A",
+      "text": "Yes, because it is comfortable."
+    }
+  ],
+  "session_order": 3
+}

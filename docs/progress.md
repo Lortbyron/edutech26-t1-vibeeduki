@@ -15,3 +15,19 @@ Ruta elegida: **lean primero** (una app Next.js 16, orquestación en servidor = 
 | F8 Demo | ⏳ pendiente | |
 
 Pruebas S01–S23: run real A/B existe (Codex); revisión semántica de Luis S01–S05 pendiente. Duda a revisar: A `followup_status=observed_different` frente a decisión HIST-A-002.
+
+## Evaluación de Luis/Yoshi (28-nov, PDF "Primera evaluación de SHIMI Beta v0.6") → cambios
+| Pedido | Estado | Dónde |
+|---|---|---|
+| P1 Visión global del alumno primero | ✅ | Vista `Resumen` en `/runs/[id]` (`src/app/runs/[id]/Resumen.tsx`) |
+| P1 Historia de una capacidad (evolución comunicativa) | ✅ | `Resumen` → Evolución comunicativa + repertorio con «aparece en el plan» |
+| P1 Intervención docente visible | ✅ | `Resumen` → Tu intervención pedagógica (turnos literales) |
+| P1 Material listo para usar + 9 criterios del Brief | ✅ | `Resumen` → Lista para tu próxima clase (criterios = comprobación estructural) |
+| Language Progress en lenguaje docente | ✅ | etiquetas en `Resumen.tsx` (`lpLabel`), enum original visible en pequeño |
+| Vistas inaccesibles sin clic | ✅ | enlaces `?vista=` |
+| Formulario para el profesor (3 pasos) | ✅ | `src/app/nueva/page.tsx` |
+| Landing (problema, titular, regla de apoyos) | ✅ | otra sesión, commit 735ed22 |
+| Clasificación de apoyos | ✅ código / ⏳ sin re-ejecutar | ADR-007 + `SUPPORT_NOTE` en orquestador |
+| P0 Análisis en vivo publicado | 🟡 código listo | OpenRouter + Supabase; falta tabla, claves y modelo |
+| n8n | ⏳ solo si el concurso lo exige | |
+

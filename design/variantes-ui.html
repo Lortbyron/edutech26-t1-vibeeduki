@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shimi · Variantes UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+/* ───────── Tokens tomados de la Guía de Estilo Shimi v1 ───────── */
+:root{
+  --crema:#F9F4E8; --papel:#FCF9F1; --arena:#F3ECDD; --pill:#EDE7DB;
+  --tinta:#1E3FA8; --tinta-hover:#14297a;
+  --gris:#C9C2B8; --linea:#E2DACB;
+  --polvo:#D6E1F4; --polvo-2:#C9D6F0; --arcilla:#E8D5C3; --miel:#FAEBCB;
+  /* estados (derivados, cálidos, no neón) */
+  --ok:#2E7D5B; --ok-bg:#DDEBDD; --warn:#9A5B12; --warn-bg:#F6E3C4; --bad:#A8322B; --bad-bg:#F2D6D0;
+  --board:url("../Sitio%20web%20Shimi%20con%20movimiento/assets/shimi-board.png");
+  --f-titulo:'Caveat',cursive; --f-mano:'Patrick Hand',cursive; --f-ui:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--crema);color:var(--tinta);-webkit-font-smoothing:antialiased}
+body{font-family:var(--f-mano)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:var(--polvo)}
+
+/* sprite del tablero de marca */
+.spr{background-image:var(--board);background-size:1448px 1086px;background-repeat:no-repeat;mix-blend-mode:multiply;filter:contrast(1.12) brightness(1.06);flex:none}
+.logo{width:345px;height:150px;background-position:-325px -5px}
+.pose{width:132px;height:142px;background-position-y:-198px}
+.p-base{background-position-x:-485px}.p-mirando{background-position-x:-620px}.p-pensando{background-position-x:-755px}
+.p-sorpr{background-position-x:-890px}.p-flota{background-position-x:-1022px}.p-duerme{background-position-x:-1155px}.p-curioso{background-position-x:-1292px}
+.s-lectura{width:165px;height:102px;background-position:-232px -958px}
+.s-pregunta{width:125px;height:105px;background-position:-412px -955px}
+.s-experimento{width:128px;height:100px;background-position:-568px -958px}
+.s-idea{width:95px;height:105px;background-position:-952px -955px}
+
+/* ───────── Selector de variantes ───────── */
+.switcher{position:sticky;top:0;z-index:50;background:rgba(249,244,232,.9);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--tinta)}
+.switcher-in{max-width:1280px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--f-titulo);font-size:34px;font-weight:700;line-height:1;rotate:-4deg;margin-right:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--tinta);background:transparent;border-radius:999px;padding:7px 16px;font-size:15px;letter-spacing:.18em}
+.tab[aria-selected=true]{background:var(--tinta);color:var(--crema)}
+.note-maqueta{margin-left:auto;font-size:13px;letter-spacing:.2em;opacity:.75}
+.intro{max-width:1280px;margin:0 auto;padding:28px 16px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.intro-card{background:var(--papel);border-radius:24px;padding:18px 20px;border:1.5px solid transparent;cursor:pointer;text-align:left}
+.intro-card[aria-current=true]{border-color:var(--tinta)}
+.intro-card b{font-family:var(--f-titulo);font-size:30px;font-weight:700;display:block;line-height:1}
+.intro-card span{font-size:17px;line-height:1.35;display:block;margin-top:6px}
+.intro-card small{display:block;margin-top:8px;font-size:13px;letter-spacing:.18em;opacity:.8}
+.variant{display:none}
+.variant.on{display:block}
+.screen-label{max-width:1280px;margin:34px auto 10px;padding:0 16px;font-size:13px;letter-spacing:.3em;display:flex;align-items:center;gap:12px}
+.screen-label::after{content:"";flex:1;border-top:1.5px dashed var(--gris)}
+
+/* ════════════════ VARIANTE A · CUADERNO ════════════════ */
+.A{font-family:var(--f-mano)}
+.A .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+.A .frame{background:var(--crema);border:1.5px solid var(--linea);border-radius:36px;padding:clamp(18px,4vw,44px);overflow:hidden}
+.A .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1.5px solid var(--tinta)}
+.A .nav .mini{font-family:var(--f-titulo);font-weight:700;font-size:38px;rotate:-4deg;line-height:1}
+.A .nav .links{display:flex;gap:18px;font-size:18px;align-items:center;flex-wrap:wrap}
+.A .pill{display:inline-block;padding:7px 18px;border-radius:999px;font-size:15px;letter-spacing:.28em;background:var(--pill)}
+.A .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;align-items:center;padding:34px 0 10px}
+.A h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(44px,6vw,80px);line-height:.95;margin:14px 0 6px}
+.A .lead{font-size:21px;line-height:1.4;max-width:520px;margin:10px 0 0}
+.A .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;margin-top:28px}
+.A .step{border-radius:30px;padding:24px;position:relative}
+.A .step-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.A .step-h .n{font-family:var(--f-titulo);font-size:34px;font-weight:700}
+.A .step-h h2{font-family:var(--f-titulo);font-size:36px;font-weight:700;margin:0;line-height:1}
+.A .cuaderno{width:100%;min-height:250px;border:1.5px dashed var(--gris);border-radius:22px;padding:14px 18px;font:18px/32px var(--f-mano);color:var(--tinta);
+  background:var(--papel) repeating-linear-gradient(transparent 0 31px,#E8E0CF 31px 32px);background-attachment:local;resize:vertical;outline:none}
+.A .cuaderno:focus{border-color:var(--tinta);border-style:solid}
+.A .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.A .chip{border-radius:999px;padding:6px 14px;font-size:16px;letter-spacing:.14em;display:inline-flex;gap:8px;align-items:center}
+.A label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;letter-spacing:.2em}
+.A label.f input,.A label.f textarea{font:19px var(--f-mano);color:var(--tinta);background:var(--papel);border:1.5px solid var(--linea);border-radius:16px;padding:10px 14px;outline:none;letter-spacing:0}
+.A label.f input:focus{border-color:var(--tinta)}
+.A .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.A .btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;font-size:20px;padding:14px 28px;background:var(--tinta);color:var(--crema)}
+.A .btn2{border:0;border-radius:999px;font-size:18px;padding:11px 22px;background:var(--polvo)}
+.A .link{font-size:19px;border-bottom:2px solid var(--tinta);padding-bottom:2px;background:none;border-top:0;border-left:0;border-right:0}
+.A .actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:26px;padding-top:22px;border-top:1.5px dashed var(--gris)}
+.A .gate{margin-top:16px;border-radius:22px;padding:14px 18px;background:var(--ok-bg);color:var(--ok);font-size:18px;display:flex;gap:12px;align-items:center}
+.A .run-h{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;padding:28px 0 6px}
+.A .students{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:22px;margin-top:22px}
+.A .stu{border-radius:30px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.A .stu-top{display:flex;gap:14px;align-items:center}
+.A .decision{font-family:var(--f-titulo);font-size:44px;font-weight:700;line-height:.95}
+.A .kv{font-size:18px;line-height:1.4}
+.A .kv b{font-weight:400;letter-spacing:.2em;font-size:13px;display:block;opacity:.8}
+.A .ev{display:inline-block;border:1.5px solid var(--tinta);border-radius:999px;padding:1px 10px;font-size:14px;letter-spacing:.08em;margin:2px 4px 0 0;background:var(--crema)}
+.A .brief{margin-top:24px;background:var(--papel);border:1.5px dashed var(--gris);border-radius:34px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.A .brief h3{font-family:var(--f-titulo);font-size:30px;margin:0 0 6px;font-weight:700}
+.A .brief p,.A .brief li{font-size:18px;line-height:1.45;margin:0}
+.A .brief ul{padding-left:20px;margin:0}
+.A .review{margin-top:24px;background:var(--tinta);color:var(--crema);border-radius:30px;padding:22px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.A .review .btn{background:var(--crema);color:var(--tinta)}
+.A .review .btn2{background:transparent;color:var(--crema);border:1.5px solid var(--crema)}
+
+/* ════════════════ VARIANTE B · MESA DEL DOCENTE ════════════════ */
+.B{font-family:var(--f-ui);font-size:15px}
+.B .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+.B .app{display:grid;grid-template-columns:240px minmax(0,1fr);background:var(--papel);border:1px solid var(--linea);border-radius:24px;overflow:hidden;min-height:640px}
+.B aside{background:var(--crema);border-right:1px solid var(--linea);padding:20px 16px;display:flex;flex-direction:column;gap:18px}
+.B .mini{font-family:var(--f-titulo);font-weight:700;font-size:34px;rotate:-4deg;line-height:1;display:inline-block}
+.B .mini small{font-family:var(--f-mano);font-size:12px;letter-spacing:.24em;display:block;rotate:4deg;margin-top:2px;opacity:.8}
+.B .menu{display:flex;flex-direction:column;gap:4px}
+.B .menu a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-weight:600;font-size:14px}
+.B .menu a .dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--tinta);display:grid;place-items:center;font-size:11px;font-weight:800}
+.B .menu a.on{background:var(--polvo)}
+.B .menu a.done .dot{background:var(--tinta);color:var(--crema)}
+.B .assist{margin-top:auto;background:var(--papel);border:1px dashed var(--gris);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.B .assist p{margin:0;font-family:var(--f-mano);font-size:16px;line-height:1.3}
+.B main{padding:22px clamp(16px,3vw,32px) 28px;min-width:0}
+.B .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.B .eyebrow{font-family:var(--f-mano);font-size:13px;letter-spacing:.28em}
+.B h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,4vw,48px);line-height:1;margin:4px 0 0}
+.B h2{font-family:var(--f-titulo);font-weight:700;font-size:28px;line-height:1;margin:0}
+.B .muted{color:#5C6B9C}
+.B .card{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:18px}
+.B .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.B .stack{display:flex;flex-direction:column;gap:16px}
+.B textarea.tx{width:100%;min-height:260px;border:1px solid var(--linea);border-radius:12px;padding:12px;font:13px/1.65 ui-monospace,Menlo,monospace;color:var(--tinta);background:var(--crema);outline:none;resize:vertical}
+.B textarea.tx:focus,.B input:focus{border-color:var(--tinta);box-shadow:0 0 0 3px var(--polvo)}
+.B .fld{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.B .fld input{font:15px var(--f-ui);color:var(--tinta);border:1px solid var(--linea);border-radius:10px;padding:8px 10px;background:var(--crema);outline:none}
+.B .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:12px}
+.B .tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.06em}
+.B .btn{border:0;border-radius:999px;padding:10px 20px;font-weight:700;background:var(--tinta);color:var(--crema)}
+.B .btn2{border:1px solid var(--tinta);background:transparent;border-radius:999px;padding:9px 18px;font-weight:700}
+.B .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:14px 18px;background:var(--crema);border:1px solid var(--linea);border-radius:16px}
+.B .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:18px}
+.B .kpi{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:12px 14px}
+.B .kpi b{font-family:var(--f-titulo);font-size:34px;display:block;line-height:1}
+.B .kpi span{font-size:12px;font-weight:700;letter-spacing:.06em}
+.B table{width:100%;border-collapse:collapse;font-size:14px}
+.B th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:8px 10px;border-bottom:1.5px solid var(--tinta);font-weight:800}
+.B td{padding:12px 10px;border-bottom:1px solid var(--linea);vertical-align:top;line-height:1.45}
+.B .ref{font:12px ui-monospace,Menlo,monospace;background:var(--polvo);border-radius:6px;padding:1px 6px;margin-right:4px;white-space:nowrap}
+.B .brief li{margin-bottom:6px;line-height:1.5}
+.B .tscroll{overflow-x:auto}
+
+/* ════════════════ VARIANTE C · PIZARRA DE TINTA ════════════════ */
+.C{font-family:var(--f-mano)}
+.C .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+.C .board{background:var(--tinta);color:var(--crema);border-radius:40px;padding:clamp(18px,4vw,48px);position:relative;overflow:hidden}
+.C .board::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(249,244,232,.08) 1.2px,transparent 1.3px);background-size:22px 22px;pointer-events:none}
+.C .board > *{position:relative}
+.C .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.C .mini{font-family:var(--f-titulo);font-weight:700;font-size:40px;rotate:-4deg;line-height:1}
+.C .pill{display:inline-block;padding:7px 18px;border-radius:999px;font-size:14px;letter-spacing:.28em;border:1.5px solid var(--crema)}
+.C h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(46px,7vw,96px);line-height:.92;margin:20px 0 0;max-width:900px}
+.C .lead{font-size:21px;line-height:1.4;max-width:560px;opacity:.9;margin:12px 0 0}
+.C .window{width:200px;height:200px;border-radius:50%;background:var(--crema);display:grid;place-items:center;flex:none;box-shadow:0 0 0 10px rgba(249,244,232,.15)}
+.C .herorow{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+.C .sheet{background:var(--papel);color:var(--tinta);border-radius:8px 8px 26px 8px;padding:24px;position:relative;box-shadow:0 18px 30px -18px rgba(10,20,70,.55)}
+.C .tape{position:absolute;top:-12px;left:50%;translate:-50% 0;width:96px;height:24px;background:rgba(214,225,244,.85);rotate:-3deg;border-radius:3px}
+.C .sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:30px;margin-top:34px}
+.C .sheet h2{font-family:var(--f-titulo);font-size:38px;margin:0 0 10px;line-height:1}
+.C .tx{width:100%;min-height:230px;border:0;border-left:3px solid var(--arcilla);padding:4px 0 4px 14px;background:repeating-linear-gradient(transparent 0 29px,#E6DECD 29px 30px);font:18px/30px var(--f-mano);color:var(--tinta);outline:none;resize:vertical}
+.C .fld{display:flex;flex-direction:column;gap:4px;font-size:13px;letter-spacing:.22em;margin-bottom:12px}
+.C .fld input{font:20px var(--f-mano);color:var(--tinta);border:0;border-bottom:2px solid var(--tinta);background:transparent;padding:4px 0;outline:none;letter-spacing:0}
+.C .btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;font-size:21px;padding:15px 30px;background:var(--crema);color:var(--tinta)}
+.C .btn2{border:1.5px solid var(--crema);background:transparent;color:var(--crema);border-radius:999px;font-size:18px;padding:11px 22px}
+.C .actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:34px}
+.C .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;margin-top:30px}
+.C .note{color:var(--tinta);border-radius:6px 6px 24px 6px;padding:22px;box-shadow:0 14px 24px -16px rgba(10,20,70,.6)}
+.C .note .who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;letter-spacing:.26em}
+.C .note .dec{font-family:var(--f-titulo);font-size:46px;font-weight:700;line-height:.95;margin:10px 0}
+.C .note p{margin:6px 0 0;font-size:18px;line-height:1.4}
+.C .note .lbl{font-size:12px;letter-spacing:.24em;opacity:.75;display:block;margin-top:10px}
+.C .briefsheet{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:24px;align-items:start}
+.C .briefsheet h3{font-family:var(--f-titulo);font-size:30px;margin:16px 0 4px}
+.C .briefsheet p,.C .briefsheet li{font-size:19px;line-height:1.45;margin:0}
+.C .ref{display:inline-block;background:var(--polvo);border-radius:999px;padding:0 9px;font-size:14px;margin-left:4px}
+.C .side{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.C .side p{margin:0;font-size:18px;line-height:1.35}
+
+/* ───────── Estados del run (compartido) ───────── */
+.states{display:flex;gap:8px;flex-wrap:wrap}
+.st{border-radius:999px;padding:5px 13px;font-size:13px;letter-spacing:.12em;border:1.5px solid currentColor;background:transparent}
+.st[aria-pressed=true]{background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
+.C .st{color:var(--crema)} .C .st[aria-pressed=true]{background:var(--crema);color:var(--tinta);border-color:var(--crema)}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:14px;letter-spacing:.12em}
+.b-queued{background:var(--pill);color:var(--tinta)}
+.b-running{background:var(--miel);color:var(--warn)}
+.b-ready{background:var(--ok-bg);color:var(--ok)}
+.b-review{background:var(--warn-bg);color:var(--warn)}
+.b-failed{background:var(--bad-bg);color:var(--bad)}
+.B .badge{font-family:var(--f-ui);font-weight:800;font-size:12px;letter-spacing:.06em}
+
+/* ───────── Base común ───────── */
+.common{max-width:1280px;margin:50px auto 0;padding:0 16px 60px}
+.common-in{border-top:1.5px solid var(--tinta);padding-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.common h4{font-size:13px;letter-spacing:.3em;font-weight:400;margin:0 0 10px}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw i{width:38px;height:38px;border-radius:12px;border:1px solid var(--linea);display:block}
+.common p{font-size:17px;line-height:1.4;margin:0}
+
+@media (max-width:820px){
+  .B .app{grid-template-columns:1fr}
+  .B aside{border-right:0;border-bottom:1px solid var(--linea);flex-direction:row;flex-wrap:wrap;align-items:center}
+  .B .menu{flex-direction:row;flex-wrap:wrap}
+  .B .assist{display:none}
+  .B .cols{grid-template-columns:1fr}
+  .C .briefsheet{grid-template-columns:1fr}
+  .C .window{width:150px;height:150px}
+  .note-maqueta{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="switcher">
+  <div class="switcher-in">
+    <span class="brand">shimi</span>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-v="A" aria-selected="true">A · CUADERNO</button>
+      <button class="tab" role="tab" data-v="B" aria-selected="false">B · MESA DEL DOCENTE</button>
+      <button class="tab" role="tab" data-v="C" aria-selected="false">C · PIZARRA DE TINTA</button>
+    </div>
+    <span class="note-maqueta">MAQUETA · DATOS ILUSTRATIVOS, NO ES UN RUN REAL</span>
+  </div>
+</div>
+
+<div class="intro">
+  <button class="intro-card" data-v="A" aria-current="true"><b>A · Cuaderno</b><span>Calca la marca tal cual: todo a mano, tarjetas de color plano, Shimi grande acompañando cada paso.</span><small>MÁS CÁLIDO · MENOS DENSO</small></button>
+  <button class="intro-card" data-v="B"><b>B · Mesa del docente</b><span>Marca en titulares y acentos; cuerpo en sans redonda (Nunito) para leer mucho dato. Sidebar con pasos y Shimi como asistente de estado.</span><small>MÁS LEGIBLE · MÁS PRODUCTO</small></button>
+  <button class="intro-card" data-v="C"><b>C · Pizarra de tinta</b><span>Fondo azul tinta, hojas de papel con cinta y notas adhesivas por alumno. El Brief se siente como un documento que el docente se lleva.</span><small>MÁS AUDAZ · MÁS DEMO</small></button>
+</div>
+
+<!-- ════════════════════════ VARIANTE A ════════════════════════ -->
+<section class="variant A on" id="A">
+  <div class="screen-label">PANTALLA 1 · NUEVA CLASE</div>
+  <div class="wrap"><div class="frame">
+    <div class="nav">
+      <span class="mini">shimi</span>
+      <div class="links"><a>Nueva clase</a><a>Historial</a><a class="btn2" style="font-size:16px;padding:8px 18px">Ver ejemplo manual</a></div>
+    </div>
+    <div class="hero">
+      <div>
+        <span class="pill">MOTOR DE DECISIÓN PEDAGÓGICA · V0.6</span>
+        <h1>De lo que pasó en el aula a lo que debería pasar después.</h1>
+        <svg viewBox="0 0 320 24" style="width:min(320px,70%);height:24px;display:block" fill="none"><path data-draw d="M4 16 C 60 6, 120 22, 180 12 S 280 6, 316 14" stroke="#1E3FA8" stroke-width="3" stroke-linecap="round"/></svg>
+        <p class="lead">Pega una clase. Shimi reconstruye la evidencia, la cruza con la memoria y te propone una decisión por alumno. <b style="font-weight:400;border-bottom:2px solid var(--tinta)">Tú decides; la IA propone.</b></p>
+      </div>
+      <div style="display:flex;justify-content:center"><div class="spr pose p-curioso" data-float style="zoom:1.9"></div></div>
+    </div>
+
+    <div class="steps">
+      <div class="step" style="background:var(--papel);border:1.5px dashed var(--gris)">
+        <div class="step-h"><span class="n">01</span><h2>La clase</h2><span class="pill" style="margin-left:auto;font-size:13px">HABLANTE: TEXTO</span></div>
+        <textarea class="cuaderno">TEACHER: Which do you prefer, the train or the bus? Why?
+STUDENT_A: I prefer the train because it is cheaper.
+STUDENT_B: Bus... more fast?
+TEACHER: Faster. Can you say the whole sentence?
+STUDENT_B: I prefer the bus because it is faster.</textarea>
+        <div class="chips">
+          <span class="chip" style="background:var(--polvo)">TEACHER · docente</span>
+          <span class="chip" style="background:var(--arcilla)">STUDENT_A · estudiante</span>
+          <span class="chip" style="background:var(--miel)">STUDENT_B · estudiante</span>
+          <span class="chip" style="border:1.5px solid var(--tinta)">5 turnos</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div class="step" style="background:var(--polvo)">
+          <div class="step-h"><span class="n">02</span><h2>La sesión</h2></div>
+          <div class="grid2">
+            <label class="f">SESIÓN<input value="DEMO-003"></label>
+            <label class="f">ORDEN<input value="3"></label>
+            <label class="f" style="grid-column:1/-1">OBJETIVO DE HOY<input value="Expresar preferencias con because"></label>
+          </div>
+        </div>
+        <div class="step" style="background:var(--arcilla)">
+          <div class="step-h"><span class="n">03</span><h2>La próxima clase</h2></div>
+          <div class="grid2">
+            <label class="f" style="grid-column:1/-1">TEMA<input value="Planear un viaje en grupo"></label>
+            <label class="f">MIN. CLASE<input value="45"></label>
+            <label class="f">MIN. ADAPTACIÓN<input value="10"></label>
+          </div>
+        </div>
+        <div class="step" style="background:var(--miel)">
+          <div class="step-h"><span class="n">04</span><h2>Memoria</h2></div>
+          <div class="kv">◉ Usar historial sembrado (DEMO-001/002)<br>○ Sin historial</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" data-magnet>Analizar con Shimi <span>→</span></button>
+      <button class="btn2">Validar contra el contrato</button>
+      <button class="link">re-analizar</button>
+      <label style="margin-left:auto;font-size:16px;display:flex;gap:8px;align-items:center"><input type="checkbox" checked> Confirmo que la transcripción es sintética</label>
+    </div>
+    <div class="gate"><span style="font-size:26px">✓</span> Entrada válida · schema 09 + gates de entrada. Historial: compatible · DEMO-001, DEMO-002</div>
+  </div></div>
+
+  <div class="screen-label">PANTALLA 2 · RESULTADO Y TEACHER BRIEF</div>
+  <div class="wrap"><div class="frame">
+    <div class="run-h">
+      <div>
+        <span class="pill">DEMO-003 · SESIÓN 3</span>
+        <h1 style="font-size:clamp(40px,5vw,64px)">Expresar preferencias con <i>because</i></h1>
+        <p class="lead" style="margin-top:4px">Próxima clase: <b style="font-weight:400;border-bottom:2px solid">Planear un viaje en grupo</b></p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px" data-statebox>
+        <div class="spr pose p-curioso" data-mood style="zoom:.9"></div>
+        <span class="badge b-review" data-badge>REQUIERE REVISIÓN</span>
+        <div class="states" data-states></div>
+      </div>
+    </div>
+
+    <div class="students">
+      <div class="stu" style="background:var(--arcilla)">
+        <div class="stu-top"><div class="spr s-lectura" style="zoom:.6" data-spr></div><div><span style="font-size:13px;letter-spacing:.26em">ESTUDIANTE A</span><div class="decision">Consolidar y transferir</div></div></div>
+        <div class="kv"><b>POR QUÉ</b>Produce la estructura completa sin modelo en <span class="ev">T2</span><span class="ev">T9</span>, pero siempre con el mismo adjetivo.</div>
+        <div class="kv"><b>HITO OBSERVABLE</b>Usa <i>because</i> con un motivo nuevo en una situación de viaje sin apoyo.</div>
+        <div class="kv"><b>DESCARTADO POR AHORA</b>Subir de nivel gramatical.</div>
+      </div>
+      <div class="stu" style="background:var(--miel)">
+        <div class="stu-top"><div class="spr s-pregunta" style="zoom:.6" data-spr></div><div><span style="font-size:13px;letter-spacing:.26em">ESTUDIANTE B</span><div class="decision">Andamiar la forma</div></div></div>
+        <div class="kv"><b>POR QUÉ</b>Comunica el significado <span class="ev">T3</span> pero necesita recast para la forma comparativa <span class="ev">T5</span>.</div>
+        <div class="kv"><b>HITO OBSERVABLE</b>Dice la frase completa tras un solo modelo, sin repetición literal.</div>
+        <div class="kv"><b>DESCARTADO POR AHORA</b>Retirar el apoyo visual.</div>
+      </div>
+    </div>
+
+    <div class="brief">
+      <div style="grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="pill">TEACHER BRIEF · UNO PARA TODO EL GRUPO</span><button class="link" style="margin-left:auto">Imprimir material</button></div>
+      <div><h3>Objetivo observable</h3><p>Cada alumno justifica una elección del viaje con <i>because</i> + un motivo distinto.</p></div>
+      <div><h3>Material para la clase</h3><ul><li>Tarjetas de destinos con 3 datos cada una</li><li>Tira de comparativos: cheaper · faster · closer</li></ul></div>
+      <div><h3>Apoyos de lengua</h3><p>Después del intento, nunca antes. Recast breve y pedir la frase entera.</p></div>
+      <div><h3>Pregunta de seguimiento</h3><p>“¿Qué otro motivo te haría cambiar de opinión?”</p></div>
+    </div>
+
+    <div class="review">
+      <div class="spr pose p-pensando" style="zoom:.55;filter:invert(1) brightness(2);mix-blend-mode:screen"></div>
+      <div style="flex:1;min-width:220px"><div style="font-family:var(--f-titulo);font-size:32px;font-weight:700;line-height:1">Revisión docente</div><div style="font-size:17px;opacity:.85">La IA propone; solo tú apruebas. «Aprobado» se marca tras guardar y releer.</div></div>
+      <button class="btn">Aprobar plan →</button><button class="btn2">Rechazar</button>
+    </div>
+  </div></div>
+</section>
+
+<!-- ════════════════════════ VARIANTE B ════════════════════════ -->
+<section class="variant B" id="B">
+  <div class="screen-label">PANTALLA 1 · NUEVA CLASE</div>
+  <div class="wrap"><div class="app">
+    <aside>
+      <span class="mini">shimi<small>DECISION ENGINE</small></span>
+      <nav class="menu">
+        <a class="done"><span class="dot">✓</span>Transcripción</a>
+        <a class="on"><span class="dot">2</span>Sesión</a>
+        <a><span class="dot">3</span>Próxima clase</a>
+        <a><span class="dot">4</span>Memoria</a>
+        <a><span class="dot">5</span>Analizar</a>
+      </nav>
+      <div class="assist">
+        <div class="spr pose p-mirando" data-float style="zoom:.75"></div>
+        <p>Detecté 3 hablantes y 5 turnos. Falta el objetivo de la próxima clase.</p>
+      </div>
+    </aside>
+    <main>
+      <div class="top">
+        <div><div class="eyebrow">NUEVA CLASE · V0.6</div><h1>¿Qué pasó en tu clase?</h1><p class="muted" style="margin:6px 0 0;max-width:560px">Shimi reconstruye la evidencia y propone una decisión por alumno. <b>El docente decide; la IA propone.</b></p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn2">Cargar ejemplo</button><button class="btn2">Subir .txt / .json</button></div>
+      </div>
+      <div class="cols">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>Transcripción</h2><span class="tag" style="background:var(--polvo)">5 TURNOS · 3 HABLANTES</span></div>
+          <textarea class="tx" style="margin-top:12px">TEACHER: Which do you prefer, the train or the bus? Why?
+STUDENT_A: I prefer the train because it is cheaper.
+STUDENT_B: Bus... more fast?
+TEACHER: Faster. Can you say the whole sentence?
+STUDENT_B: I prefer the bus because it is faster.</textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <span class="tag" style="border:1px solid var(--linea)">TEACHER ▾ docente</span>
+            <span class="tag" style="border:1px solid var(--linea)">STUDENT_A ▾ estudiante</span>
+            <span class="tag" style="border:1px solid var(--linea)">STUDENT_B ▾ estudiante</span>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card"><h2>Sesión</h2>
+            <div class="g2"><label class="fld">session_id<input value="DEMO-003"></label><label class="fld">Orden<input value="3"></label><label class="fld" style="grid-column:1/-1">Objetivo de esta clase<input value="Expresar preferencias con because"></label></div>
+          </div>
+          <div class="card"><h2>Próxima clase</h2>
+            <div class="g2"><label class="fld" style="grid-column:1/-1">Tema<input value="Planear un viaje en grupo"></label><label class="fld">Min. clase<input value="45"></label><label class="fld">Min. adaptación<input value="10"></label></div>
+          </div>
+        </div>
+      </div>
+      <div class="bar">
+        <button class="btn">Analizar con IA →</button><button class="btn2">Validar contrato</button>
+        <span class="tag" style="background:var(--ok-bg);color:var(--ok)">✓ ENTRADA VÁLIDA · SCHEMA 09</span>
+        <span class="muted" style="margin-left:auto;font-size:12px">Orquestación en servidor · E y D en dos llamadas</span>
+      </div>
+    </main>
+  </div></div>
+
+  <div class="screen-label">PANTALLA 2 · RESULTADO Y TEACHER BRIEF</div>
+  <div class="wrap"><div class="app">
+    <aside>
+      <span class="mini">shimi<small>DECISION ENGINE</small></span>
+      <nav class="menu">
+        <a class="on"><span class="dot">◆</span>Decisiones</a>
+        <a><span class="dot">B</span>Teacher Brief</a>
+        <a><span class="dot">E</span>Evidencia</a>
+        <a><span class="dot">⟳</span>Eventos del run</a>
+      </nav>
+      <div class="assist" data-statebox>
+        <div class="spr pose p-curioso" data-mood style="zoom:.75"></div>
+        <span class="badge b-review" data-badge>REQUIERE REVISIÓN</span>
+        <div class="states" data-states style="justify-content:center"></div>
+      </div>
+    </aside>
+    <main>
+      <div class="top">
+        <div><div class="eyebrow">DEMO-003 · SESIÓN 3 · PRÓXIMA: PLANEAR UN VIAJE</div><h1>Expresar preferencias con because</h1></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn2">Imprimir</button><button class="btn">Aprobar plan</button></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b>2</b><span>DECISIONES POR ALUMNO</span></div>
+        <div class="kpi"><b>11</b><span>REFERENCIAS DE EVIDENCIA</span></div>
+        <div class="kpi"><b>2/2</b><span>SESIONES DE MEMORIA</span></div>
+        <div class="kpi"><b>10′</b><span>ADAPTACIÓN PREVISTA</span></div>
+      </div>
+      <div class="card" style="margin-top:16px"><div class="tscroll">
+        <table>
+          <thead><tr><th>Alumno</th><th>Decisión</th><th>Por qué</th><th>Hito observable</th></tr></thead>
+          <tbody>
+            <tr><td><b>Estudiante A</b><br><span class="tag" style="background:var(--arcilla);margin-top:4px">USO PROPIO SITUADO</span></td><td><b>Consolidar y transferir</b></td><td>Estructura completa sin modelo <span class="ref">T2</span><span class="ref">T9</span>; repite el mismo adjetivo.</td><td>Usa <i>because</i> con un motivo nuevo sin apoyo.</td></tr>
+            <tr><td><b>Estudiante B</b><br><span class="tag" style="background:var(--miel);margin-top:4px">CON ANDAMIAJE</span></td><td><b>Andamiar la forma</b></td><td>Significado claro <span class="ref">T3</span>; necesita recast en comparativo <span class="ref">T5</span>.</td><td>Frase completa tras un solo modelo.</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+      <div class="cols">
+        <div class="card"><h2>Teacher Brief</h2>
+          <ul class="brief" style="padding-left:18px;margin:12px 0 0">
+            <li><b>Objetivo observable:</b> cada alumno justifica una elección con <i>because</i> + motivo distinto.</li>
+            <li><b>Material:</b> tarjetas de destinos; tira de comparativos.</li>
+            <li><b>Apoyos de lengua:</b> después del intento, recast breve.</li>
+            <li><b>Seguimiento:</b> “¿Qué te haría cambiar de opinión?”</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--crema)"><h2>Revisión docente</h2>
+          <p class="muted" style="margin:10px 0 14px">La IA propone; solo el docente aprueba. «Aprobado» se marca tras guardar y releer.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">Aprobar plan y prioridades</button><button class="btn2">Rechazar</button></div>
+        </div>
+      </div>
+    </main>
+  </div></div>
+</section>
+
+<!-- ════════════════════════ VARIANTE C ════════════════════════ -->
+<section class="variant C" id="C">
+  <div class="screen-label">PANTALLA 1 · NUEVA CLASE</div>
+  <div class="wrap"><div class="board">
+    <div class="nav"><span class="mini">shimi</span><span class="pill">NUEVA CLASE · V0.6</span></div>
+    <div class="herorow">
+      <div><h1>Cuéntame cómo fue tu clase.</h1><p class="lead">Pega la transcripción y fija la próxima clase. Shimi lee la evidencia y te deja una propuesta para que tú decidas.</p></div>
+      <div class="window"><div class="spr pose p-mirando" data-float style="zoom:1.1"></div></div>
+    </div>
+    <div class="sheets">
+      <div class="sheet" style="rotate:-1deg"><span class="tape"></span>
+        <h2>La clase</h2>
+        <textarea class="tx">TEACHER: Which do you prefer, the train or the bus? Why?
+STUDENT_A: I prefer the train because it is cheaper.
+STUDENT_B: Bus... more fast?
+TEACHER: Faster. Can you say the whole sentence?
+STUDENT_B: I prefer the bus because it is faster.</textarea>
+        <div style="margin-top:10px;font-size:15px;letter-spacing:.18em">3 HABLANTES · 5 TURNOS · <u>CAMBIAR ROLES</u></div>
+      </div>
+      <div class="sheet" style="rotate:.8deg;background:var(--polvo)"><span class="tape" style="background:rgba(232,213,195,.9)"></span>
+        <h2>Lo que sigue</h2>
+        <label class="fld">SESIÓN<input value="DEMO-003 · orden 3"></label>
+        <label class="fld">OBJETIVO DE HOY<input value="Expresar preferencias con because"></label>
+        <label class="fld">PRÓXIMA CLASE<input value="Planear un viaje en grupo"></label>
+        <label class="fld">TIEMPO<input value="45 min · 10 de adaptación"></label>
+        <label style="font-size:16px;display:flex;gap:8px;align-items:center"><input type="checkbox" checked> Usar memoria de DEMO-001/002</label>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-magnet>Que Shimi lo piense <span>→</span></button>
+      <button class="btn2">Validar contrato</button>
+      <span style="margin-left:auto;font-size:15px;letter-spacing:.2em;opacity:.85">✓ ENTRADA VÁLIDA · TRANSCRIPCIÓN SINTÉTICA</span>
+    </div>
+  </div></div>
+
+  <div class="screen-label">PANTALLA 2 · RESULTADO Y TEACHER BRIEF</div>
+  <div class="wrap"><div class="board">
+    <div class="nav"><span class="mini">shimi</span><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap" data-statebox><span class="badge b-review" data-badge>REQUIERE REVISIÓN</span><div class="states" data-states></div></div></div>
+    <h1 style="font-size:clamp(40px,5.4vw,72px)">DEMO-003 · preferencias con <i>because</i></h1>
+    <p class="lead">Próxima clase: planear un viaje en grupo · memoria de 2 sesiones</p>
+    <div class="notes">
+      <div class="note" style="background:var(--arcilla);rotate:-1.5deg">
+        <div class="who"><span>ESTUDIANTE A</span><div class="spr s-lectura" style="zoom:.45" data-spr></div></div>
+        <div class="dec">Consolidar y transferir</div>
+        <span class="lbl">POR QUÉ</span><p>Frase completa sin modelo <span class="ref">T2</span><span class="ref">T9</span>, siempre con el mismo adjetivo.</p>
+        <span class="lbl">HITO</span><p>Un motivo nuevo, sin apoyo.</p>
+      </div>
+      <div class="note" style="background:var(--miel);rotate:1.2deg">
+        <div class="who"><span>ESTUDIANTE B</span><div class="spr s-pregunta" style="zoom:.45" data-spr></div></div>
+        <div class="dec">Andamiar la forma</div>
+        <span class="lbl">POR QUÉ</span><p>El significado llega <span class="ref">T3</span>; el comparativo necesita recast <span class="ref">T5</span>.</p>
+        <span class="lbl">HITO</span><p>Frase completa tras un solo modelo.</p>
+      </div>
+    </div>
+    <div class="briefsheet">
+      <div class="sheet" style="rotate:-.4deg"><span class="tape"></span>
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h2>Teacher Brief</h2><span style="font-size:13px;letter-spacing:.26em">UNO PARA TODO EL GRUPO · IMPRIMIR</span></div>
+        <h3>Objetivo observable</h3><p>Cada alumno justifica una elección del viaje con <i>because</i> + un motivo distinto.</p>
+        <h3>Material</h3><p>Tarjetas de destinos con 3 datos · tira de comparativos.</p>
+        <h3>Apoyos de lengua</h3><p>Después del intento, nunca antes. Recast breve y pedir la frase entera.</p>
+        <h3>Pregunta de seguimiento</h3><p>“¿Qué otro motivo te haría cambiar de opinión?”</p>
+      </div>
+      <div class="side" data-statebox-mirror>
+        <div class="window" style="width:170px;height:170px"><div class="spr pose p-curioso" data-mood style="zoom:.95"></div></div>
+        <p>La IA propone.<br>Tú decides.</p>
+        <button class="btn" style="font-size:19px">Aprobar plan →</button>
+        <button class="btn2">Rechazar</button>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<div class="common">
+  <div class="common-in">
+    <div><h4>BASE COMÚN · COLOR</h4><div class="sw"><i style="background:#F9F4E8"></i><i style="background:#1E3FA8"></i><i style="background:#D6E1F4"></i><i style="background:#E8D5C3"></i><i style="background:#FAEBCB"></i><i style="background:#C9C2B8"></i></div><p style="margin-top:10px">Crema 60 · Tinta 15 · Polvo 12 · Arcilla 8 · Gris 5. Estados en verde salvia, ámbar y ladrillo, nunca neón.</p></div>
+    <div><h4>SHIMI SEGÚN ESTADO DEL RUN</h4><p>En cola → mirando · Analizando → pensando · Requiere revisión → curioso · Listo verificado → sorprendido · Falló → durmiendo. Prueba los botones de estado en cada variante.</p></div>
+    <div><h4>LO QUE NO CAMBIA</h4><p>Píldoras para botones y etiquetas, radios 18–36px, sin sombras duras, divisores punteados, movimiento blando (squash, flotar, trazo que se dibuja).</p></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const MOODS = {
+    queued:{cls:'p-mirando',badge:'b-queued',label:'EN COLA'},
+    running:{cls:'p-pensando',badge:'b-running',label:'ANALIZANDO…'},
+    needs_review:{cls:'p-curioso',badge:'b-review',label:'REQUIERE REVISIÓN'},
+    ready:{cls:'p-sorpr',badge:'b-ready',label:'LISTO · VERIFICADO'},
+    failed:{cls:'p-duerme',badge:'b-failed',label:'FALLÓ'}
+  };
+  const POSES = ['p-base','p-mirando','p-pensando','p-sorpr','p-flota','p-duerme','p-curioso'];
+  const g = () => window.gsap;
+
+  // botones de estado
+  document.querySelectorAll('[data-statebox]').forEach(box => {
+    const host = box.closest('.variant');
+    const wrap = box.querySelector('[data-states]');
+    Object.entries(MOODS).forEach(([k,m]) => {
+      const b = document.createElement('button');
+      b.className = 'st'; b.textContent = k.replace('_',' '); b.setAttribute('aria-pressed', k==='needs_review');
+      b.onclick = () => {
+        wrap.querySelectorAll('.st').forEach(x => x.setAttribute('aria-pressed', x===b));
+        host.querySelectorAll('[data-badge]').forEach(bd => { bd.className = 'badge ' + m.badge; bd.textContent = m.label; });
+        host.querySelectorAll('[data-mood]').forEach(sp => {
+          POSES.forEach(p => sp.classList.remove(p)); sp.classList.add(m.cls);
+          if (g()) g().fromTo(sp,{scale:.5,rotation:10,opacity:0},{scale:1,rotation:0,opacity:1,duration:1,ease:'elastic.out(1,.45)'});
+        });
+      };
+      wrap.appendChild(b);
+    });
+  });
+
+  // cambio de variante
+  function show(v){
+    document.querySelectorAll('.variant').forEach(s => s.classList.toggle('on', s.id===v));
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.v===v));
+    document.querySelectorAll('.intro-card').forEach(t => t.setAttribute('aria-current', t.dataset.v===v));
+    try{ history.replaceState(null,'','#'+v) }catch(e){}
+    enter(document.getElementById(v));
+  }
+  function enter(sec){
+    const G = g(); if(!G) return;
+    G.fromTo(sec.querySelectorAll('.frame,.app,.board'),{y:40,opacity:0},{y:0,opacity:1,duration:.8,stagger:.12,ease:'power3.out'});
+    G.fromTo(sec.querySelectorAll('.step,.stu,.note,.sheet,.card,.kpi'),{y:30,opacity:0},{y:0,opacity:1,duration:.7,stagger:.05,delay:.2,ease:'back.out(1.4)',clearProps:'transform,opacity'});
+    sec.querySelectorAll('[data-draw]').forEach(p => { const L=p.getTotalLength(); G.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:1.4,delay:.4,ease:'power2.inOut'}); });
+  }
+  document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
+
+  function boot(){
+    const G = g(); if(!G){ return setTimeout(boot,80); }
+    G.to('[data-float]',{y:-12,rotation:2,duration:2.2,yoyo:true,repeat:-1,ease:'sine.inOut'});
+    const squash = el => G.timeline()
+      .to(el,{scaleY:.82,scaleX:1.12,duration:.12,transformOrigin:'50% 100%'})
+      .to(el,{scaleY:1.08,scaleX:.94,y:-10,duration:.2,ease:'power2.out'})
+      .to(el,{scaleY:1,scaleX:1,y:0,duration:.9,ease:'elastic.out(1.1,.35)'});
+    document.querySelectorAll('.stu,.note').forEach(c => c.addEventListener('mouseenter',()=>{const s=c.querySelector('[data-spr]'); s&&squash(s);}));
+    document.querySelectorAll('[data-magnet]').forEach(b => {
+      b.addEventListener('mousemove',e=>{const k=b.getBoundingClientRect();G.to(b,{x:(e.clientX-k.left-k.width/2)*.25,y:(e.clientY-k.top-k.height/2)*.35,duration:.3});});
+      b.addEventListener('mouseleave',()=>G.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}));
+    });
+    const start = (location.hash||'#A').slice(1);
+    show(['A','B','C'].includes(start)?start:'A');
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

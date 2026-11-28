@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Sitio de marca exportado (runtime generado, no es código de la app)
+    "Sitio web Shimi con movimiento/**",
   ]),
 ]);
 

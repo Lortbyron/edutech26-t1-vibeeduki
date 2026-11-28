@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { AppShell, NavItem, POSE_BY_STATUS, Shimi } from "@/components/Shimi";
 import POLICY from "../../../../contract/v0.6/16_pedagogical_policy.json";
 
 const DIM_ES: Record<string, string> = {
@@ -15,19 +16,19 @@ const DIM_ES: Record<string, string> = {
   autonomy_transfer: "Autonomía / transferencia",
 };
 const STATUS_ES: Record<string, { label: string; cls: string }> = {
-  no_evidence: { label: "Sin evidencia", cls: "bg-paper text-muted border-dashed" },
-  supported: { label: "Con apoyo", cls: "bg-amber-50 text-amber-800 border-amber-200" },
-  situated_own_use: { label: "Uso propio situado", cls: "bg-emerald-50 text-emerald-800 border-emerald-200" },
-  independent_observed: { label: "Independiente observado", cls: "bg-sky-50 text-sky-800 border-sky-200" },
-  transfer_observed: { label: "Transferencia observada", cls: "bg-violet-50 text-violet-800 border-violet-200" },
+  no_evidence: { label: "Sin evidencia", cls: "bg-crema text-muted border-gris border-dashed" },
+  supported: { label: "Con apoyo", cls: "bg-miel text-sb border-miel" },
+  situated_own_use: { label: "Uso propio situado", cls: "bg-ok-soft text-ok border-ok-soft" },
+  independent_observed: { label: "Independiente observado", cls: "bg-polvo text-ink border-polvo" },
+  transfer_observed: { label: "Transferencia observada", cls: "bg-ink text-crema border-ink" },
 };
 const RUN_STATUS: Record<string, { label: string; cls: string; note: string }> = {
-  queued: { label: "En cola", cls: "bg-paper text-muted", note: "El run está creado; el análisis empezará en segundos." },
-  running: { label: "Analizando…", cls: "bg-amber-100 text-amber-900", note: "Fase E (evidencia) y luego fase D (decisión). Puede tardar 1–3 min." },
-  ready: { label: "Listo · verificado", cls: "bg-emerald-100 text-emerald-900", note: "E y D pasaron los gates y se releyeron del almacenamiento antes de marcar listo." },
-  needs_review: { label: "Requiere revisión", cls: "bg-orange-100 text-orange-900", note: "La propuesta del modelo no pasó los gates deterministas. Se muestra marcada como NO validada." },
-  failed: { label: "Falló", cls: "bg-red-100 text-red-900", note: "Error real del modelo o del servidor. No se sustituye por ningún ejemplo." },
-  example_not_executed: { label: "Ejemplo manual · no ejecución", cls: "bg-stone-200 text-stone-800", note: "Datos escritos a mano en el paquete de contrato. No es una salida de IA." },
+  queued: { label: "En cola", cls: "bg-pill text-ink", note: "El run está creado; el análisis empezará en segundos." },
+  running: { label: "Analizando…", cls: "bg-miel text-warn", note: "Fase E (evidencia) y luego fase D (decisión). Puede tardar 1–3 min." },
+  ready: { label: "Listo · verificado", cls: "bg-ok-soft text-ok", note: "E y D pasaron los gates y se releyeron del almacenamiento antes de marcar listo." },
+  needs_review: { label: "Requiere revisión", cls: "bg-warn-soft text-warn", note: "La propuesta del modelo no pasó los gates deterministas. Se muestra marcada como NO validada." },
+  failed: { label: "Falló", cls: "bg-bad-soft text-bad", note: "Error real del modelo o del servidor. No se sustituye por ningún ejemplo." },
+  example_not_executed: { label: "Ejemplo manual · no ejecución", cls: "bg-pill text-muted", note: "Datos escritos a mano en el paquete de contrato. No es una salida de IA." },
 };
 const RULES = POLICY.decision_rules as Record<string, string>;
 const TABS = ["Comprender", "Decidir", "Implementar", "Trazas"] as const;
@@ -76,38 +77,48 @@ export default function RunView({ id }: { id: string }) {
   const st = RUN_STATUS[run.status] ?? RUN_STATUS.failed;
   const validated = run.status === "ready";
   const D = run.D;
+  const shownStatus = run.executed ? run.status : "example_not_executed";
+  const histSessions: string[] = (run.input?.history?.sessions ?? []).map((s: any) => s.source.session_id);
+  const currentRefs = [...index.values()].filter((r) => !r.historical).length;
+  const brief = D?.group_teacher_brief;
 
   return (
-    <Shell>
+    <AppShell
+      nav={<>
+        <NavItem href="/" mark="←" label="Nueva clase" />
+        {D && TABS.map((t, i) => <NavItem key={t} mark={TAB_MARK[i]} label={t} active={tab === t} onClick={() => setTab(t)} />)}
+      </>}
+      assistant={<>
+        <Shimi pose={POSE_BY_STATUS[shownStatus] ?? "base"} size={84} float={run.status !== "failed"} />
+        <span className={`mt-1 inline-block rounded-full px-3 py-1 text-xs font-extrabold tracking-wide ${st.cls}`}>{st.label}</span>
+        <p className="mt-2 font-hand text-[15px] leading-snug">{st.note}</p>
+      </>}
+    >
       {!run.executed && (
-        <div className="sticky top-0 z-30 -mx-4 mb-4 bg-stone-800 px-4 py-2 text-center text-sm text-stone-50 sm:-mx-6">
+        <div className="sticky top-0 z-30 -mx-4 -mt-5 mb-5 bg-ink px-4 py-2 text-center text-sm font-semibold text-crema sm:-mx-8 sm:-mt-7">
           EJEMPLO MANUAL · NO ES UNA EJECUCIÓN DE IA — datos escritos a mano del paquete v0.6 (07/08_NOT_EXECUTED)
         </div>
       )}
       {run.executed && run.status === "needs_review" && (
-        <div className="sticky top-0 z-30 -mx-4 mb-4 bg-orange-700 px-4 py-2 text-center text-sm text-white sm:-mx-6">
+        <div className="sticky top-0 z-30 -mx-4 -mt-5 mb-5 bg-warn px-4 py-2 text-center text-sm font-semibold text-crema sm:-mx-8 sm:-mt-7">
           PROPUESTA NO VALIDADA — no pasó los gates; revisar antes de usar
         </div>
       )}
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <Link href="/" className="text-xs text-muted hover:underline">← Nueva clase</Link>
-          <h1 className="mt-1 font-serif text-3xl">{run.input?.current?.session_id} · {run.input?.current?.objective}</h1>
-          <p className="text-sm text-muted">
-            Próxima clase: <b>{run.input?.next_curriculum?.theme}</b> · Historial: {run.input?.history?.history_status}
-            {run.input?.history?.sessions?.length ? ` (${run.input.history.sessions.map((s: any) => s.source.session_id).join(", ")})` : ""}
+        <div className="min-w-0">
+          <p className="eyebrow">{run.input?.current?.session_id} · sesión {run.input?.current?.session_order} · próxima: {run.input?.next_curriculum?.theme}</p>
+          <h1 className="mt-1 font-display text-4xl font-bold leading-none sm:text-5xl">{run.input?.current?.objective}</h1>
+          <p className="mt-2 text-sm text-muted">
+            Historial: {run.input?.history?.history_status}{histSessions.length ? ` (${histSessions.join(", ")})` : ""}
+            {run.executed && <> · Orquestación en servidor (plan B) · {run.model ?? "—"}</>}
           </p>
         </div>
-        <div className="text-right">
-          <span className={`inline-block rounded-full px-3 py-1 text-sm font-medium ${st.cls}`}>{st.label}</span>
-          <p className="mt-1 max-w-xs text-xs text-muted">{st.note}</p>
-          {run.executed && <p className="text-xs text-muted">Orquestación en servidor (plan B) · {run.model ?? "—"}</p>}
-        </div>
+        <span className={`rounded-full px-3 py-1 text-xs font-extrabold tracking-wide lg:hidden ${st.cls}`}>{st.label}</span>
       </div>
 
       {["queued", "running"].includes(run.status) && <Progress events={run.events} />}
       {run.status === "failed" && (
-        <div className="mt-6 rounded-xl border border-bad/30 bg-red-50 p-4 text-sm">
+        <div className="mt-6 rounded-xl border border-bad/30 bg-bad-soft p-4 text-sm text-bad">
           <b>{run.error?.code}</b> — {run.error?.detail}
           {run.error?.code === "MODEL_NOT_CONFIGURED" && <p className="mt-1">Añade <code>OPENAI_API_KEY</code> en <code>.env.local</code> y reinicia el servidor.</p>}
         </div>
@@ -115,14 +126,13 @@ export default function RunView({ id }: { id: string }) {
 
       {D && (
         <>
-          <nav className="no-print mt-6 flex gap-1 border-b border-line">
-            {TABS.map((t) => (
-              <button key={t} onClick={() => setTab(t)} className={`-mb-px border-b-2 px-4 py-2 text-sm ${tab === t ? "border-accent font-semibold" : "border-transparent text-muted"}`}>
-                {t}
-              </button>
-            ))}
-          </nav>
-          <div className="mt-6">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Kpi value={D.students.length} label="Decisiones por alumno" />
+            <Kpi value={currentRefs} label="Evidencias de esta clase" />
+            <Kpi value={histSessions.length} label="Sesiones en memoria" />
+            {brief && <Kpi value={`${brief.adaptation_minutes}′`} label={`Adaptación de ${brief.class_minutes} min`} />}
+          </div>
+          <div className="mt-5">
             {tab === "Comprender" && <Comprender D={D} lp={run.lp_snapshot} color={color} openEv={setOpen} />}
             {tab === "Decidir" && <Decidir D={D} run={run} color={color} openEv={setOpen} />}
             {tab === "Implementar" && <Implementar D={D} color={color} openEv={setOpen} />}
@@ -131,14 +141,25 @@ export default function RunView({ id }: { id: string }) {
           {run.executed && <Review run={run} validated={validated} onDone={load} />}
         </>
       )}
-      {!D && run.E && run.status === "needs_review" && <Trazas run={run} />}
+      {!D && run.E && run.status === "needs_review" && <div className="mt-6"><Trazas run={run} /></div>}
       {open && <Explorer refId={open} index={index} run={run} onClose={() => setOpen(null)} color={color} />}
-    </Shell>
+    </AppShell>
   );
 }
 
+const TAB_MARK = ["C", "D", "I", "T"];
+
 function Shell({ children }: { children: React.ReactNode }) {
-  return <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">{children}</main>;
+  return <AppShell nav={<NavItem href="/" mark="←" label="Nueva clase" />} assistant={<Shimi pose="mirando" size={84} />}>{children}</AppShell>;
+}
+
+function Kpi({ value, label }: { value: React.ReactNode; label: string }) {
+  return (
+    <div className="rounded-2xl border border-line bg-card px-4 py-3">
+      <b className="block font-display text-[34px] leading-none">{value}</b>
+      <span className="text-[11px] font-extrabold uppercase tracking-wide">{label}</span>
+    </div>
+  );
 }
 
 function buildIndex(run: any): Map<string, EvRef> {
@@ -166,15 +187,16 @@ function Progress({ events }: { events: any[] }) {
     ["verify_and_mark_ready", "Guardar y releer (readback)"],
   ];
   return (
-    <ol className="mt-8 space-y-2">
+    <ol className="mt-6 space-y-2 rounded-2xl border border-line bg-card p-5">
+      <li className="mb-2 flex items-center gap-3"><Shimi pose="pensando" size={56} /><span className="font-display text-2xl font-bold">Shimi está pensando…</span></li>
       {steps.map(([k, label]) => {
         const ev = [...(events ?? [])].reverse().find((e) => e.step.startsWith(k));
         return (
           <li key={k} className="flex items-center gap-3 text-sm">
-            <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${ev ? (ev.ok ? "bg-ok text-white" : "bg-orange-500 text-white") : "border border-line text-muted"}`}>{ev ? (ev.ok ? "✓" : "!") : "·"}</span>
+            <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${ev ? (ev.ok ? "bg-ok text-crema" : "bg-warn text-crema") : "border border-line text-muted"}`}>{ev ? (ev.ok ? "✓" : "!") : "·"}</span>
             <span className={ev ? "" : "text-muted"}>{label}</span>
             {ev?.latency_ms ? <span className="text-xs text-muted">{(ev.latency_ms / 1000).toFixed(1)} s</span> : null}
-            {ev && !ev.ok && <span className="text-xs text-orange-700">{ev.detail}</span>}
+            {ev && !ev.ok && <span className="text-xs text-warn">{ev.detail}</span>}
           </li>
         );
       })}
@@ -184,21 +206,21 @@ function Progress({ events }: { events: any[] }) {
 
 function StudentTag({ id, color }: { id: string; color: (s: string) => string }) {
   const c = color(id);
-  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${c === "a" ? "bg-sa-soft text-sa" : "bg-sb-soft text-sb"}`}>{id}</span>;
+  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold ${c === "a" ? "bg-sa-soft text-sa" : "bg-sb-soft text-sb"}`}>{id}</span>;
 }
 
 function Refs({ cur = [], hist = [], openEv }: { cur?: string[]; hist?: string[]; openEv: (id: string) => void }) {
   if (!cur.length && !hist.length) return <span className="text-xs text-muted">sin referencias</span>;
   return (
     <span className="inline-flex flex-wrap gap-1">
-      {cur.map((r) => <button key={r} onClick={() => openEv(r)} className="rounded-md border border-line bg-white px-1.5 py-0.5 font-mono text-[11px] hover:border-accent hover:text-accent">{r.split(":")[1] ?? r}</button>)}
-      {hist.map((r) => <button key={r} onClick={() => openEv(r)} className="rounded-md border border-dashed border-stone-400 bg-paper px-1.5 py-0.5 font-mono text-[11px] text-muted hover:border-accent hover:text-accent" title="evidencia histórica">↺ {r}</button>)}
+      {cur.map((r) => <button key={r} onClick={() => openEv(r)} className="rounded-md bg-polvo px-1.5 py-0.5 font-mono text-[11px] hover:bg-ink hover:text-crema">{r.split(":")[1] ?? r}</button>)}
+      {hist.map((r) => <button key={r} onClick={() => openEv(r)} className="rounded-md border border-dashed border-gris bg-crema px-1.5 py-0.5 font-mono text-[11px] text-muted hover:border-ink hover:text-ink" title="evidencia histórica">↺ {r}</button>)}
     </span>
   );
 }
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-line bg-card p-5 ${className}`}>{children}</div>;
+  return <div className={`rounded-[18px] border border-line bg-card p-5 ${className}`}>{children}</div>;
 }
 
 function Comprender({ D, lp, color, openEv }: any) {
@@ -218,7 +240,7 @@ function Comprender({ D, lp, color, openEv }: any) {
                     <span className="ml-auto"><Refs cur={d.evidence_ids} hist={d.historical_evidence_ids} openEv={openEv} /></span>
                   </div>
                   <p className="mt-1 text-sm">{d.observed}</p>
-                  {d.observed_difficulty && <p className="text-xs text-orange-800">Dificultad situada: {d.observed_difficulty}</p>}
+                  {d.observed_difficulty && <p className="text-xs text-warn">Dificultad situada: {d.observed_difficulty}</p>}
                   <p className="text-xs text-muted">Aún no sabemos: {d.still_unknown}</p>
                 </div>
               );
@@ -273,9 +295,9 @@ function Decidir({ D, run, color, openEv }: any) {
         return (
           <Card key={s.student_id}>
             <div className="flex items-center justify-between"><StudentTag id={s.student_id} color={color} /><span className="rounded-full bg-paper px-2 py-0.5 text-xs text-muted">propuesta · el docente decide</span></div>
-            <p className="mt-3 font-serif text-xl leading-snug">{s.priority.statement}</p>
+            <p className="mt-3 text-lg font-bold leading-snug">{s.priority.statement}</p>
             <div className="mt-2 flex flex-wrap gap-1">
-              {s.priority.rule_ids.map((r: string) => <span key={r} className="rounded-md bg-ink px-2 py-0.5 text-[11px] text-paper" title={RULES[r]}>{r} · {RULES[r]}</span>)}
+              {s.priority.rule_ids.map((r: string) => <span key={r} className="rounded-md bg-ink px-2 py-0.5 text-[11px] text-crema" title={RULES[r]}>{r} · {RULES[r]}</span>)}
             </div>
             <p className="mt-3 text-sm"><b>Por qué:</b> {s.priority.reason}</p>
             <div className="mt-1"><Refs cur={s.priority.evidence_ids} hist={s.priority.historical_evidence_ids} openEv={openEv} /></div>
@@ -307,7 +329,7 @@ function Decidir({ D, run, color, openEv }: any) {
             <div className="mt-4 grid grid-cols-3 gap-2 text-xs">
               {s.route_horizon.trajectory_steps.map((t: any) => (
                 <div key={t.horizon} className="rounded-lg border border-line p-2">
-                  <p className="font-semibold text-accent">{t.horizon}</p>
+                  <p className="eyebrow tracking-[0.18em]">{t.horizon}</p>
                   <p className="font-medium">{t.task_theme}</p>
                   <p className="text-muted">{t.communicative_function}</p>
                   <p className="mt-1">{t.observable_milestone}</p>
@@ -331,14 +353,14 @@ function Implementar({ D, color, openEv }: any) {
       <Card>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-accent">Teacher Brief · un único plan de grupo · {g.status}</p>
-            <h2 className="mt-1 font-serif text-2xl">{g.curriculum_theme}</h2>
+            <p className="eyebrow">Teacher Brief · un único plan de grupo · {g.status}</p>
+            <h2 className="mt-1 font-display text-[34px] font-bold leading-none">{g.curriculum_theme}</h2>
             <p className="text-sm text-muted">{g.curriculum_objective}</p>
           </div>
           <div className="text-right text-sm">
             <p><b>{g.adaptation_minutes} min</b> compartidos de {g.class_minutes}</p>
             <p className="text-xs text-muted">{g.unchanged_plan_minutes} min del plan del docente intactos</p>
-            <button onClick={() => window.print()} className="no-print mt-2 rounded-full border border-line px-3 py-1 text-xs">Imprimir material</button>
+            <button onClick={() => window.print()} className="btn-2 no-print mt-2 px-3 py-1 text-xs">Imprimir material</button>
           </div>
         </div>
         <p className="mt-3 text-sm">{g.quick_view}</p>
@@ -347,9 +369,9 @@ function Implementar({ D, color, openEv }: any) {
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-        <Card className="border-2 border-dashed">
+        <Card className="border-2 border-dashed border-gris bg-papel">
           <p className="text-xs uppercase tracking-wide text-muted">Material para toda la clase</p>
-          <h3 className="mt-1 font-serif text-xl">{g.material.title}</h3>
+          <h3 className="mt-1 font-display text-[28px] font-bold leading-none">{g.material.title}</h3>
           <p className="mt-2 text-sm">{g.material.student_instruction}</p>
           <div className="mt-3 space-y-2">
             {g.material.options.map((o: any) => (
@@ -367,7 +389,7 @@ function Implementar({ D, color, openEv }: any) {
           <p className="text-xs uppercase tracking-wide text-muted">Fases ({g.phases.map((p: any) => p.minutes).join("/")} min)</p>
           <ol className="mt-3 space-y-4">
             {g.phases.map((p: any, i: number) => (
-              <li key={i} className="border-l-2 border-accent pl-4">
+              <li key={i} className="border-l-2 border-ink pl-4">
                 <p className="text-sm font-semibold">{p.minutes} min · {p.name}</p>
                 <p className="mt-1 text-sm">“{p.common_instruction}”</p>
                 <p className="text-xs text-muted">Alumnos: {p.student_action} · Docente: {p.teacher_action}</p>
@@ -449,10 +471,10 @@ function Trazas({ run }: any) {
 function Explorer({ refId, index, run, onClose, color }: any) {
   const r: EvRef | undefined = index.get(refId);
   return (
-    <div className="fixed inset-0 z-40 flex justify-end bg-black/25" onClick={onClose}>
+    <div className="fixed inset-0 z-40 flex justify-end bg-ink/25" onClick={onClose}>
       <aside className="h-full w-full max-w-lg overflow-y-auto bg-card p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
-          <p className="text-xs uppercase tracking-[0.18em] text-accent">Evidence Explorer</p>
+          <p className="eyebrow">Evidence Explorer</p>
           <button onClick={onClose} className="text-sm text-muted">Cerrar ✕</button>
         </div>
         {!r ? (
@@ -460,14 +482,14 @@ function Explorer({ refId, index, run, onClose, color }: any) {
         ) : (
           <>
             <p className="mt-2 font-mono text-xs text-muted">{r.id}</p>
-            <h3 className="font-serif text-xl">{r.historical ? "Clase anterior" : "Clase actual"} · {r.session.session_id}</h3>
+            <h3 className="font-display text-[28px] font-bold leading-none">{r.historical ? "Clase anterior" : "Clase actual"} · {r.session.session_id}</h3>
             <p className="text-xs text-muted">{r.session.objective} · sesión {r.session.session_order}{r.historical ? ` · procedencia: ${run.history_provenance ?? "fixture"}` : ""}</p>
             <div className="mt-4 space-y-1.5">
               {r.session.turns.map((t: any) => {
                 const isTurn = t.id === r.turn?.id;
                 const isCtx = r.ev.context_turn_ids.includes(t.id);
                 return (
-                  <div key={t.id} className={`rounded-lg p-2 text-sm ${isTurn ? "bg-amber-100 ring-2 ring-amber-400" : isCtx ? "bg-paper" : "opacity-40"}`}>
+                  <div key={t.id} className={`rounded-lg p-2 text-sm ${isTurn ? "bg-miel ring-2 ring-warn/60" : isCtx ? "bg-paper" : "opacity-40"}`}>
                     <span className="mr-2 font-mono text-[10px] text-muted">{t.id}</span>
                     <span className="text-xs font-semibold">{t.speaker_id}</span>: {isTurn ? highlight(t.text, r.ev.quote) : t.text}
                   </div>
@@ -486,7 +508,7 @@ function Explorer({ refId, index, run, onClose, color }: any) {
               <p><b>Fenómeno:</b> {r.ev.phenomenon}</p>
               <p><b>Interpretación:</b> {r.ev.interpretation}</p>
               <p><b>Derivación:</b> {r.ev.derivation}</p>
-              <p className="rounded-lg bg-orange-50 p-2"><b>Límite:</b> {r.ev.limits}</p>
+              <p className="rounded-lg bg-warn-soft p-2"><b>Límite:</b> {r.ev.limits}</p>
               {r.ev.counterevidence?.length > 0 && <p><b>Contraevidencia:</b> {r.ev.counterevidence.join(" · ")}</p>}
             </div>
           </>
@@ -502,7 +524,7 @@ function highlight(text: string, quote: string) {
   return (
     <>
       {text.slice(0, i)}
-      <mark className="rounded bg-amber-300 px-0.5">{quote}</mark>
+      <mark className="rounded bg-warn-soft px-0.5 text-ink ring-1 ring-warn/50">{quote}</mark>
       {text.slice(i + quote.length)}
     </>
   );
@@ -533,13 +555,13 @@ function Review({ run, validated, onDone }: any) {
     onDone();
   }
   return (
-    <div className="no-print mt-8 rounded-2xl border-2 border-ink/80 bg-card p-5">
+    <div className="no-print mt-8 rounded-[18px] border border-line bg-crema p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="font-serif text-xl">Revisión docente del conjunto</p>
+          <p className="font-display text-[28px] font-bold leading-none">Revisión docente del conjunto</p>
           <p className="text-xs text-muted">La IA propone; solo el docente aprueba. «Aprobado» se marca únicamente tras guardar y releer.</p>
         </div>
-        <span className={`rounded-full px-3 py-1 text-sm ${status === "approved_verified" ? "bg-emerald-100 text-emerald-900" : status === "rejected" ? "bg-red-100 text-red-900" : "bg-paper text-muted"}`}>
+        <span className={`rounded-full px-3 py-1 text-sm ${status === "approved_verified" ? "bg-ok-soft text-ok" : status === "rejected" ? "bg-bad-soft text-bad" : "bg-pill text-muted"}`}>
           {status === "approved_verified" ? "Aprobado y verificado" : status === "rejected" ? "Rechazado" : "Pendiente de revisión"}
         </span>
       </div>
@@ -547,12 +569,12 @@ function Review({ run, validated, onDone }: any) {
         <p className="mt-3 text-sm text-ok">Plan y prioridades aprobados por el docente; versión guardada y releída {run.review.readback?.verified_at ? `(${new Date(run.review.readback.verified_at).toLocaleString()})` : ""}.</p>
       ) : validated ? (
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Nota del docente (opcional)" className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm" />
-          <button disabled={busy} onClick={() => send("approve")} className="rounded-full bg-ok px-4 py-2 text-sm text-white disabled:opacity-50">Aprobar plan y prioridades</button>
-          <button disabled={busy} onClick={() => send("reject")} className="rounded-full border border-bad px-4 py-2 text-sm text-bad disabled:opacity-50">Rechazar</button>
+          <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Nota del docente (opcional)" className="inp min-w-0 flex-1 text-sm" />
+          <button disabled={busy} onClick={() => send("approve")} className="btn">Aprobar plan y prioridades</button>
+          <button disabled={busy} onClick={() => send("reject")} className="btn-2 border-bad text-bad">Rechazar</button>
         </div>
       ) : (
-        <p className="mt-3 text-sm text-orange-800">No se puede aprobar: la propuesta no está validada (estado {run.status}).</p>
+        <p className="mt-3 text-sm text-warn">No se puede aprobar: la propuesta no está validada (estado {run.status}).</p>
       )}
       {msg && <p className="mt-2 text-sm">{msg}</p>}
       <p className="mt-2 text-xs text-muted">Ajustar una prioridad y regenerar el Brief (prompt 02b) está especificado en el contrato, aún no ejecutado en esta demo.</p>

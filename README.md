@@ -8,9 +8,10 @@ integra en la clase que el docente ya tenía prevista. **El docente decide; la I
 
 Hackathon EduTech 2026 · Track 1 · Demo: https://shimi-hackathon.vercel.app
 
-## Equipo
+## Equipo · VibeEduki
+- **Byron** — parte técnica: IA, automatización e implementación.
 - **Luis** — pedagogía y producto (valida el criterio pedagógico).
-- **Lord Byron** — IA, automatización e implementación.
+- **Mateo** — pitch y presentación (Show and Tell).
 
 Documentos de la entrega: [`PRIOR_WORK.md`](PRIOR_WORK.md) · [`AI_USAGE.md`](AI_USAGE.md) · [`data/README.md`](data/README.md) · [`LICENSE`](LICENSE) (MIT).
 
@@ -33,17 +34,17 @@ puede desconectarse de lo que realmente se observó.
 
 | Actor | Qué obtiene |
 |---|---|
-| **Profesor** (usuario principal) | Una visión rápida de cada estudiante, la razón de cada decisión (con la cita exacta que la sostiene), cómo sus propias intervenciones cambiaron lo observable y el material listo para la próxima clase. |
-| **Estudiante** (beneficiario) | Oportunidades de comprender, expresarse y aplicar lo aprendido con el apoyo adecuado, sin que se le reduzca a una etiqueta ni a una nota. |
-| **Institución** (comprador potencial) | Continuidad pedagógica entre clases y desarrollo docente basado en evidencia. |
+| **Profesor** (usuario principal) | Una visión rápida de cada estudiante, la razón de cada decisión (con la cita exacta que la sostiene), cómo sus propias intervenciones cambiaron lo observable y el material listo para la próxima clase, con estrategias pedagógicas para cada estudiante. |
+| **Estudiante** (beneficiario) | Oportunidades de comprender, expresarse y aplicar lo aprendido con el apoyo adecuado, sin que se le reduzca a una etiqueta ni a una nota; se evidencian sus fortalezas y sus áreas de mejora. |
+| **Institución** (comprador potencial) | Continuidad pedagógica entre clases y desarrollo docente basado en evidencia; personalización del currículo y de la instrucción. |
 
 ## La solución: qué hace (recorrido del docente)
 
 1. **¿Qué pasó en tu clase?** El docente pega la transcripción (sintética en el concurso) y marca quién es docente y quién estudiante.
-2. **¿Qué vas a enseñar después?** Fija tema, objetivo, contenido obligatorio y minutos disponibles. SHIMI no cambia el currículo: adapta *cómo* se trabaja.
-3. **¿Qué sabemos de tus estudiantes?** SHIMI consulta la memoria de clases anteriores de esos mismos alumnos; si no hay, lo dice y no la inventa.
-4. **Resumen para el profesor:** lo esencial de cada estudiante, su evolución comunicativa entre clases, tu intervención pedagógica (turnos literales) y la actividad lista para usar, con los 9 criterios del Teacher Brief.
-5. **Detalle verificable:** perfil en 8 dimensiones (condiciones, no puntuaciones), decisión con regla M01–M10, plan por fases y **Evidence Explorer**: cada afirmación abre la sesión, el turno y la cita exacta, incluso de clases anteriores.
+2. **¿Qué sabemos de tus estudiantes?** SHIMI consulta la memoria de clases anteriores de esos mismos alumnos; si no hay, lo dice y no la inventa.
+3. **Resumen para el profesor:** lo esencial de cada estudiante, su evolución comunicativa entre clases, tu intervención pedagógica (turnos literales) y la actividad lista para usar, con los 9 criterios del Teacher Brief.
+4. **Detalle verificable:** perfil en 8 dimensiones (condiciones, no puntuaciones), decisión con regla M01–M10, plan por fases y **Evidence Explorer**: cada afirmación abre la sesión, el turno y la cita exacta, incluso de clases anteriores.
+5. **¿Qué vas a enseñar después?** Fija tema, objetivo, contenido obligatorio y minutos disponibles. SHIMI no cambia el currículo: adapta *cómo* se trabaja.
 6. **Revisión docente:** el profesor aprueba o rechaza; «aprobado» solo se marca después de guardar y releer la versión.
 
 ## Arquitectura

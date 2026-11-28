@@ -27,17 +27,35 @@ function getClient() {
   return client;
 }
 
+export type Provider = "openai" | "codex";
+
+export function provider(): Provider {
+  return process.env.LLM_PROVIDER === "codex" ? "codex" : "openai";
+}
+
 export function modelId() {
+  if (provider() === "codex") return `codex-cli:${process.env.CODEX_MODEL || "default"}`;
   return process.env.OPENAI_MODEL || "gpt-5";
 }
 
-export async function callStructured(opts: {
+export type StructuredOpts = {
   name: string;
   schema: object;
   instructions: string;
   input: string;
   maxOutputTokens?: number;
-}): Promise<LlmCall> {
+};
+
+/** Provider switch (LLM_PROVIDER). Every provider returns raw JSON; the gates validate it afterwards. */
+export async function callStructured(opts: StructuredOpts): Promise<LlmCall> {
+  if (provider() === "codex") {
+    const { callCodex } = await import("./llm-codex");
+    return callCodex(opts);
+  }
+  return callOpenAI(opts);
+}
+
+async function callOpenAI(opts: StructuredOpts): Promise<LlmCall> {
   const c = getClient();
   const model = modelId();
   const effort = process.env.OPENAI_REASONING_EFFORT; // e.g. "low" | "medium"; omit for non-reasoning models

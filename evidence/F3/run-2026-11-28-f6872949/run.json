@@ -1,0 +1,1746 @@
+{
+  "run_id": "run-2026-11-28-f6872949",
+  "idempotency_key": "fab0d7e612dae254a03b8f7be7c0062f99d8ba2aed073b39fb5030e661192a45",
+  "version": 13,
+  "status": "ready",
+  "created_at": "2026-11-28T06:17:35.697Z",
+  "updated_at": "2026-11-28T06:22:46.544Z",
+  "orchestration": "server_fallback",
+  "persistence": "local_json_file",
+  "prompt_version": "0.6",
+  "schema_version": "0.6",
+  "model": "codex-cli:default",
+  "input": {
+    "current": {
+      "session_id": "DEMO-003",
+      "objective": "Express and justify a travel preference",
+      "target_language": "English",
+      "synthetic_data": true,
+      "participants": [
+        {
+          "id": "STUDENT_A",
+          "role": "student"
+        },
+        {
+          "id": "STUDENT_B",
+          "role": "student"
+        },
+        {
+          "id": "TEACHER",
+          "role": "teacher"
+        }
+      ],
+      "turns": [
+        {
+          "id": "T01",
+          "speaker_id": "TEACHER",
+          "text": "I prefer the train because it is cheaper. Can you say that?"
+        },
+        {
+          "id": "T02",
+          "speaker_id": "STUDENT_A",
+          "text": "I prefer the train because it is cheaper."
+        },
+        {
+          "id": "T03",
+          "speaker_id": "TEACHER",
+          "text": "What about you? How would you travel?"
+        },
+        {
+          "id": "T04",
+          "speaker_id": "STUDENT_B",
+          "text": "I prefer the bus because I can see the mountains."
+        },
+        {
+          "id": "T05",
+          "speaker_id": "TEACHER",
+          "text": "Why do you like travelling through the mountains?"
+        },
+        {
+          "id": "T06",
+          "speaker_id": "STUDENT_B",
+          "text": "Because I like nature, and I can take pictures."
+        },
+        {
+          "id": "T07",
+          "speaker_id": "TEACHER",
+          "text": "Student A, can you tell me why you prefer the train?"
+        },
+        {
+          "id": "T08",
+          "speaker_id": "STUDENT_A",
+          "text": "Because... I don't know how to say it."
+        },
+        {
+          "id": "T09",
+          "speaker_id": "TEACHER",
+          "text": "Because it is comfortable?"
+        },
+        {
+          "id": "T10",
+          "speaker_id": "STUDENT_A",
+          "text": "Yes, because it is comfortable."
+        }
+      ],
+      "session_order": 3
+    },
+    "next_curriculum": {
+      "theme": "Weekend activities and making plans",
+      "objective": "Express and justify preferences when planning a weekend",
+      "required_content": [
+        "weekend activities",
+        "express preferences and give reasons"
+      ],
+      "fixed_constraints": [
+        "Keep the teacher-selected curriculum theme and objective.",
+        "One shared classroom activity; adaptations are embedded in the same phases."
+      ],
+      "class_minutes": 45,
+      "adaptation_minutes": 15,
+      "target_language": "English",
+      "teacher_context": "Grupo ficticio; el docente sigue su secuencia curricular. El bloque de 15 minutos se inserta en una clase de 45 minutos; los demás 30 minutos permanecen en su plan."
+    },
+    "history": {
+      "history_status": "available_fixture",
+      "sessions": [
+        {
+          "source": {
+            "session_id": "DEMO-001",
+            "session_order": 1,
+            "objective": "Express food preferences",
+            "target_language": "English",
+            "synthetic_data": true,
+            "participants": [
+              {
+                "id": "STUDENT_A",
+                "role": "student"
+              },
+              {
+                "id": "STUDENT_B",
+                "role": "student"
+              },
+              {
+                "id": "TEACHER",
+                "role": "teacher"
+              }
+            ],
+            "turns": [
+              {
+                "id": "T01",
+                "speaker_id": "TEACHER",
+                "text": "I like pizza because it is delicious. Please repeat."
+              },
+              {
+                "id": "T02",
+                "speaker_id": "STUDENT_A",
+                "text": "I like pizza because it is delicious."
+              },
+              {
+                "id": "T03",
+                "speaker_id": "TEACHER",
+                "text": "What food do you like?"
+              },
+              {
+                "id": "T04",
+                "speaker_id": "STUDENT_B",
+                "text": "I like pasta."
+              }
+            ]
+          },
+          "evidence": {
+            "schema_version": "0.6",
+            "session_id": "DEMO-001",
+            "students": [
+              {
+                "student_id": "STUDENT_A",
+                "evidence": [
+                  {
+                    "evidence_id": "DEMO-001:EV-A-01",
+                    "turn_id": "T02",
+                    "context_turn_ids": [
+                      "T01"
+                    ],
+                    "quote": "I like pizza because it is delicious.",
+                    "meaning_origin": "teacher",
+                    "form_origin": "teacher",
+                    "production_mode": "repetition_after_teacher_model",
+                    "support": "immediate_teacher_model",
+                    "observed": "Repite la frase completa.",
+                    "phenomenon": "Preferencia causal modelada.",
+                    "interpretation": "Participa mediante repetición.",
+                    "derivation": "T01 proporciona forma y razón.",
+                    "limits": "No demuestra significado propio.",
+                    "counterevidence": []
+                  }
+                ],
+                "source_limits": [
+                  "Fragmento sintético breve."
+                ]
+              },
+              {
+                "student_id": "STUDENT_B",
+                "evidence": [
+                  {
+                    "evidence_id": "DEMO-001:EV-B-01",
+                    "turn_id": "T04",
+                    "context_turn_ids": [
+                      "T03",
+                      "T01"
+                    ],
+                    "quote": "I like pasta.",
+                    "meaning_origin": "learner",
+                    "form_origin": "uncertain",
+                    "production_mode": "situated_own_use",
+                    "support": "prior_teacher_exposure",
+                    "observed": "Responde con otra comida.",
+                    "phenomenon": "Preferencia situada.",
+                    "interpretation": "Selecciona pasta; no ofrece razón.",
+                    "derivation": "T03 pide preferencia; T01 contiene un modelo de I like.",
+                    "limits": "No prueba control formal ni incapacidad de justificar.",
+                    "counterevidence": []
+                  }
+                ],
+                "source_limits": [
+                  "Fragmento sintético breve."
+                ]
+              }
+            ],
+            "global_limits": [
+              "Fixture sintético; no ejecución de IA."
+            ]
+          },
+          "fixture_status": "authored_synthetic_not_executed"
+        },
+        {
+          "source": {
+            "session_id": "DEMO-002",
+            "session_order": 2,
+            "objective": "Express leisure preferences",
+            "target_language": "English",
+            "synthetic_data": true,
+            "participants": [
+              {
+                "id": "STUDENT_A",
+                "role": "student"
+              },
+              {
+                "id": "STUDENT_B",
+                "role": "student"
+              },
+              {
+                "id": "TEACHER",
+                "role": "teacher"
+              }
+            ],
+            "turns": [
+              {
+                "id": "T01",
+                "speaker_id": "TEACHER",
+                "text": "What do you like doing after school? Why?"
+              },
+              {
+                "id": "T02",
+                "speaker_id": "STUDENT_A",
+                "text": "I like football because... How do you say divertido?"
+              },
+              {
+                "id": "T03",
+                "speaker_id": "TEACHER",
+                "text": "Fun."
+              },
+              {
+                "id": "T04",
+                "speaker_id": "STUDENT_A",
+                "text": "Because it is fun."
+              },
+              {
+                "id": "T05",
+                "speaker_id": "TEACHER",
+                "text": "What about you?"
+              },
+              {
+                "id": "T06",
+                "speaker_id": "STUDENT_B",
+                "text": "I prefer football because I play with my friends."
+              }
+            ]
+          },
+          "evidence": {
+            "schema_version": "0.6",
+            "session_id": "DEMO-002",
+            "students": [
+              {
+                "student_id": "STUDENT_A",
+                "evidence": [
+                  {
+                    "evidence_id": "DEMO-002:EV-A-01",
+                    "turn_id": "T02",
+                    "context_turn_ids": [
+                      "T01",
+                      "T03",
+                      "T04"
+                    ],
+                    "quote": "I like football because... How do you say divertido?",
+                    "meaning_origin": "learner",
+                    "form_origin": "co_constructed",
+                    "production_mode": "help_request",
+                    "support": "guided_question",
+                    "observed": "Elige fútbol e inicia una razón; pide traducción de divertido.",
+                    "phenomenon": "Búsqueda léxica y petición de ayuda.",
+                    "interpretation": "Indicio de intención propia y estrategia de recuperación.",
+                    "derivation": "La palabra divertido procede del estudiante; el profesor luego traduce.",
+                    "limits": "No demuestra justificación completa sin ayuda.",
+                    "counterevidence": []
+                  },
+                  {
+                    "evidence_id": "DEMO-002:EV-A-02",
+                    "turn_id": "T04",
+                    "context_turn_ids": [
+                      "T02",
+                      "T03"
+                    ],
+                    "quote": "Because it is fun.",
+                    "meaning_origin": "learner",
+                    "form_origin": "co_constructed",
+                    "production_mode": "guided_response",
+                    "support": "scaffolding",
+                    "observed": "Completa la razón después de recibir fun.",
+                    "phenomenon": "Reutilización inmediata de apoyo léxico.",
+                    "interpretation": "Expresa la razón propia con ayuda.",
+                    "derivation": "T02 aporta divertido y T03 la traducción.",
+                    "limits": "No prueba recuperación independiente.",
+                    "counterevidence": []
+                  }
+                ],
+                "source_limits": [
+                  "Fragmento sintético breve."
+                ]
+              },
+              {
+                "student_id": "STUDENT_B",
+                "evidence": [
+                  {
+                    "evidence_id": "DEMO-002:EV-B-01",
+                    "turn_id": "T06",
+                    "context_turn_ids": [
+                      "T01",
+                      "T02",
+                      "T04",
+                      "T05"
+                    ],
+                    "quote": "I prefer football because I play with my friends.",
+                    "meaning_origin": "learner",
+                    "form_origin": "uncertain",
+                    "production_mode": "situated_own_use",
+                    "support": "prior_teacher_exposure",
+                    "observed": "Elige fútbol y menciona a sus amigos.",
+                    "phenomenon": "Justificación propia situada.",
+                    "interpretation": "Aporta una razón propia.",
+                    "derivation": "Ha oído because en respuestas previas; no hay modelo inmediato del docente para esta frase.",
+                    "limits": "No demuestra autonomía formal plena.",
+                    "counterevidence": []
+                  }
+                ],
+                "source_limits": [
+                  "Fragmento sintético breve."
+                ]
+              }
+            ],
+            "global_limits": [
+              "Fixture sintético; no ejecución de IA."
+            ]
+          },
+          "fixture_status": "authored_synthetic_not_executed"
+        }
+      ],
+      "previous_effective_decisions": [
+        {
+          "decision_id": "HIST-A-002",
+          "student_id": "STUDENT_A",
+          "session_id": "DEMO-002",
+          "status": "approved_verified_fixture",
+          "priority": "Recuperar una razón propia con ayuda léxica ajustada.",
+          "evidence_ids": [
+            "DEMO-002:EV-A-01",
+            "DEMO-002:EV-A-02"
+          ],
+          "implementation": "Pedir razón antes de sugerir contenido; ofrecer palabra si hace falta."
+        },
+        {
+          "decision_id": "HIST-B-002",
+          "student_id": "STUDENT_B",
+          "session_id": "DEMO-002",
+          "status": "approved_verified_fixture",
+          "priority": "Ampliar una justificación propia en otro tema.",
+          "evidence_ids": [
+            "DEMO-002:EV-B-01"
+          ],
+          "implementation": "Formular una pregunta abierta y pedir una razón adicional."
+        }
+      ],
+      "limitations": [
+        "Registros sintéticos redactados manualmente para probar el flujo; no representan datos o aprobaciones reales.",
+        "El historial es reducido; no demuestra adquisición estable.",
+        "Historial sembrado (seed_fixture) del paquete de contrato; no es una ejecución de IA."
+      ],
+      "language_progress": [
+        {
+          "item_id": "LP-A-REASON",
+          "student_id": "STUDENT_A",
+          "target_language": "English",
+          "construct_key": "justify_preference_because",
+          "item": "[preference] because [reason]",
+          "item_type": "functional_pattern",
+          "communicative_function": "Justificar una preferencia",
+          "first_session_id": "DEMO-001",
+          "first_session_order": 1,
+          "events": [
+            {
+              "transition_id": "LP-A-REASON:DEMO-001",
+              "session_id": "DEMO-001",
+              "session_order": 1,
+              "from_state": null,
+              "state_normalized": "PENDING_NOT_ACQUIRED",
+              "state_detail": "Reproduce preferencia causal del docente.",
+              "evidence_ids": [
+                "DEMO-001:EV-A-01"
+              ],
+              "autonomy": "Forma y significado modelados.",
+              "consolidation_basis": "Sin evidencia suficiente de adquisición.",
+              "limitations": "La frase repetida no prueba autonomía."
+            },
+            {
+              "transition_id": "LP-A-REASON:DEMO-002",
+              "session_id": "DEMO-002",
+              "session_order": 2,
+              "from_state": "PENDING_NOT_ACQUIRED",
+              "state_normalized": "NEGOTIATED",
+              "state_detail": "Intenta razón propia, negocia divertido/fun y completa con ayuda.",
+              "evidence_ids": [
+                "DEMO-002:EV-A-01",
+                "DEMO-002:EV-A-02"
+              ],
+              "autonomy": "Significado iniciado por estudiante, forma co-construida.",
+              "consolidation_basis": "Muestra de negociación, no consolidación.",
+              "limitations": "No sabemos retención posterior ni independencia formal."
+            }
+          ]
+        },
+        {
+          "item_id": "LP-B-REASON",
+          "student_id": "STUDENT_B",
+          "target_language": "English",
+          "construct_key": "justify_preference_because",
+          "item": "[preference] because [reason]",
+          "item_type": "functional_pattern",
+          "communicative_function": "Justificar una preferencia",
+          "first_session_id": "DEMO-002",
+          "first_session_order": 2,
+          "events": [
+            {
+              "transition_id": "LP-B-REASON:DEMO-002",
+              "session_id": "DEMO-002",
+              "session_order": 2,
+              "from_state": null,
+              "state_normalized": "NEW",
+              "state_detail": "Primera aparición registrada de justificación causal propia.",
+              "evidence_ids": [
+                "DEMO-002:EV-B-01"
+              ],
+              "autonomy": "Significado propio; exposición previa al modelo.",
+              "consolidation_basis": "Primera muestra válida, no consolidación.",
+              "limitations": "Forma independiente no demostrada."
+            }
+          ]
+        }
+      ],
+      "continuity_notes": {
+        "status": "not_documented",
+        "notes": []
+      }
+    }
+  },
+  "history_provenance": "seed_fixture",
+  "E": {
+    "schema_version": "0.6",
+    "session_id": "DEMO-003",
+    "students": [
+      {
+        "student_id": "STUDENT_A",
+        "evidence": [
+          {
+            "evidence_id": "DEMO-003:T02",
+            "turn_id": "T02",
+            "context_turn_ids": [
+              "T01",
+              "T07",
+              "T08",
+              "T09",
+              "T10"
+            ],
+            "quote": "I prefer the train because it is cheaper.",
+            "meaning_origin": "teacher",
+            "form_origin": "teacher",
+            "production_mode": "repetition_after_teacher_model",
+            "support": "immediate_teacher_model",
+            "observed": "El estudiante reproduce literalmente la oración que el docente acaba de decir tras pedirle que la repita.",
+            "phenomenon": "Repetición solicitada de una preferencia con su justificación causal.",
+            "interpretation": "El estudiante participa en el intercambio reproduciendo una oración completa bajo un modelo inmediato.",
+            "derivation": "T01 aporta el medio de transporte, la razón económica y toda la formulación de T02. La coincidencia es literal y sigue a una solicitud explícita de repetición.",
+            "limits": "Quedan indeterminadas la preferencia personal del estudiante, su comprensión de la razón económica y la posibilidad de formular una justificación propia.",
+            "counterevidence": [
+              "Al volver el docente sobre el tren en T07, el estudiante interrumpe su intento en T08 y en T10 retoma una razón distinta que el docente acaba de sugerir en T09. El intercambio posterior deja sin corroborar la apropiación de la razón económica."
+            ]
+          },
+          {
+            "evidence_id": "DEMO-003:T08",
+            "turn_id": "T08",
+            "context_turn_ids": [
+              "T01",
+              "T02",
+              "T04",
+              "T06",
+              "T07",
+              "T09",
+              "T10"
+            ],
+            "quote": "Because... I don't know how to say it.",
+            "meaning_origin": "learner",
+            "form_origin": "co_constructed",
+            "production_mode": "help_request",
+            "support": "guided_question",
+            "observed": "Ante la pregunta del docente, el estudiante inicia con «Because...» y dice «I don't know how to say it.». El docente propone una razón en el turno siguiente.",
+            "phenomenon": "Interrupción de una justificación y señalamiento al interlocutor de una dificultad de formulación.",
+            "interpretation": "En ese momento el estudiante comunica que le cuesta expresar la respuesta. Su intervención funciona como una solicitud indirecta de apoyo.",
+            "derivation": "T07 solicita una razón. El inicio causal retoma un recurso oído en T01 y en los turnos de un compañero, T04 y T06. La declaración en primera persona procede del estudiante y T09 responde con una razón posible.",
+            "limits": "La autoría del significado se refiere a la dificultad que el estudiante declara. La razón que quería expresar, si ya la tenía, queda indeterminada. El registro tampoco permite localizar la dificultad en una palabra o construcción particular.",
+            "counterevidence": [
+              "T10 muestra que el estudiante continúa el intercambio cuando recibe una razón formulada en T09. Esa continuación solo documenta la respuesta bajo ese apoyo."
+            ]
+          },
+          {
+            "evidence_id": "DEMO-003:T10",
+            "turn_id": "T10",
+            "context_turn_ids": [
+              "T01",
+              "T02",
+              "T04",
+              "T06",
+              "T07",
+              "T08",
+              "T09"
+            ],
+            "quote": "Yes, because it is comfortable.",
+            "meaning_origin": "teacher",
+            "form_origin": "teacher",
+            "production_mode": "guided_response",
+            "support": "suggested_meaning",
+            "observed": "El estudiante antepone «Yes» a la cláusula causal que el docente acaba de proponer.",
+            "phenomenon": "Aceptación verbal de una razón sugerida y reutilización inmediata de su formulación.",
+            "interpretation": "El estudiante retoma la respuesta a la pregunta por el tren con la razón disponible en el intercambio.",
+            "derivation": "Tras la dificultad declarada en T08, T09 aporta tanto la comodidad como la cláusula que la expresa. T10 conserva esas palabras y añade «Yes». La atribución al docente se refiere a la justificación causal. T01, T04 y T06 ya ofrecían exposición a otras justificaciones con «because».",
+            "limits": "Queda indeterminado si la comodidad era la razón que el estudiante intentaba expresar en T08 y qué significado le atribuyó a la propuesta. La fuente termina en T10.",
+            "counterevidence": [
+              "T08 deja la justificación inconclusa y la primera mención de la comodidad aparece en T09, en voz del docente."
+            ]
+          }
+        ],
+        "source_limits": [
+          "El registro contiene tres intervenciones de este estudiante. Las dos justificaciones completas coinciden con una razón y una cláusula aportadas en el turno docente inmediato.",
+          "La razón que el estudiante intenta formular en T08 queda sin identificar en la fuente."
+        ]
+      },
+      {
+        "student_id": "STUDENT_B",
+        "evidence": [
+          {
+            "evidence_id": "DEMO-003:T04",
+            "turn_id": "T04",
+            "context_turn_ids": [
+              "T01",
+              "T02",
+              "T03",
+              "T05",
+              "T06"
+            ],
+            "quote": "I prefer the bus because I can see the mountains.",
+            "meaning_origin": "learner",
+            "form_origin": "co_constructed",
+            "production_mode": "situated_own_use",
+            "support": "prior_teacher_exposure",
+            "observed": "En respuesta a la pregunta sobre cómo viajaría, el estudiante elige el autobús y da como razón que puede ver las montañas.",
+            "phenomenon": "Expresión de una preferencia y una razón propias mediante un marco formal ya oído.",
+            "interpretation": "En este intercambio el estudiante aporta una elección y una razón que dan pie a que el docente le pida desarrollar el motivo.",
+            "derivation": "T01 ofrece el marco «I prefer … because …» y T02 vuelve a exponer al estudiante a él en voz de un compañero. T03 abre la elección mediante una pregunta. El autobús y la posibilidad de ver las montañas aparecen por primera vez en T04. T05 retoma las montañas y T06 desarrolla el motivo.",
+            "limits": "La autoría del significado se refiere a lo que el estudiante aporta en este intercambio. El desempeño se observa tras un modelo formal y ante una pregunta docente.",
+            "counterevidence": [
+              "T01 y T02 contienen el mismo marco de preferencia y causa. La secuencia deja indeterminado cómo lo formularía el estudiante sin esa exposición."
+            ]
+          },
+          {
+            "evidence_id": "DEMO-003:T06",
+            "turn_id": "T06",
+            "context_turn_ids": [
+              "T01",
+              "T02",
+              "T04",
+              "T05",
+              "T07"
+            ],
+            "quote": "Because I like nature, and I can take pictures.",
+            "meaning_origin": "learner",
+            "form_origin": "learner",
+            "production_mode": "guided_response",
+            "support": "guided_question",
+            "observed": "Cuando el docente pregunta por qué le gusta viajar por las montañas, el estudiante responde que le gusta la naturaleza y que puede tomar fotos.",
+            "phenomenon": "Ampliación de una justificación previa mediante dos detalles relacionados con el mismo tema.",
+            "interpretation": "El estudiante sostiene y desarrolla su razón de T04 dentro de un intercambio guiado.",
+            "derivation": "T05 retoma las montañas de T04 y orienta la respuesta con «Why do you like …?». El estudiante aporta la naturaleza y las fotos y formula esas dos ideas en su respuesta. El conector causal ya se había oído en T01 y T02, y el propio estudiante había usado «I can» en T04.",
+            "limits": "La atribución formal se refiere a la formulación concreta de los dos detalles. La pregunta fija el tema y facilita parte del vocabulario. En T07 el docente pasa al otro estudiante, por lo que la continuidad observada se limita a T04–T06.",
+            "counterevidence": []
+          }
+        ],
+        "source_limits": [
+          "Las dos intervenciones pertenecen al mismo intercambio y responden a preguntas del docente.",
+          "La fuente ofrece una sola ocasión para observar la elección inicial y su ampliación bajo esas condiciones."
+        ]
+      }
+    ],
+    "global_limits": [
+      "Se recibió una única fuente estructurada marcada como sintética para DEMO-003, con orden de sesión 3 e inglés como idioma objetivo. La fase usa únicamente esta fuente.",
+      "La secuencia registrada abarca T01–T10. Cada hablante corresponde a un participante declarado y cada cita procede del turno del estudiante al que se atribuye.",
+      "La fuente aporta texto y orden de turnos. La duración de las pausas, la prosodia, los gestos y otras posibles condiciones del intercambio quedan fuera del registro.",
+      "El objetivo curricular contextualiza la actividad. Las inferencias se circunscriben a las intervenciones registradas y a los apoyos documentados."
+    ]
+  },
+  "D": {
+    "schema_version": "0.6",
+    "session_id": "DEMO-003",
+    "students": [
+      {
+        "student_id": "STUDENT_A",
+        "language_profile": [
+          {
+            "dimension": "comprehension",
+            "status": "supported",
+            "observed": "Sigue la solicitud de repetir una oración y, ante la pregunta por el motivo, inicia una respuesta con «Because...».",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "DEMO-003:T02",
+              "DEMO-003:T08"
+            ],
+            "still_unknown": "Queda por comprobar si interpreta las razones de precio y comodidad y si usa esa información para elegir.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "expression",
+            "status": "situated_own_use",
+            "observed": "Comunica una dificultad propia con «I don't know how to say it.». En viajes reproduce o acepta razones proporcionadas. En ocio había expresado una elección y una razón propias con ayuda léxica.",
+            "observed_difficulty": "Interrumpe la justificación sobre el tren antes de comunicar el motivo que pudiera tener.",
+            "evidence_ids": [
+              "DEMO-003:T02",
+              "DEMO-003:T08",
+              "DEMO-003:T10"
+            ],
+            "still_unknown": "Qué opción y qué razón elegiría en viajes si pudiera responder antes de oír una propuesta.",
+            "historical_evidence_ids": [
+              "DEMO-002:EV-A-01",
+              "DEMO-002:EV-A-02"
+            ]
+          },
+          {
+            "dimension": "vocabulary",
+            "status": "supported",
+            "observed": "Usa «cheaper» y «comfortable» dentro de formulaciones que el docente acaba de proporcionar. En ocio había pedido y reutilizado «fun» para expresar «divertido».",
+            "observed_difficulty": "Declara dificultad de formulación en viajes. La muestra deja abierta su localización léxica.",
+            "evidence_ids": [
+              "DEMO-003:T02",
+              "DEMO-003:T08",
+              "DEMO-003:T10"
+            ],
+            "still_unknown": "Qué palabras recuperaría para una razón propia y si usaría el léxico oído en otra elección.",
+            "historical_evidence_ids": [
+              "DEMO-002:EV-A-01",
+              "DEMO-002:EV-A-02"
+            ]
+          },
+          {
+            "dimension": "functional_grammar",
+            "status": "supported",
+            "observed": "Reproduce un marco de preferencia con «because», retoma el conector al iniciar otro intento y completa la cláusula cuando recibe una formulación. En ocio había enlazado una razón propia con ayuda en una palabra.",
+            "observed_difficulty": "En el intento guiado de viajes deja la cláusula causal abierta.",
+            "evidence_ids": [
+              "DEMO-003:T02",
+              "DEMO-003:T08",
+              "DEMO-003:T10"
+            ],
+            "still_unknown": "Si puede enlazar una preferencia y una razón propia con un apoyo menor que una cláusula completa.",
+            "historical_evidence_ids": [
+              "DEMO-001:EV-A-01",
+              "DEMO-002:EV-A-01",
+              "DEMO-002:EV-A-02"
+            ]
+          },
+          {
+            "dimension": "discourse",
+            "status": "supported",
+            "observed": "Tras interrumpir su justificación, vuelve al intercambio y enuncia la razón sugerida. En ocio, la petición de una palabra y la respuesta posterior permiten seguir una misma razón propia a lo largo de varios turnos.",
+            "observed_difficulty": "La secuencia de viajes deja sin identificar el contenido del intento inicial, por lo que queda abierta su relación con la razón final.",
+            "evidence_ids": [
+              "DEMO-003:T08",
+              "DEMO-003:T10"
+            ],
+            "still_unknown": "Si mantiene un mismo motivo propio al responder a una segunda pregunta.",
+            "historical_evidence_ids": [
+              "DEMO-002:EV-A-01",
+              "DEMO-002:EV-A-02"
+            ]
+          },
+          {
+            "dimension": "interaction",
+            "status": "situated_own_use",
+            "observed": "En respuesta al docente, señala una dificultad de formulación y retoma el turno tras recibir una sugerencia. En ocio había pedido una traducción concreta.",
+            "observed_difficulty": "La justificación se detiene entre la pregunta y el turno en que recibe la sugerencia.",
+            "evidence_ids": [
+              "DEMO-003:T08",
+              "DEMO-003:T10"
+            ],
+            "still_unknown": "Si explicita del mismo modo qué apoyo necesita ante un compañero.",
+            "historical_evidence_ids": [
+              "DEMO-002:EV-A-01",
+              "DEMO-002:EV-A-02"
+            ]
+          },
+          {
+            "dimension": "communicative_strategies",
+            "status": "situated_own_use",
+            "observed": "Usa «I don't know how to say it.» como señal indirecta de ayuda ante una pregunta guiada. En ocio recurrió a una petición específica con la palabra «divertido» y retomó su razón.",
+            "observed_difficulty": "La señal actual deja sin precisar qué palabra o idea quería formular.",
+            "evidence_ids": [
+              "DEMO-003:T08",
+              "DEMO-003:T10"
+            ],
+            "still_unknown": "Si puede señalar el significado buscado mediante una palabra, una descripción o un gesto y continuar con ese mismo significado.",
+            "historical_evidence_ids": [
+              "DEMO-002:EV-A-01",
+              "DEMO-002:EV-A-02"
+            ]
+          },
+          {
+            "dimension": "autonomy_transfer",
+            "status": "supported",
+            "observed": "En viajes inicia el enlace causal tras haberlo oído y completa una razón con un modelo inmediato. La muestra de ocio documenta una razón iniciada por el estudiante y completada con una traducción puntual.",
+            "observed_difficulty": "El intento actual queda abierto antes de recibir la razón completa.",
+            "evidence_ids": [
+              "DEMO-003:T02",
+              "DEMO-003:T08",
+              "DEMO-003:T10"
+            ],
+            "still_unknown": "Si reutiliza el patrón con un significado propio en otra situación con un grado de apoyo comparable y documentado.",
+            "historical_evidence_ids": [
+              "DEMO-002:EV-A-01",
+              "DEMO-002:EV-A-02"
+            ]
+          }
+        ],
+        "priority": {
+          "statement": "Obtener una razón propia para una actividad de fin de semana y ayudar a expresarla en inglés con el apoyo mínimo que conserve esa razón.",
+          "reason": "En viajes señala dificultad y vuelve a responder con una razón sugerida. En ocio ya inició un motivo propio y lo completó con una sola palabra aportada por el docente. Pedir primero su elección y su motivo permite comprobar si la ayuda léxica vuelve a ser suficiente.",
+          "evidence_ids": [
+            "DEMO-003:T02",
+            "DEMO-003:T08",
+            "DEMO-003:T10"
+          ],
+          "rule_ids": [
+            "M02",
+            "M03",
+            "M07",
+            "M08",
+            "M10"
+          ],
+          "alternative": "Modelar otra oración completa facilitaría un ensayo de la forma. Se reserva para después del intento porque en este bloque interesa identificar el motivo del estudiante y el apoyo que necesita para expresarlo.",
+          "milestone": "Elige una actividad viable, comunica un motivo propio antes de recibir una razón formulada y lo expresa en inglés con el apoyo observado registrado. Si solo logra señalar el significado, queda documentado y la formulación en inglés sigue pendiente.",
+          "status": "proposed",
+          "historical_evidence_ids": [
+            "DEMO-001:EV-A-01",
+            "DEMO-002:EV-A-01",
+            "DEMO-002:EV-A-02"
+          ]
+        },
+        "teacher_guidance": [
+          {
+            "teacher_turn_ids": [
+              "T09"
+            ],
+            "evidence_ids": [
+              "DEMO-003:T08",
+              "DEMO-003:T10"
+            ],
+            "observed_move": "Tras la señal de dificultad, el docente ofrece una razón completa en forma interrogativa, «Because it is comfortable?».",
+            "observed_response": "El estudiante vuelve a responder con «Yes, because it is comfortable.».",
+            "pedagogical_value": "El modelo pone a disposición una formulación que el estudiante usa para retomar el intercambio.",
+            "evidence_limit": "La aceptación y la reutilización inmediata dejan abierta la intención previa del estudiante y su interpretación de la comodidad.",
+            "recommendation": "Ante otra señal de dificultad, pedir primero una pista del significado. Confirmarla y aportar una palabra o un marco breve según la necesidad. Si hace falta un modelo completo, darlo y documentar la exposición.",
+            "timing": "Durante el primer intercambio en parejas, después de escuchar el intento inicial y antes de sugerir una razón.",
+            "example": "Take your time. What makes you choose it? You can show me or tell me one word.",
+            "adapt_if": "Si la consigna sigue sin quedar clara, señalar las opciones y aclarar qué decide la pareja. Si la tarea está clara y falta una palabra, ofrecer esa palabra después de confirmar la idea.",
+            "next_evidence": "Registrar la pista inicial, de quién procede el motivo, el apoyo dado y la formulación posterior.",
+            "decision_rule": "Si comunica y mantiene su motivo con ayuda puntual, ensayar otra elección con menos apoyo. Si la respuesta depende de una razón sugerida, registrar participación asistida y dejar pendiente la autoría del motivo."
+          }
+        ],
+        "longitudinal_interpretation": {
+          "summary": "En comida reprodujo una preferencia causal modelada. En ocio eligió fútbol, pidió la traducción de «divertido» y completó su razón con «fun». En viajes vuelve a señalar una dificultad y retoma con contenido sugerido. Se conserva la muestra de ocio como antecedente de una razón propia con ayuda léxica. Compromisos y preferencias persistentes sin documentación.",
+          "watchlist": "Ante una elección abierta, observar si puede identificar su motivo y pedir únicamente el recurso que le falta.",
+          "discovery": "La declaración «I don't know how to say it.» da una nueva oportunidad para aclarar el significado antes de ofrecer la forma.",
+          "counterevidence": "La razón propia documentada en ocio obliga a acotar a esta actividad cualquier interpretación de la dificultad en viajes. La aceptación de la comodidad deja sin corroborar que ese fuera el motivo del primer intento.",
+          "comparability_limit": "Son fragmentos sintéticos de tres sesiones ordenadas. Cambian el tema, la apertura de la elección y el apoyo. En ocio se tradujo una palabra que el estudiante aportó y en viajes se sugirió una cláusula con su contenido.",
+          "current_evidence_ids": [
+            "DEMO-003:T02",
+            "DEMO-003:T08",
+            "DEMO-003:T10"
+          ],
+          "historical_evidence_ids": [
+            "DEMO-001:EV-A-01",
+            "DEMO-002:EV-A-01",
+            "DEMO-002:EV-A-02"
+          ],
+          "previous_decision_id": "HIST-A-002",
+          "followup_status": "observed_different",
+          "followup_reason": "Se observa una pregunta por el motivo en T07. El intercambio ya había incluido una razón modelada y, tras la dificultad, T09 aporta otro motivo y la cláusula completa. La secuencia documentada difiere del apoyo léxico ajustado previsto en la decisión previa."
+        },
+        "route_horizon": {
+          "now": "En la elección de fin de semana, escuchar primero la opción y el motivo. Graduar la ayuda a partir de la idea que aporte el estudiante.",
+          "next": "Si el motivo queda identificado, comprobar si puede expresar otro en el próximo tema que confirme el docente y registrar qué apoyo necesita.",
+          "later": "Si conserva su motivo con ayuda puntual en otra ocasión, observar si puede retomarlo o ajustarlo ante una nueva condición en un tema que confirme el docente.",
+          "open_threads": [
+            "Contenido de la razón cuando la elección queda abierta",
+            "Petición de una palabra para mantener un motivo propio"
+          ],
+          "deferred_threads": [
+            "Estabilidad del patrón sin modelo inmediato",
+            "Recuperación autónoma del léxico de viajes"
+          ],
+          "observable_milestone": "Identifica y expresa en inglés una razón propia para una actividad viable, con el apoyo utilizado documentado.",
+          "trajectory_steps": [
+            {
+              "horizon": "NOW",
+              "task_theme": "Weekend activities and making plans",
+              "communicative_function": "Elegir una actividad y comunicar un motivo propio.",
+              "linguistic_focus": "Enlace con «because» y petición de una palabra si surge una dificultad.",
+              "observable_milestone": "Aporta el significado del motivo antes de recibir una razón formulada y hace un intento en inglés con apoyo registrado."
+            },
+            {
+              "horizon": "NEXT",
+              "task_theme": "por confirmar por docente",
+              "communicative_function": "Justificar otra elección y solicitar ayuda puntual si hace falta.",
+              "linguistic_focus": "Recuperación de vocabulario para el motivo y enlace causal.",
+              "observable_milestone": "Si se identificó un motivo propio en el bloque, comunica otro y queda registrado si precisó una palabra, un marco o un modelo."
+            },
+            {
+              "horizon": "LATER",
+              "task_theme": "por confirmar por docente",
+              "communicative_function": "Explicar si mantiene o cambia una elección ante otra condición.",
+              "linguistic_focus": "Reformulación del motivo y continuidad del enlace causal.",
+              "observable_milestone": "Si hay una nueva muestra con ayuda puntual, sostiene o ajusta su motivo en una segunda intervención con apoyo documentado."
+            }
+          ]
+        },
+        "reach_control": {
+          "reach": "En viajes comunica que le cuesta formular la respuesta y vuelve al intercambio con un motivo ofrecido. En ocio sostuvo una elección propia y la justificó con una palabra negociada.",
+          "control": "En viajes usa el enlace causal tras exposición y completa las justificaciones disponibles con apoyo inmediato. En ocio mantuvo su motivo al incorporar una traducción puntual. La selección autónoma de vocabulario y de la cláusula causal sigue por comprobar.",
+          "current_evidence_ids": [
+            "DEMO-003:T02",
+            "DEMO-003:T08",
+            "DEMO-003:T10"
+          ],
+          "historical_evidence_ids": [
+            "DEMO-001:EV-A-01",
+            "DEMO-002:EV-A-01",
+            "DEMO-002:EV-A-02"
+          ],
+          "limitations": "Las tareas difieren en tema y ayuda. El texto deja indeterminado el motivo del intento actual y el recurso concreto que faltó."
+        }
+      },
+      {
+        "student_id": "STUDENT_B",
+        "language_profile": [
+          {
+            "dimension": "comprehension",
+            "status": "supported",
+            "observed": "Produce una elección pertinente ante la pregunta sobre cómo viajaría y desarrolla el motivo ante la pregunta que retoma las montañas.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "DEMO-003:T04",
+              "DEMO-003:T06"
+            ],
+            "still_unknown": "Si aplicaría por su cuenta datos nuevos, como un cambio de presupuesto, para decidir qué opciones siguen disponibles.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "expression",
+            "status": "situated_own_use",
+            "observed": "Elige el autobús para ver las montañas y añade naturaleza y fotos en un segundo turno. La elección y los detalles los aporta el estudiante, con exposición al marco causal y preguntas del docente.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "DEMO-003:T04",
+              "DEMO-003:T06"
+            ],
+            "still_unknown": "Si sostiene y amplía una elección ante una alternativa planteada por un compañero.",
+            "historical_evidence_ids": [
+              "DEMO-001:EV-B-01",
+              "DEMO-002:EV-B-01"
+            ]
+          },
+          {
+            "dimension": "vocabulary",
+            "status": "situated_own_use",
+            "observed": "Introduce «the bus» y «the mountains» en su primera razón y después aporta «nature» y «take pictures» al desarrollar el tema guiado.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "DEMO-003:T04",
+              "DEMO-003:T06"
+            ],
+            "still_unknown": "Qué vocabulario elegiría para distinguir dos actividades de fin de semana con ventajas diferentes.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "functional_grammar",
+            "status": "situated_own_use",
+            "observed": "Aplica el marco ya oído «I prefer … because …» a una elección y una razón propias. Usa «I can» para expresar dos posibilidades concretas y coordina dos detalles al responder a la pregunta de seguimiento.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "DEMO-003:T04",
+              "DEMO-003:T06"
+            ],
+            "still_unknown": "Si selecciona el enlace causal o un recurso de contraste cuando la pregunta llega sin modelo reciente.",
+            "historical_evidence_ids": [
+              "DEMO-002:EV-B-01"
+            ]
+          },
+          {
+            "dimension": "discourse",
+            "status": "situated_own_use",
+            "observed": "Sostiene el hilo de las montañas entre su primera razón y dos detalles relacionados, a partir de una pregunta de seguimiento.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "DEMO-003:T04",
+              "DEMO-003:T06"
+            ],
+            "still_unknown": "Si integra un contraste con otra opción y mantiene clara la razón de su elección en el mismo intercambio.",
+            "historical_evidence_ids": [
+              "DEMO-002:EV-B-01"
+            ]
+          },
+          {
+            "dimension": "interaction",
+            "status": "situated_own_use",
+            "observed": "Responde a una pregunta abierta con una elección propia y aporta detalles nuevos cuando el docente retoma el motivo.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "DEMO-003:T04",
+              "DEMO-003:T06"
+            ],
+            "still_unknown": "Si responde a una preferencia distinta planteada por un compañero y contribuye a acordar un plan.",
+            "historical_evidence_ids": [
+              "DEMO-002:EV-B-01"
+            ]
+          },
+          {
+            "dimension": "communicative_strategies",
+            "status": "no_evidence",
+            "observed": "La fuente registra una ampliación guiada. Queda sin muestra específica el uso de reparación, aclaración o paráfrasis ante una dificultad.",
+            "observed_difficulty": null,
+            "evidence_ids": [],
+            "still_unknown": "Qué haría si su interlocutor pidiera aclarar un motivo o si le faltara una palabra.",
+            "historical_evidence_ids": []
+          },
+          {
+            "dimension": "autonomy_transfer",
+            "status": "situated_own_use",
+            "observed": "Aporta motivos propios en ocio y viajes bajo exposición previa al marco. En viajes también formula dos detalles propios con una pregunta de seguimiento.",
+            "observed_difficulty": null,
+            "evidence_ids": [
+              "DEMO-003:T04",
+              "DEMO-003:T06"
+            ],
+            "still_unknown": "Si sostiene la justificación y elige la forma en una situación comparable con apoyo documentado y sin un modelo pertinente inmediato.",
+            "historical_evidence_ids": [
+              "DEMO-002:EV-B-01"
+            ]
+          }
+        ],
+        "priority": {
+          "statement": "Ampliar la razón propia al contrastar dos actividades de fin de semana viables y explicar qué diferencia pesa en la elección.",
+          "reason": "Ya aporta una razón propia en ocio y en viajes. En viajes desarrolla una misma razón con dos detalles tras una pregunta guiada. Comparar opciones permite observar si usa ese desarrollo para tomar una decisión en el plan compartido.",
+          "evidence_ids": [
+            "DEMO-003:T04",
+            "DEMO-003:T06"
+          ],
+          "rule_ids": [
+            "M04",
+            "M09",
+            "M10"
+          ],
+          "alternative": "Repetir el marco causal con varias actividades daría práctica de forma. El contraste tiene mayor valor ahora porque permite comprobar cómo sostiene su elección cuando otra actividad también es viable.",
+          "milestone": "Justifica una elección con una razón propia y, ante una pregunta abierta, menciona una diferencia pertinente con otra opción viable. Se registra si el contraste se formula antes de recibir un modelo.",
+          "status": "proposed",
+          "historical_evidence_ids": [
+            "DEMO-002:EV-B-01"
+          ]
+        },
+        "teacher_guidance": [
+          {
+            "teacher_turn_ids": [
+              "T05"
+            ],
+            "evidence_ids": [
+              "DEMO-003:T04",
+              "DEMO-003:T06"
+            ],
+            "observed_move": "El docente retoma las montañas de la primera respuesta y pregunta «Why do you like travelling through the mountains?».",
+            "observed_response": "El estudiante amplía su motivo con «Because I like nature, and I can take pictures.».",
+            "pedagogical_value": "La pregunta se ancla en un detalle del estudiante y abre espacio para desarrollar la misma razón.",
+            "evidence_limit": "La ampliación se observa en un solo intercambio guiado. La pregunta fija el tema y la muestra termina antes de que el estudiante compare opciones.",
+            "recommendation": "Retomar el motivo que aporte en fin de semana y pedirle que lo ponga en relación con otra actividad viable. Escuchar el contraste antes de ofrecer una fórmula.",
+            "timing": "Después de escuchar una elección y una razón propias, durante la comparación en parejas.",
+            "example": "You chose the photo walk because you like taking pictures. What makes it a better choice for you than the bike ride?",
+            "adapt_if": "Retomar la actividad y el motivo que realmente mencione. Si solo una opción parece viable, revisar los precios con la pareja. Si entiende la comparación y le falta forma, ofrecer un marco breve.",
+            "next_evidence": "Registrar qué diferencia aporta, cómo la relaciona con su elección y si la expresa antes o después del apoyo.",
+            "decision_rule": "Si aporta una diferencia pertinente antes del modelo, comprobar luego cómo responde a un cambio de presupuesto. Si el contraste aparece tras un ejemplo, registrar el uso apoyado y buscar otra oportunidad de respuesta propia."
+          }
+        ],
+        "longitudinal_interpretation": {
+          "summary": "En comida eligió pasta ante una pregunta de preferencia. En ocio eligió fútbol y mencionó a sus amigos. En viajes eligió el autobús por las montañas y desarrolló el motivo con naturaleza y fotos. Las elecciones son situadas. Compromisos y preferencias persistentes sin documentación.",
+          "watchlist": "Observar si amplía o contrasta un motivo propio cuando otro interlocutor propone una alternativa y todavía no ha oído un modelo para compararlas.",
+          "discovery": "Una pregunta centrada en el detalle que ya aportó ofrece una ocasión en la que sostiene su razón con dos ideas nuevas.",
+          "counterevidence": "La razón propia ya aparece en ocio. La novedad de viajes es la ampliación en un segundo turno. El marco de preferencia y causa se había oído antes de la primera respuesta de viajes.",
+          "comparability_limit": "Las preguntas y apoyos cambian entre los fragmentos sintéticos. Comida solicitaba una preferencia y la muestra de viajes incluye una pregunta de ampliación. La exposición previa al marco limita la comparación de control formal.",
+          "current_evidence_ids": [
+            "DEMO-003:T04",
+            "DEMO-003:T06"
+          ],
+          "historical_evidence_ids": [
+            "DEMO-001:EV-B-01",
+            "DEMO-002:EV-B-01"
+          ],
+          "previous_decision_id": "HIST-B-002",
+          "followup_status": "observed_consistent",
+          "followup_reason": "En un tema distinto, el docente abre la elección en T03 y pide desarrollar el motivo en T05. El estudiante ofrece una razón propia y dos detalles adicionales vinculados a ella. La secuencia es compatible con la decisión previa de ampliar una justificación, y deja pendiente una razón separada o un contraste."
+        },
+        "route_horizon": {
+          "now": "En la elección de fin de semana, pedir un contraste pertinente una vez que aparezca una razón propia.",
+          "next": "Si aparece un contraste propio, comprobar en el próximo tema que confirme el docente si puede mantener o ajustar su razón ante una preferencia distinta.",
+          "later": "Si otra muestra permite comparar el apoyo, observar si integra la elección, su motivo y una condición en un acuerdo breve.",
+          "open_threads": [
+            "Diferencia relevante entre dos opciones viables",
+            "Continuidad del motivo al escuchar una preferencia distinta"
+          ],
+          "deferred_threads": [
+            "Estabilidad del marco causal sin exposición inmediata",
+            "Resolución de desacuerdos con menos guía"
+          ],
+          "observable_milestone": "Explica qué diferencia entre dos opciones viables sostiene su elección y queda registrado el apoyo recibido.",
+          "trajectory_steps": [
+            {
+              "horizon": "NOW",
+              "task_theme": "Weekend activities and making plans",
+              "communicative_function": "Justificar una preferencia y contrastarla con otra opción viable.",
+              "linguistic_focus": "Relación entre elección, razón y diferencia. «Because» o «but» según lo que quiera comunicar.",
+              "observable_milestone": "Aporta una razón propia y añade una diferencia pertinente ante una pregunta abierta, con apoyo registrado."
+            },
+            {
+              "horizon": "NEXT",
+              "task_theme": "por confirmar por docente",
+              "communicative_function": "Responder a una preferencia diferente y mantener o ajustar la propia.",
+              "linguistic_focus": "Recursos para comparar y reformular la razón.",
+              "observable_milestone": "Si produjo un contraste propio, responde a una alternativa con una diferencia concreta y explica si cambia su elección."
+            },
+            {
+              "horizon": "LATER",
+              "task_theme": "por confirmar por docente",
+              "communicative_function": "Explicar un acuerdo y la condición que lo orientó.",
+              "linguistic_focus": "Enlace entre motivo, condición y elección compartida.",
+              "observable_milestone": "Si sostiene la comparación en otra ocasión, resume la opción acordada y una condición relevante con el apoyo documentado."
+            }
+          ]
+        },
+        "reach_control": {
+          "reach": "Elige una opción de viaje, da un motivo propio y lo amplía con dos detalles relacionados. En ocio había vinculado su elección con jugar con sus amigos.",
+          "control": "En viajes usa un marco causal oído previamente y aporta la formulación concreta de los detalles ante la pregunta de seguimiento. Repite «I can» con dos acciones diferentes dentro del intercambio. Queda por observar la selección del marco causal y de contraste con menos guía.",
+          "current_evidence_ids": [
+            "DEMO-003:T04",
+            "DEMO-003:T06"
+          ],
+          "historical_evidence_ids": [
+            "DEMO-001:EV-B-01",
+            "DEMO-002:EV-B-01"
+          ],
+          "limitations": "Las muestras cubren tareas y apoyos diferentes. La ampliación actual es de un solo intercambio y todavía falta una comparación entre alternativas."
+        }
+      }
+    ],
+    "global_limits": [
+      "La fuente actual es un único registro sintético en inglés, con texto y orden de turnos. Prosodia, pronunciación, gestos, duración de pausas y velocidad oral quedan fuera de la observación.",
+      "El historial disponible es el conjunto sintético de las sesiones 1 y 2 y sus decisiones consignadas. La comparación queda acotada a esos fragmentos y a los apoyos documentados.",
+      "La autoría del significado y la procedencia de la forma se interpretan por separado. La estabilidad de uso, la adquisición y la transferencia requieren otras muestras.",
+      "El bloque de fin de semana es una propuesta para revisión docente. Su implementación y las respuestas del grupo están pendientes de observación."
+    ],
+    "group_teacher_brief": {
+      "status": "draft_proposed",
+      "curriculum_theme": "Weekend activities and making plans",
+      "curriculum_objective": "Express and justify preferences when planning a weekend",
+      "curriculum_constraints": [
+        "Keep the teacher-selected curriculum theme and objective.",
+        "One shared classroom activity; adaptations are embedded in the same phases."
+      ],
+      "class_minutes": 45,
+      "adaptation_minutes": 15,
+      "unchanged_plan_minutes": 30,
+      "quick_view": "En viajes, un estudiante señaló dificultad y retomó la respuesta con una razón sugerida. El otro elaboró una razón propia tras una pregunta. En el bloque compartido de fin de semana, cada pareja elige un plan con presupuesto y compara opciones.",
+      "observable_objective": "Cada integrante dice qué actividad prefiere y por qué. La pareja acuerda un plan viable y revisa su elección al bajar el presupuesto. El docente toma muestras de la autoría del motivo, del contraste entre opciones y del apoyo utilizado.",
+      "continuity": [
+        {
+          "student_id": "STUDENT_A",
+          "summary": "En ocio pudo completar un motivo propio con la traducción de una palabra. En viajes dejó abierta su razón y volvió al intercambio con la razón que propuso el docente.",
+          "evidence_ids": [
+            "DEMO-002:EV-A-01",
+            "DEMO-002:EV-A-02",
+            "DEMO-003:T08",
+            "DEMO-003:T10"
+          ]
+        },
+        {
+          "student_id": "STUDENT_B",
+          "summary": "Ya había aportado una razón propia en ocio. En viajes sostuvo su motivo al añadir dos detalles a partir de una pregunta de seguimiento.",
+          "evidence_ids": [
+            "DEMO-002:EV-B-01",
+            "DEMO-003:T04",
+            "DEMO-003:T06"
+          ]
+        }
+      ],
+      "preparation": [
+        "Mostrar el menú de tres actividades y dejar visible el precio por persona.",
+        "Preparar el cambio de presupuesto a $8 y mostrarlo en la salida.",
+        "Dejar los apoyos de lengua a mano para ofrecerlos después del intento inicial.",
+        "Preparar un espacio de registro por estudiante para opción, motivo, contraste y apoyo. Anotar pendiente si falta una muestra."
+      ],
+      "material": {
+        "title": "One weekend plan",
+        "student_instruction": "You and your partner want to do one activity together this weekend. Read the options and choose one for yourself. Tell your partner which activity you prefer and why. Compare two options you can afford and agree on one activity.",
+        "options": [
+          {
+            "label": "Saturday bike ride",
+            "cost_usd": 8,
+            "details": "Saturday at 10 a.m. in the park. Bike rental is included. The route is outdoors."
+          },
+          {
+            "label": "Sunday photo walk",
+            "cost_usd": 6,
+            "details": "Sunday at 9 a.m. by the river. Bring a phone or a camera. The route is outdoors."
+          },
+          {
+            "label": "Saturday movie",
+            "cost_usd": 12,
+            "details": "Saturday at 4 p.m. at the cinema. The ticket is included. The activity is indoors."
+          }
+        ],
+        "constraint": "Choose one activity to do together. Each person can spend up to $12, including the activity price.",
+        "followup_prompt": "Now each person can spend up to $8. Which two activities can you still afford? Would you keep your plan or change it? Tell your partner why."
+      },
+      "phases": [
+        {
+          "minutes": 3,
+          "name": "Leer y elegir",
+          "common_instruction": "Read the three weekend activities. Which ones can you afford with $12 per person? Choose one for yourself and think of one reason.",
+          "student_action": "Cada integrante revisa el precio por persona, elige en privado y prepara su motivo.",
+          "teacher_action": "Señalar el precio por persona y comprobar la comprensión pidiendo que indiquen una opción viable. Aclarar con la ficha si hace falta y registrar cualquier ejemplo modelado.",
+          "transition": "Pasar al intercambio cuando las parejas puedan señalar una opción viable y tengan una primera elección.",
+          "adaptations": []
+        },
+        {
+          "minutes": 5,
+          "name": "Compartir elecciones y motivos",
+          "common_instruction": "Take turns. Which activity do you prefer? Why? Listen to your partner’s reason and ask one question about it.",
+          "student_action": "Cada integrante dice cuál prefiere y por qué. Su compañero escucha y hace una pregunta sobre el motivo.",
+          "teacher_action": "Circular entre parejas, escuchar un primer intento antes de intervenir y registrar el apoyo en las muestras que alcance a recoger.",
+          "transition": "Pasar a la comparación tras una oportunidad de elección y razón para cada integrante de la pareja. La formulación que quede abierta se puede retomar durante la comparación.",
+          "adaptations": [
+            {
+              "student_id": "STUDENT_A",
+              "priority_ref": "priority:STUDENT_A",
+              "when": "Durante la circulación, si el intento se detiene o el estudiante señala dificultad al explicar el motivo.",
+              "teacher_move": "Dar tiempo y pedir una pista de la idea. Confirmar el significado y ofrecer una palabra o un marco si hace falta. Si se requiere un modelo completo, registrar exposición.",
+              "exact_language": "Take your time. What makes you choose it? You can show me or tell me one word.",
+              "expected_evidence": "Una pista del motivo previo al apoyo y, si consigue formularlo, una razón en inglés que conserve esa idea.",
+              "continue_if": "Con una pista clara, ofrecer solo el recurso necesario e invitar a completar la razón. Si sigue sin quedar clara la idea, documentar lo observado y dejar pendiente el motivo propio."
+            }
+          ]
+        },
+        {
+          "minutes": 5,
+          "name": "Comparar y acordar",
+          "common_instruction": "Choose two activities you can afford. What is one difference that matters to you? Use your reasons to agree on one weekend activity.",
+          "student_action": "Las parejas comparan dos opciones, explican una diferencia relevante y acuerdan un plan.",
+          "teacher_action": "Escuchar a distintas parejas. Si alguna se atasca, volver a los datos de las opciones y ofrecer una forma breve solo después de escuchar la idea.",
+          "transition": "Al acordar una opción viable, mantener el plan a la vista para comprobarlo con el nuevo presupuesto.",
+          "adaptations": [
+            {
+              "student_id": "STUDENT_B",
+              "priority_ref": "priority:STUDENT_B",
+              "when": "Si ya expresó una razón propia y su pareja tiene dos opciones viables para comparar.",
+              "teacher_move": "Retomar la razón que acaba de dar y preguntar qué diferencia hace preferible su opción. Esperar el contraste antes de sugerir cómo formularlo.",
+              "exact_language": "Think about your reason. What makes your choice better for you than the other option?",
+              "expected_evidence": "Una diferencia concreta que el estudiante conecte con su elección, con registro de la pregunta y de cualquier apoyo de forma.",
+              "continue_if": "Si aporta una diferencia, pedir que la use para acordar el plan. Si la comparación queda imprecisa, señalar un dato pertinente de cada opción y escuchar otro intento."
+            }
+          ]
+        },
+        {
+          "minutes": 2,
+          "name": "Revisar el plan",
+          "common_instruction": "Now each person can spend up to $8. Which two activities can you still afford? Would you keep your plan or change it? Tell your partner why.",
+          "student_action": "Cada pareja identifica las dos opciones viables y dice si mantiene o cambia el plan y por qué.",
+          "teacher_action": "Muestrear una o dos respuestas breves. Registrar si la pareja aplicó el límite y si el motivo o el contraste se produjo con apoyo.",
+          "transition": "Cerrar con un plan viable por pareja y registrar como pendientes las respuestas focales que queden sin muestra.",
+          "adaptations": []
+        }
+      ],
+      "language_feedback": [
+        {
+          "student_id": "STUDENT_A",
+          "condition": "Si señala una dificultad y ya identifica la idea que le falta formular, ofrecer una forma breve de pedir la palabra y devolverle el turno.",
+          "pattern": "How do you say ___ in English?",
+          "example": "How do you say «alquilar» in English? Rent. I prefer the bike ride because we can rent bikes there.",
+          "variation": "What’s the word for «entrada»? Ticket. I prefer the movie because the ticket is included."
+        },
+        {
+          "student_id": "STUDENT_A",
+          "condition": "Si el motivo está claro y cuesta enlazarlo, ofrecer el marco con espacios. Dar un ejemplo completo solo si sigue siendo necesario y registrar la exposición.",
+          "pattern": "I prefer ___ because ___.",
+          "example": "I prefer the photo walk because I can take pictures by the river.",
+          "variation": "I prefer the bike ride because I want to spend time outdoors."
+        },
+        {
+          "student_id": "STUDENT_B",
+          "condition": "Si aporta una razón propia pero todavía falta explicar la diferencia, pedir primero un detalle. Si surge dificultad de formulación, ofrecer el marco para comparar.",
+          "pattern": "I’d choose ___ over ___ because ___.",
+          "example": "I’d choose the photo walk over the movie because I want to spend the morning outside.",
+          "variation": "I’d choose the bike ride over the photo walk because I want to get some exercise."
+        },
+        {
+          "student_id": "STUDENT_B",
+          "condition": "Si identifica ventajas de ambas opciones y necesita una forma para relacionarlas, ofrecer un enlace de contraste después de escuchar su idea.",
+          "pattern": "___ has ___, but I prefer ___ because ___.",
+          "example": "The bike ride has bike rental included, but I prefer the photo walk because it costs less.",
+          "variation": "The photo walk costs less, but I prefer the bike ride because I can explore the park."
+        }
+      ],
+      "route_and_pending": "El docente revisa el borrador y puede ajustar las prioridades. Si cambia alguna, regenerar el bloque común con las decisiones efectivas y volver a comprobar currículo, contenido requerido y tiempos. En la siguiente muestra, buscar el motivo propio y el apoyo necesario para A y el contraste pertinente antes de un ejemplo para B. Si falta una muestra, mantenerla pendiente. Los temas posteriores quedan por confirmar por el docente.",
+      "required_content": [
+        "weekend activities",
+        "express preferences and give reasons"
+      ]
+    },
+    "language_progress_transitions": [
+      {
+        "item_id": "LP-A-REASON",
+        "student_id": "STUDENT_A",
+        "target_language": "English",
+        "construct_key": "justify_preference_because",
+        "item": "[preference] because [reason]",
+        "item_type": "functional_pattern",
+        "communicative_function": "Justificar una preferencia",
+        "first_session_id": "DEMO-001",
+        "first_session_order": 1,
+        "event": {
+          "transition_id": "LP-A-REASON:DEMO-003",
+          "session_id": "DEMO-003",
+          "session_order": 3,
+          "from_state": "NEGOTIATED",
+          "state_normalized": "NEGOTIATED",
+          "state_detail": "Se conserva el estado histórico. El patrón aparece en una repetición, un inicio interrumpido y una respuesta con una razón sugerida.",
+          "evidence_ids": [
+            "DEMO-003:T02",
+            "DEMO-003:T08",
+            "DEMO-003:T10"
+          ],
+          "autonomy": "Las razones completas y su formulación vienen del docente. La señal de dificultad procede del estudiante.",
+          "consolidation_basis": "Insuficiente. Se observa el retorno del patrón bajo modelo y pregunta guiada.",
+          "limitations": "El motivo del inicio interrumpido queda indeterminado. El evento documenta condiciones distintas de la negociación léxica previa."
+        }
+      },
+      {
+        "item_id": "LP-A-INDIRECT-HELP",
+        "student_id": "STUDENT_A",
+        "target_language": "English",
+        "construct_key": "signal_formulation_difficulty_for_help",
+        "item": "I don't know how to say it.",
+        "item_type": "communicative_strategy",
+        "communicative_function": "Señalar una dificultad de formulación para solicitar ayuda de manera indirecta",
+        "first_session_id": "DEMO-003",
+        "first_session_order": 3,
+        "event": {
+          "transition_id": "LP-A-INDIRECT-HELP:DEMO-003",
+          "session_id": "DEMO-003",
+          "session_order": 3,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Primera aparición registrada de esta señal indirecta. El estudiante declara la dificultad dentro de su intento de justificar.",
+          "evidence_ids": [
+            "DEMO-003:T08"
+          ],
+          "autonomy": "El significado de dificultad procede del estudiante. La pregunta guía el turno, cuya forma está clasificada como co-construida en E.",
+          "consolidation_basis": "Insuficiente. Se dispone de una sola señal indirecta situada.",
+          "limitations": "Quedan abiertos el motivo que quería expresar y la especificidad del apoyo que buscaba. La petición directa de traducción es un antecedente de reparación."
+        }
+      },
+      {
+        "item_id": "LP-A-CHEAPER",
+        "student_id": "STUDENT_A",
+        "target_language": "English",
+        "construct_key": "cheaper_compare_cost",
+        "item": "cheaper",
+        "item_type": "word",
+        "communicative_function": "Expresar un menor costo como motivo de elección",
+        "first_session_id": "DEMO-003",
+        "first_session_order": 3,
+        "event": {
+          "transition_id": "LP-A-CHEAPER:DEMO-003",
+          "session_id": "DEMO-003",
+          "session_order": 3,
+          "from_state": null,
+          "state_normalized": "PENDING_NOT_ACQUIRED",
+          "state_detail": "Primer registro del comparativo dentro de la reproducción literal de una razón de precio modelada.",
+          "evidence_ids": [
+            "DEMO-003:T02"
+          ],
+          "autonomy": "La forma y el motivo económico proceden del modelo docente inmediato.",
+          "consolidation_basis": "Insuficiente. Se observa una repetición solicitada.",
+          "limitations": "Queda pendiente si interpreta el comparativo y si lo elige para justificar una decisión propia."
+        }
+      },
+      {
+        "item_id": "LP-A-COMFORTABLE",
+        "student_id": "STUDENT_A",
+        "target_language": "English",
+        "construct_key": "comfortable_as_choice_reason",
+        "item": "comfortable",
+        "item_type": "word",
+        "communicative_function": "Mencionar la comodidad como motivo de elección",
+        "first_session_id": "DEMO-003",
+        "first_session_order": 3,
+        "event": {
+          "transition_id": "LP-A-COMFORTABLE:DEMO-003",
+          "session_id": "DEMO-003",
+          "session_order": 3,
+          "from_state": null,
+          "state_normalized": "PENDING_NOT_ACQUIRED",
+          "state_detail": "Primer registro del adjetivo en la aceptación inmediata de una razón sugerida.",
+          "evidence_ids": [
+            "DEMO-003:T10"
+          ],
+          "autonomy": "El docente aporta el adjetivo, la cláusula y la comodidad como motivo. El estudiante responde con la cláusula precedida por «Yes».",
+          "consolidation_basis": "Insuficiente. Se observa la reutilización inmediata de una formulación suministrada.",
+          "limitations": "Queda pendiente si la comodidad coincidía con el motivo buscado y si podría expresar esa idea en otra ocasión."
+        }
+      },
+      {
+        "item_id": "LP-B-REASON",
+        "student_id": "STUDENT_B",
+        "target_language": "English",
+        "construct_key": "justify_preference_because",
+        "item": "[preference] because [reason]",
+        "item_type": "functional_pattern",
+        "communicative_function": "Justificar una preferencia",
+        "first_session_id": "DEMO-002",
+        "first_session_order": 2,
+        "event": {
+          "transition_id": "LP-B-REASON:DEMO-003",
+          "session_id": "DEMO-003",
+          "session_order": 3,
+          "from_state": "NEW",
+          "state_normalized": "RECYCLED",
+          "state_detail": "Reutiliza en viajes el enlace causal registrado en ocio. Aporta una elección y un motivo propios y desarrolla ese motivo en un segundo turno.",
+          "evidence_ids": [
+            "DEMO-003:T04",
+            "DEMO-003:T06"
+          ],
+          "autonomy": "Elección y motivos propios. El marco causal se había oído y la ampliación responde a una pregunta guiada.",
+          "consolidation_basis": "Hay reutilización entre dos temas. La exposición previa y las condiciones de elicitación limitan la comparación de autonomía.",
+          "limitations": "La ampliación pertenece al mismo intercambio que la razón inicial. Sigue pendiente el uso del patrón con menor guía."
+        }
+      },
+      {
+        "item_id": "LP-B-CAN-POSSIBILITY",
+        "student_id": "STUDENT_B",
+        "target_language": "English",
+        "construct_key": "can_action_as_option_benefit",
+        "item": "I can [action]",
+        "item_type": "functional_pattern",
+        "communicative_function": "Presentar una acción posible como beneficio de una opción",
+        "first_session_id": "DEMO-003",
+        "first_session_order": 3,
+        "event": {
+          "transition_id": "LP-B-CAN-POSSIBILITY:DEMO-003",
+          "session_id": "DEMO-003",
+          "session_order": 3,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Primer registro del patrón para presentar posibilidades propias dentro de una justificación. Lo usa con «see the mountains» y «take pictures».",
+          "evidence_ids": [
+            "DEMO-003:T04",
+            "DEMO-003:T06"
+          ],
+          "autonomy": "El estudiante aporta ambas acciones. La primera aparece dentro del marco causal oído y la segunda en una ampliación guiada que sigue a su propio uso de «I can».",
+          "consolidation_basis": "Insuficiente. Las dos acciones pertenecen al mismo intercambio.",
+          "limitations": "Queda por observar la selección de este patrón ante otras opciones y con apoyo comparable."
+        }
+      },
+      {
+        "item_id": "LP-B-TAKE-PICTURES",
+        "student_id": "STUDENT_B",
+        "target_language": "English",
+        "construct_key": "take_pictures_activity",
+        "item": "take pictures",
+        "item_type": "chunk",
+        "communicative_function": "Nombrar la actividad de tomar fotos como detalle de una elección",
+        "first_session_id": "DEMO-003",
+        "first_session_order": 3,
+        "event": {
+          "transition_id": "LP-B-TAKE-PICTURES:DEMO-003",
+          "session_id": "DEMO-003",
+          "session_order": 3,
+          "from_state": null,
+          "state_normalized": "NEW",
+          "state_detail": "Primer registro de la expresión al ampliar su motivo para viajar por las montañas.",
+          "evidence_ids": [
+            "DEMO-003:T06"
+          ],
+          "autonomy": "El estudiante aporta la actividad y su formulación dentro de una respuesta guiada por tema.",
+          "consolidation_basis": "Insuficiente. Una sola muestra situada del recurso.",
+          "limitations": "Queda por observar si recupera la expresión en otra ocasión. Cualquier uso después de un ejemplo en el bloque de fin de semana deberá interpretarse con esa exposición."
+        }
+      }
+    ]
+  },
+  "evidence_hash": "be536c4ab4d9d72b56112d15853d4d95205d5744e2b29eee878157d29b9dcef6",
+  "analysis_hash": "06a7ef4e68ce69441c7283a0331fd4baf29a4b5f3df7c9896cad0868d3edc522",
+  "lp_snapshot": {
+    "records": [
+      {
+        "item_id": "LP-A-REASON",
+        "student_id": "STUDENT_A",
+        "target_language": "English",
+        "construct_key": "justify_preference_because",
+        "item": "[preference] because [reason]",
+        "item_type": "functional_pattern",
+        "communicative_function": "Justificar una preferencia",
+        "first_session_id": "DEMO-001",
+        "first_session_order": 1,
+        "events": [
+          {
+            "transition_id": "LP-A-REASON:DEMO-001",
+            "session_id": "DEMO-001",
+            "session_order": 1,
+            "from_state": null,
+            "state_normalized": "PENDING_NOT_ACQUIRED",
+            "state_detail": "Reproduce preferencia causal del docente.",
+            "evidence_ids": [
+              "DEMO-001:EV-A-01"
+            ],
+            "autonomy": "Forma y significado modelados.",
+            "consolidation_basis": "Sin evidencia suficiente de adquisición.",
+            "limitations": "La frase repetida no prueba autonomía."
+          },
+          {
+            "transition_id": "LP-A-REASON:DEMO-002",
+            "session_id": "DEMO-002",
+            "session_order": 2,
+            "from_state": "PENDING_NOT_ACQUIRED",
+            "state_normalized": "NEGOTIATED",
+            "state_detail": "Intenta razón propia, negocia divertido/fun y completa con ayuda.",
+            "evidence_ids": [
+              "DEMO-002:EV-A-01",
+              "DEMO-002:EV-A-02"
+            ],
+            "autonomy": "Significado iniciado por estudiante, forma co-construida.",
+            "consolidation_basis": "Muestra de negociación, no consolidación.",
+            "limitations": "No sabemos retención posterior ni independencia formal."
+          },
+          {
+            "transition_id": "LP-A-REASON:DEMO-003",
+            "session_id": "DEMO-003",
+            "session_order": 3,
+            "from_state": "NEGOTIATED",
+            "state_normalized": "NEGOTIATED",
+            "state_detail": "Se conserva el estado histórico. El patrón aparece en una repetición, un inicio interrumpido y una respuesta con una razón sugerida.",
+            "evidence_ids": [
+              "DEMO-003:T02",
+              "DEMO-003:T08",
+              "DEMO-003:T10"
+            ],
+            "autonomy": "Las razones completas y su formulación vienen del docente. La señal de dificultad procede del estudiante.",
+            "consolidation_basis": "Insuficiente. Se observa el retorno del patrón bajo modelo y pregunta guiada.",
+            "limitations": "El motivo del inicio interrumpido queda indeterminado. El evento documenta condiciones distintas de la negociación léxica previa."
+          }
+        ]
+      },
+      {
+        "item_id": "LP-B-REASON",
+        "student_id": "STUDENT_B",
+        "target_language": "English",
+        "construct_key": "justify_preference_because",
+        "item": "[preference] because [reason]",
+        "item_type": "functional_pattern",
+        "communicative_function": "Justificar una preferencia",
+        "first_session_id": "DEMO-002",
+        "first_session_order": 2,
+        "events": [
+          {
+            "transition_id": "LP-B-REASON:DEMO-002",
+            "session_id": "DEMO-002",
+            "session_order": 2,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Primera aparición registrada de justificación causal propia.",
+            "evidence_ids": [
+              "DEMO-002:EV-B-01"
+            ],
+            "autonomy": "Significado propio; exposición previa al modelo.",
+            "consolidation_basis": "Primera muestra válida, no consolidación.",
+            "limitations": "Forma independiente no demostrada."
+          },
+          {
+            "transition_id": "LP-B-REASON:DEMO-003",
+            "session_id": "DEMO-003",
+            "session_order": 3,
+            "from_state": "NEW",
+            "state_normalized": "RECYCLED",
+            "state_detail": "Reutiliza en viajes el enlace causal registrado en ocio. Aporta una elección y un motivo propios y desarrolla ese motivo en un segundo turno.",
+            "evidence_ids": [
+              "DEMO-003:T04",
+              "DEMO-003:T06"
+            ],
+            "autonomy": "Elección y motivos propios. El marco causal se había oído y la ampliación responde a una pregunta guiada.",
+            "consolidation_basis": "Hay reutilización entre dos temas. La exposición previa y las condiciones de elicitación limitan la comparación de autonomía.",
+            "limitations": "La ampliación pertenece al mismo intercambio que la razón inicial. Sigue pendiente el uso del patrón con menor guía."
+          }
+        ]
+      },
+      {
+        "item_id": "LP-A-INDIRECT-HELP",
+        "student_id": "STUDENT_A",
+        "target_language": "English",
+        "construct_key": "signal_formulation_difficulty_for_help",
+        "item": "I don't know how to say it.",
+        "item_type": "communicative_strategy",
+        "communicative_function": "Señalar una dificultad de formulación para solicitar ayuda de manera indirecta",
+        "first_session_id": "DEMO-003",
+        "first_session_order": 3,
+        "events": [
+          {
+            "transition_id": "LP-A-INDIRECT-HELP:DEMO-003",
+            "session_id": "DEMO-003",
+            "session_order": 3,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Primera aparición registrada de esta señal indirecta. El estudiante declara la dificultad dentro de su intento de justificar.",
+            "evidence_ids": [
+              "DEMO-003:T08"
+            ],
+            "autonomy": "El significado de dificultad procede del estudiante. La pregunta guía el turno, cuya forma está clasificada como co-construida en E.",
+            "consolidation_basis": "Insuficiente. Se dispone de una sola señal indirecta situada.",
+            "limitations": "Quedan abiertos el motivo que quería expresar y la especificidad del apoyo que buscaba. La petición directa de traducción es un antecedente de reparación."
+          }
+        ]
+      },
+      {
+        "item_id": "LP-A-CHEAPER",
+        "student_id": "STUDENT_A",
+        "target_language": "English",
+        "construct_key": "cheaper_compare_cost",
+        "item": "cheaper",
+        "item_type": "word",
+        "communicative_function": "Expresar un menor costo como motivo de elección",
+        "first_session_id": "DEMO-003",
+        "first_session_order": 3,
+        "events": [
+          {
+            "transition_id": "LP-A-CHEAPER:DEMO-003",
+            "session_id": "DEMO-003",
+            "session_order": 3,
+            "from_state": null,
+            "state_normalized": "PENDING_NOT_ACQUIRED",
+            "state_detail": "Primer registro del comparativo dentro de la reproducción literal de una razón de precio modelada.",
+            "evidence_ids": [
+              "DEMO-003:T02"
+            ],
+            "autonomy": "La forma y el motivo económico proceden del modelo docente inmediato.",
+            "consolidation_basis": "Insuficiente. Se observa una repetición solicitada.",
+            "limitations": "Queda pendiente si interpreta el comparativo y si lo elige para justificar una decisión propia."
+          }
+        ]
+      },
+      {
+        "item_id": "LP-A-COMFORTABLE",
+        "student_id": "STUDENT_A",
+        "target_language": "English",
+        "construct_key": "comfortable_as_choice_reason",
+        "item": "comfortable",
+        "item_type": "word",
+        "communicative_function": "Mencionar la comodidad como motivo de elección",
+        "first_session_id": "DEMO-003",
+        "first_session_order": 3,
+        "events": [
+          {
+            "transition_id": "LP-A-COMFORTABLE:DEMO-003",
+            "session_id": "DEMO-003",
+            "session_order": 3,
+            "from_state": null,
+            "state_normalized": "PENDING_NOT_ACQUIRED",
+            "state_detail": "Primer registro del adjetivo en la aceptación inmediata de una razón sugerida.",
+            "evidence_ids": [
+              "DEMO-003:T10"
+            ],
+            "autonomy": "El docente aporta el adjetivo, la cláusula y la comodidad como motivo. El estudiante responde con la cláusula precedida por «Yes».",
+            "consolidation_basis": "Insuficiente. Se observa la reutilización inmediata de una formulación suministrada.",
+            "limitations": "Queda pendiente si la comodidad coincidía con el motivo buscado y si podría expresar esa idea en otra ocasión."
+          }
+        ]
+      },
+      {
+        "item_id": "LP-B-CAN-POSSIBILITY",
+        "student_id": "STUDENT_B",
+        "target_language": "English",
+        "construct_key": "can_action_as_option_benefit",
+        "item": "I can [action]",
+        "item_type": "functional_pattern",
+        "communicative_function": "Presentar una acción posible como beneficio de una opción",
+        "first_session_id": "DEMO-003",
+        "first_session_order": 3,
+        "events": [
+          {
+            "transition_id": "LP-B-CAN-POSSIBILITY:DEMO-003",
+            "session_id": "DEMO-003",
+            "session_order": 3,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Primer registro del patrón para presentar posibilidades propias dentro de una justificación. Lo usa con «see the mountains» y «take pictures».",
+            "evidence_ids": [
+              "DEMO-003:T04",
+              "DEMO-003:T06"
+            ],
+            "autonomy": "El estudiante aporta ambas acciones. La primera aparece dentro del marco causal oído y la segunda en una ampliación guiada que sigue a su propio uso de «I can».",
+            "consolidation_basis": "Insuficiente. Las dos acciones pertenecen al mismo intercambio.",
+            "limitations": "Queda por observar la selección de este patrón ante otras opciones y con apoyo comparable."
+          }
+        ]
+      },
+      {
+        "item_id": "LP-B-TAKE-PICTURES",
+        "student_id": "STUDENT_B",
+        "target_language": "English",
+        "construct_key": "take_pictures_activity",
+        "item": "take pictures",
+        "item_type": "chunk",
+        "communicative_function": "Nombrar la actividad de tomar fotos como detalle de una elección",
+        "first_session_id": "DEMO-003",
+        "first_session_order": 3,
+        "events": [
+          {
+            "transition_id": "LP-B-TAKE-PICTURES:DEMO-003",
+            "session_id": "DEMO-003",
+            "session_order": 3,
+            "from_state": null,
+            "state_normalized": "NEW",
+            "state_detail": "Primer registro de la expresión al ampliar su motivo para viajar por las montañas.",
+            "evidence_ids": [
+              "DEMO-003:T06"
+            ],
+            "autonomy": "El estudiante aporta la actividad y su formulación dentro de una respuesta guiada por tema.",
+            "consolidation_basis": "Insuficiente. Una sola muestra situada del recurso.",
+            "limitations": "Queda por observar si recupera la expresión en otra ocasión. Cualquier uso después de un ejemplo en el bloque de fin de semana deberá interpretarse con esa exposición."
+          }
+        ]
+      }
+    ]
+  },
+  "gate_results": {
+    "E": {
+      "ok": true,
+      "errors": []
+    },
+    "D": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "events": [
+    {
+      "step": "llm_E",
+      "ok": true,
+      "latency_ms": 61032,
+      "model": "codex-cli:default",
+      "tokens": {
+        "total_tokens": 26228
+      },
+      "detail": "response_id=null",
+      "at": "2026-11-28T06:18:36.744Z"
+    },
+    {
+      "step": "gate_E",
+      "ok": true,
+      "detail": "PASS",
+      "at": "2026-11-28T06:18:36.756Z"
+    },
+    {
+      "step": "freeze_E",
+      "ok": true,
+      "detail": "evidence_hash=be536c4ab4d9d72b… (E congelada antes de D)",
+      "at": "2026-11-28T06:18:36.759Z"
+    },
+    {
+      "step": "history_snapshot",
+      "ok": true,
+      "detail": "available_fixture · 2 sesiones · 2 constructos LP · procedencia seed_fixture",
+      "at": "2026-11-28T06:18:36.761Z"
+    },
+    {
+      "step": "llm_D",
+      "ok": true,
+      "latency_ms": 249729,
+      "model": "codex-cli:default",
+      "tokens": {
+        "total_tokens": 47572
+      },
+      "detail": "response_id=null",
+      "at": "2026-11-28T06:22:46.496Z"
+    },
+    {
+      "step": "gate_D",
+      "ok": true,
+      "detail": "PASS",
+      "at": "2026-11-28T06:22:46.536Z"
+    },
+    {
+      "step": "verify_and_mark_ready",
+      "at": "2026-11-28T06:22:46.544Z",
+      "ok": true,
+      "detail": "readback de disco: hashes y conteos coinciden"
+    }
+  ],
+  "error": null,
+  "readback": {
+    "verified_at": "2026-11-28T06:22:46.544Z",
+    "evidence_hash": "be536c4ab4d9d72b56112d15853d4d95205d5744e2b29eee878157d29b9dcef6",
+    "analysis_hash": "06a7ef4e68ce69441c7283a0331fd4baf29a4b5f3df7c9896cad0868d3edc522",
+    "students": 2,
+    "evidences": 5
+  },
+  "review": {
+    "status": "pending_review",
+    "versions": [],
+    "readback": null
+  }
+}

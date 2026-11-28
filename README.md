@@ -13,6 +13,8 @@ Hackathon EduTech 2026 · Track 1 · Demo: https://shimi-hackathon.vercel.app
 - **Luis** — pedagogía y producto (valida el criterio pedagógico).
 - **Mateo** — pitch y presentación (Show and Tell).
 
+**Pitch:** [`docs/pitch.pdf`](docs/pitch.pdf) · **Arquitectura:** [`docs/arquitectura.png`](docs/arquitectura.png) · **Formulario n8n:** https://minishimi.app.n8n.cloud/form/shimi-prepara-mi-proxima-clase
+
 Documentos de la entrega: [`PRIOR_WORK.md`](PRIOR_WORK.md) · [`AI_USAGE.md`](AI_USAGE.md) · [`data/README.md`](data/README.md) · [`LICENSE`](LICENSE) (MIT).
 
 ---
@@ -104,7 +106,7 @@ flowchart LR
 ### Stack
 
 - **Next.js 16** (App Router) + TypeScript, pnpm · desplegado en **Vercel**.
-- **Orquestación en el servidor de Next.js.** El spec original contemplaba n8n; usamos su plan B declarado (mismos pasos, mismos gates).
+- **Orquestación del análisis en el servidor de Next.js** (plan B declarado del spec: mismos pasos, mismos gates); **n8n** automatiza alrededor: formulario, filtro de privacidad, aviso por Gmail y alertas de error.
 - **LLM detrás de `LLM_PROVIDER`:** `anthropic` (Claude Opus 5.5, el que usamos en la demo), `openai`, `openrouter` o `codex` (Codex CLI local). Structured Outputs cuando el proveedor lo admite y validación completa del contrato siempre después (ADR-006).
 - **Supabase Postgres** para los runs (una fila JSONB versionada por análisis, RLS activado y sin acceso para `anon`/`authenticated`); archivos locales si no hay credenciales.
 - **ajv** (JSON Schema 2020-12) y **Vitest** para el contrato ejecutable.
@@ -140,8 +142,9 @@ Variables principales (ver `.env.example`): `LLM_PROVIDER`, `ANTHROPIC_API_KEY` 
 |---|---|
 | Análisis reales E→D con Codex CLI y con Claude Opus 5.5, `ready` y verificados (`evidence/F3`, `evidence/F7`) | Revisión semántica completa de Luis sobre S01–S23 |
 | Sin historial (S06) y transcripción nueva con otros alumnos y otro currículo | Ajustar una prioridad y regenerar el Brief (prompt 02b) |
-| Aprobar y recargar con readback; conflicto de versión → 409 (S16) | Orquestación en n8n (solo si el concurso lo exige) |
-| Persistencia en Supabase con readback | Análisis en vivo en la versión publicada (falta la clave en Vercel) |
+| Aprobar y recargar con readback; conflicto de versión → 409 (S16) | Mover la orquestación E→D completa a n8n |
+| Análisis en vivo en Vercel (Claude Opus 5.5 + Supabase) y n8n activo (formulario → privacidad → SHIMI → Gmail) | |
+| Persistencia en Supabase con readback | |
 
 Latencia actual del caso A/B: unos 3–5 minutos según el proveedor, casi todo en la fase D (unos 22 000 tokens de salida).
 Detalle y comparación en `docs/progress.md`.

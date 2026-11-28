@@ -1,0 +1,56 @@
+{
+  "name": "SHIMI · WF02 Alertas de error",
+  "nodes": [
+    {
+      "id": "err",
+      "name": "Error en un workflow de SHIMI",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "mailerr",
+      "name": "Correo · alerta al equipo",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "sendTo": "REPLACE_TEAM_EMAIL",
+        "subject": "={{ `SHIMI · Error en ${$json.workflow.name}` }}",
+        "message": "={{ `<p>Falló el nodo <b>${$json.execution.lastNodeExecuted}</b>.</p><pre>${($json.execution.error && $json.execution.error.message) || ''}</pre><p><a href=\"${$json.execution.url}\">Ver la ejecución</a></p><p>No se envió ningún resultado sustituto al profesor.</p>` }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_GMAIL_CREDENTIAL_ID",
+          "name": "gmail-shimi"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error en un workflow de SHIMI": {
+      "main": [
+        [
+          {
+            "node": "Correo · alerta al equipo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

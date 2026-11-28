@@ -93,6 +93,10 @@ flowchart LR
 - Los ejemplos manuales y las ejecuciones previas se muestran siempre con una banda visible.
 - Las transcripciones se tratan como **datos, no instrucciones**. Las claves viven solo en el servidor.
 
+### Automatización con n8n
+
+`n8n/workflows/` (detalle en [`n8n/README.md`](n8n/README.md)): el docente envía la clase desde un formulario; un **filtro de privacidad** bloquea transcripciones con posibles datos personales **antes** de llegar a la IA; SHIMI analiza vía `/api/intake` (protegido con secreto) y n8n le avisa por **Gmail** cuando su próxima clase está lista (o, con honestidad, si requiere revisión). Un workflow de error alerta al equipo.
+
 ### Stack
 
 - **Next.js 16** (App Router) + TypeScript, pnpm · desplegado en **Vercel**.

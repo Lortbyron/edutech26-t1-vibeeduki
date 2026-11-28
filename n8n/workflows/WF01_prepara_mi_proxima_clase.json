@@ -1,0 +1,529 @@
+{
+  "name": "SHIMI · WF01 Prepara mi próxima clase",
+  "nodes": [
+    {
+      "id": "form",
+      "name": "Formulario · Nueva clase",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "formTitle": "SHIMI · Prepara mi próxima clase",
+        "formDescription": "Pega la transcripción de tu clase (una intervención por línea: CÓDIGO: lo que dijo). Usa códigos como EST-014, nunca nombres reales. Te avisaremos por correo cuando tu próxima clase esté lista.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Tu correo",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Transcripción",
+              "fieldType": "textarea",
+              "requiredField": true,
+              "placeholder": "PROFESOR: ¿Qué lugar elegirías y por qué?\nEST-014: El jardín, porque hay sombra."
+            },
+            {
+              "fieldLabel": "¿Qué trabajaste en esa clase?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Lengua de la clase",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Spanish"
+                  },
+                  {
+                    "option": "English"
+                  },
+                  {
+                    "option": "Portuguese"
+                  },
+                  {
+                    "option": "French"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Próxima clase · tema",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Próxima clase · objetivo",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿La transcripción es sintética (sin datos reales)?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "sí"
+                  },
+                  {
+                    "option": "no"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Recibido. Shimi está revisando la privacidad y preparando tu clase; te avisaremos por correo (unos 4 minutos)."
+            }
+          }
+        }
+      },
+      "webhookId": "shimi-prepara-mi-proxima-clase"
+    },
+    {
+      "id": "privacy",
+      "name": "Filtro de privacidad",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Nodo Code de n8n \"Filtro de privacidad\" (fuente versionada; se pega igual en WF01).\n// Determinista, sin IA: bloquea la transcripción ANTES de enviarla al modelo si encuentra posibles datos personales.\n// Regla del concurso y LOPDP: solo datos sintéticos; los estudiantes se identifican con códigos (EST-014, STUDENT_A, ALUMNO_1).\nconst f = $input.first().json;\nconst text = String(f[\"Transcripción\"] ?? f.transcript ?? \"\");\nconst findings = [];\nconst add = (tipo, ejemplo) => { if (findings.length < 8) findings.push(`${tipo}: «${String(ejemplo).slice(0, 40)}»`); };\n\nfor (const m of text.matchAll(/[\\w.+-]+@[\\w-]+\\.[\\w.]+/g)) add(\"Correo electrónico\", m[0]);\nfor (const m of text.matchAll(/(?:\\+?\\d[\\d\\s-]{7,}\\d)/g)) {\n  const d = m[0].replace(/\\D/g, \"\");\n  if (d.length === 10 && /^[0-2]\\d/.test(d)) add(\"Posible cédula o teléfono\", m[0]);\n  else if (d.length >= 9) add(\"Posible teléfono\", m[0]);\n}\nfor (const m of text.matchAll(/https?:\\/\\/\\S+/g)) add(\"Enlace\", m[0]);\nfor (const m of text.matchAll(/\\b(?:me llamo|mi nombre es|my name is|soy)\\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/g)) add(\"Nombre propio en el texto\", m[1]);\n\n// Hablantes: deben ser roles o códigos, no nombres de personas.\nconst allowed = /^(TEACHER|PROFESOR|PROFESORA|DOCENTE|MAESTRO|MAESTRA|T|STUDENT[_ -]?\\w+|ALUMN[OA][_ -]?\\w+|ESTUDIANTE[_ -]?\\w+|EST[_ -]?\\d+|S\\d+|[A-Z])$/i;\nconst speakers = [...new Set([...text.matchAll(/^\\s*([^:\\n]{1,40}):/gm)].map((m) => m[1].trim()))];\nfor (const s of speakers) if (!allowed.test(s.replace(/\\s+/g, \"_\"))) add(\"Hablante con posible nombre propio (usa un código como EST-014)\", s);\n\nreturn [{ json: { ...f, privacy_ok: findings.length === 0, privacy_findings: findings, privacy_summary: findings.join(\"\\n\") } }];\n"
+      }
+    },
+    {
+      "id": "ifpriv",
+      "name": "¿Sin datos personales?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.privacy_ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "mailblock",
+      "name": "Correo · bloqueado por privacidad",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        500
+      ],
+      "parameters": {
+        "sendTo": "={{ $json['Tu correo'] }}",
+        "subject": "SHIMI · No analizamos tu clase: posibles datos personales",
+        "message": "={{ `<p>Hola,</p><p>Por privacidad (solo datos sintéticos, LOPDP) <b>no enviamos tu transcripción a la IA</b>. Encontramos:</p><pre>${$json.privacy_summary}</pre><p>Sustituye los nombres por códigos (EST-014, PROFESOR) y quita correos, teléfonos o cédulas. Luego vuelve a enviarla.</p>` }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_GMAIL_CREDENTIAL_ID",
+          "name": "gmail-shimi"
+        }
+      }
+    },
+    {
+      "id": "intake",
+      "name": "SHIMI · Analizar clase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://shimi-hackathon.vercel.app/api/intake",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ transcript: $json['Transcripción'], objective: $json['¿Qué trabajaste en esa clase?'], language: $json['Lengua de la clase'], next_theme: $json['Próxima clase · tema'], next_objective: $json['Próxima clase · objetivo'], synthetic: $json['¿La transcripción es sintética (sin datos reales)?'] }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_SHIMI_INTAKE_CREDENTIAL_ID",
+          "name": "shimi-intake"
+        }
+      }
+    },
+    {
+      "id": "ifaccepted",
+      "name": "¿Entrada aceptada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 300,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "mailinvalid",
+      "name": "Correo · entrada no válida",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1200,
+        400
+      ],
+      "parameters": {
+        "sendTo": "={{ $('Formulario · Nueva clase').item.json['Tu correo'] }}",
+        "subject": "SHIMI · Falta algo en tu clase",
+        "message": "={{ `<p>Hola,</p><p>SHIMI no pudo empezar el análisis: la entrada no cumple el contrato.</p><pre>${JSON.stringify(($json.body && ($json.body.gate || $json.body)) || $json, null, 1).slice(0, 1500)}</pre><p>Revisa que haya al menos un docente y un estudiante, que la clase sea sintética y que la lengua sea la correcta.</p>` }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_GMAIL_CREDENTIAL_ID",
+          "name": "gmail-shimi"
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "name": "Esperar 40 s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1200,
+        100
+      ],
+      "parameters": {
+        "amount": 40
+      },
+      "webhookId": "shimi-wait-40s"
+    },
+    {
+      "id": "status",
+      "name": "SHIMI · Consultar estado",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        100
+      ],
+      "parameters": {
+        "url": "={{ $('SHIMI · Analizar clase').item.json.body.summary_url }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "ifdone",
+      "name": "¿Terminó?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "c3",
+              "leftValue": "={{ $json.done }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c4",
+              "leftValue": "={{ $runIndex }}",
+              "rightValue": 14,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ifready",
+      "name": "¿Lista y verificada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c5",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "mailready",
+      "name": "Correo · tu clase está lista",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2160,
+        -100
+      ],
+      "parameters": {
+        "sendTo": "={{ $('Formulario · Nueva clase').item.json['Tu correo'] }}",
+        "subject": "={{ `SHIMI · Tu próxima clase está lista: ${$json.next_class.theme}` }}",
+        "message": "={{ (() => {\n  const s = $json;\n  const rows = (s.students || []).map(x => `<li><b>${x.student_id}</b>: ${x.priority}${x.say ? `<br><i>Qué decir:</i> “${x.say}”` : ''}</li>`).join('');\n  return `<p>Hola,</p><p>Shimi ya preparó tu próxima clase: <b>${s.next_class.theme}</b> (${s.next_class.minutes} min).</p>\n  <p><b>Prioridad propuesta para cada estudiante</b> (tú decides):</p><ul>${rows}</ul>\n  <p>Material: <b>${s.material_title}</b></p>\n  <p><a href=\"${s.view_url}\">Abrir la ruta pedagógica y el material</a> · <a href=\"${s.memory_url}\">Ver la memoria pedagógica</a></p>\n  <p style=\"color:#5C6B9C;font-size:12px\">Análisis verificado (evidencia citada y validada). Es una propuesta: revísala y apruébala en SHIMI.</p>`;\n})() }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_GMAIL_CREDENTIAL_ID",
+          "name": "gmail-shimi"
+        }
+      }
+    },
+    {
+      "id": "mailnotready",
+      "name": "Correo · requiere revisión o falló",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2160,
+        100
+      ],
+      "parameters": {
+        "sendTo": "={{ $('Formulario · Nueva clase').item.json['Tu correo'] }}",
+        "subject": "SHIMI · Tu clase necesita revisión",
+        "message": "={{ (() => {\n  const s = $json;\n  const why = s.status === 'needs_review' ? 'La propuesta de la IA no pasó las comprobaciones automáticas (citas, currículo, tiempos). No la mostramos como lista: revísala antes de usarla.'\n    : s.status === 'failed' ? `El análisis falló (${(s.error && s.error.code) || 'error'}). No se generó ningún resultado sustituto.`\n    : 'El análisis sigue en curso más tiempo del esperado.';\n  return `<p>Hola,</p><p>${why}</p><p><a href=\"${s.view_url}\">Ver el estado en SHIMI</a></p>`;\n})() }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_GMAIL_CREDENTIAL_ID",
+          "name": "gmail-shimi"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Formulario · Nueva clase": {
+      "main": [
+        [
+          {
+            "node": "Filtro de privacidad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtro de privacidad": {
+      "main": [
+        [
+          {
+            "node": "¿Sin datos personales?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Sin datos personales?": {
+      "main": [
+        [
+          {
+            "node": "SHIMI · Analizar clase",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Correo · bloqueado por privacidad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SHIMI · Analizar clase": {
+      "main": [
+        [
+          {
+            "node": "¿Entrada aceptada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Entrada aceptada?": {
+      "main": [
+        [
+          {
+            "node": "Esperar 40 s",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Correo · entrada no válida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar 40 s": {
+      "main": [
+        [
+          {
+            "node": "SHIMI · Consultar estado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SHIMI · Consultar estado": {
+      "main": [
+        [
+          {
+            "node": "¿Terminó?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Terminó?": {
+      "main": [
+        [
+          {
+            "node": "¿Lista y verificada?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Esperar 40 s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Lista y verificada?": {
+      "main": [
+        [
+          {
+            "node": "Correo · tu clase está lista",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Correo · requiere revisión o falló",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "REPLACE_WF02_ID"
+  }
+}

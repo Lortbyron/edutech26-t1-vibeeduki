@@ -33,3 +33,5 @@ Validador Python de referencia: `.venv/bin/python contract/v0.6/11_validate_offl
 
 ## Al cerrar una tarea
 Actualiza `docs/progress.md` con estado y ruta de evidencia, luego commit (sin push salvo que se pida).
+Commits **sin** línea `Co-Authored-By: Claude` ni otra atribución a Claude: el uso de IA se declara en `AI_USAGE.md`.
+Repo de entrega: github.com/Lortbyron/edutech26-t1-vibeeduki (público). Code freeze sábado 14:00 con tag `entrega`.

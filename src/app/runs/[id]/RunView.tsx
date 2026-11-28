@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AppShell, NavItem, POSE_BY_STATUS, Shimi } from "@/components/Shimi";
+import { Card, Refs, StudentTag } from "./parts";
+import Resumen, { lpLabel } from "./Resumen";
 import POLICY from "../../../../contract/v0.6/16_pedagogical_policy.json";
 
 const DIM_ES: Record<string, string> = {
@@ -31,13 +33,22 @@ const RUN_STATUS: Record<string, { label: string; cls: string; note: string }> =
   example_not_executed: { label: "Ejemplo manual · no ejecución", cls: "bg-pill text-muted", note: "Datos escritos a mano en el paquete de contrato. No es una salida de IA." },
 };
 const RULES = POLICY.decision_rules as Record<string, string>;
-const TABS = ["Comprender", "Decidir", "Implementar", "Trazas"] as const;
+const TABS = ["Resumen", "Comprender", "Decidir", "Implementar", "Trazas"] as const;
+type Tab = (typeof TABS)[number];
+const tabFromVista = (v?: string): Tab => TABS.find((t) => t.toLowerCase() === (v ?? "").toLowerCase()) ?? "Resumen";
 
 type EvRef = { id: string; who: string; session: any; turn: any; ev: any; historical: boolean };
 
-export default function RunView({ id }: { id: string }) {
+export default function RunView({ id, vista }: { id: string; vista?: string }) {
   const [run, setRun] = useState<any>(null);
-  const [tab, setTab] = useState<(typeof TABS)[number]>("Comprender");
+  const [tab, setTabState] = useState<Tab>(tabFromVista(vista));
+  const setTab = (t: Tab) => {
+    setTabState(t);
+    try {
+      window.history.replaceState(null, "", `?vista=${t.toLowerCase()}`);
+    } catch {}
+    window.scrollTo({ top: 0 });
+  };
   const [open, setOpen] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
 
@@ -86,7 +97,7 @@ export default function RunView({ id }: { id: string }) {
     <AppShell
       nav={<>
         <NavItem href="/nueva" mark="←" label="Nueva clase" />
-        {D && TABS.map((t, i) => <NavItem key={t} mark={TAB_MARK[i]} label={t} active={tab === t} onClick={() => setTab(t)} />)}
+        {D && TABS.map((t, i) => <TabLink key={t} mark={TAB_MARK[i]} label={t} active={tab === t} onSelect={() => setTab(t)} />)}
       </>}
       assistant={<>
         <Shimi pose={POSE_BY_STATUS[shownStatus] ?? "base"} size={84} float={run.status !== "failed"} />
@@ -100,7 +111,7 @@ export default function RunView({ id }: { id: string }) {
         </div>
       )}
       {run.archived && (
-        <div className="sticky top-0 z-30 -mx-4 mb-4 bg-sky-900 px-4 py-2 text-center text-sm text-sky-50 sm:-mx-6">
+        <div className="sticky top-0 z-30 -mx-4 -mt-5 mb-5 bg-ink px-4 py-2 text-center text-sm font-semibold text-crema sm:-mx-8 sm:-mt-7">
           EJECUCIÓN PREVIA REAL · SOLO LECTURA — ejecutada el {new Date(run.created_at).toLocaleString()} con {run.model}; no es un análisis nuevo
         </div>
       )}
@@ -138,6 +149,7 @@ export default function RunView({ id }: { id: string }) {
             {brief && <Kpi value={`${brief.adaptation_minutes}′`} label={`Adaptación de ${brief.class_minutes} min`} />}
           </div>
           <div className="mt-5">
+            {tab === "Resumen" && <Resumen D={D} run={run} lp={run.lp_snapshot} color={color} openEv={setOpen} goto={setTab} />}
             {tab === "Comprender" && <Comprender D={D} lp={run.lp_snapshot} color={color} openEv={setOpen} />}
             {tab === "Decidir" && <Decidir D={D} run={run} color={color} openEv={setOpen} />}
             {tab === "Implementar" && <Implementar D={D} color={color} openEv={setOpen} />}
@@ -152,7 +164,24 @@ export default function RunView({ id }: { id: string }) {
   );
 }
 
-const TAB_MARK = ["C", "D", "I", "T"];
+const TAB_MARK = ["R", "C", "D", "I", "T"];
+
+/** Real link (?vista=…) so each view is shareable and readable without JS clicks; client switch when JS runs. */
+function TabLink({ mark, label, active, onSelect }: { mark: string; label: string; active: boolean; onSelect: () => void }) {
+  return (
+    <a
+      href={`?vista=${label.toLowerCase()}`}
+      onClick={(e) => {
+        e.preventDefault();
+        onSelect();
+      }}
+      className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold transition-colors hover:bg-polvo/60 ${active ? "bg-polvo" : ""}`}
+    >
+      <span className="grid h-[22px] w-[22px] flex-none place-items-center rounded-full border-[1.5px] border-ink text-[11px] font-extrabold">{mark}</span>
+      {label}
+    </a>
+  );
+}
 
 function Shell({ children }: { children: React.ReactNode }) {
   return <AppShell nav={<NavItem href="/nueva" mark="←" label="Nueva clase" />} assistant={<Shimi pose="mirando" size={84} />}>{children}</AppShell>;
@@ -209,24 +238,8 @@ function Progress({ events }: { events: any[] }) {
   );
 }
 
-function StudentTag({ id, color }: { id: string; color: (s: string) => string }) {
-  const c = color(id);
-  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold ${c === "a" ? "bg-sa-soft text-sa" : "bg-sb-soft text-sb"}`}>{id}</span>;
-}
 
-function Refs({ cur = [], hist = [], openEv }: { cur?: string[]; hist?: string[]; openEv: (id: string) => void }) {
-  if (!cur.length && !hist.length) return <span className="text-xs text-muted">sin referencias</span>;
-  return (
-    <span className="inline-flex flex-wrap gap-1">
-      {cur.map((r) => <button key={r} onClick={() => openEv(r)} className="rounded-md bg-polvo px-1.5 py-0.5 font-mono text-[11px] hover:bg-ink hover:text-crema">{r.split(":")[1] ?? r}</button>)}
-      {hist.map((r) => <button key={r} onClick={() => openEv(r)} className="rounded-md border border-dashed border-gris bg-crema px-1.5 py-0.5 font-mono text-[11px] text-muted hover:border-ink hover:text-ink" title="evidencia histórica">↺ {r}</button>)}
-    </span>
-  );
-}
 
-function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-[18px] border border-line bg-card p-5 ${className}`}>{children}</div>;
-}
 
 function Comprender({ D, lp, color, openEv }: any) {
   return (
@@ -270,7 +283,7 @@ function LPTimeline({ lp, student, openEv }: any) {
   if (!recs.length) return null;
   return (
     <div className="mt-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted">Language Progress · trayectoria del recurso</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted">Repertorio comunicativo · trayectoria de cada recurso</p>
       {recs.map((r: any) => (
         <div key={r.item_id} className="mt-2 rounded-xl border border-line p-3">
           <p className="text-sm"><span className="font-mono">{r.item}</span> <span className="text-xs text-muted">· {r.communicative_function} · desde {r.first_session_id}</span></p>
@@ -278,7 +291,8 @@ function LPTimeline({ lp, student, openEv }: any) {
             {r.events.map((v: any) => (
               <li key={v.transition_id} className="min-w-[9rem] flex-1 rounded-lg bg-paper p-2 text-xs">
                 <p className="font-mono text-[10px] text-muted">{v.session_id}</p>
-                <p className="font-semibold">{v.state_normalized}</p>
+                <p className="font-semibold">{lpLabel(v.state_normalized).label}</p>
+                <p className="font-mono text-[9px] text-muted">{v.state_normalized}</p>
                 <p className="mt-0.5">{v.state_detail}</p>
                 <div className="mt-1"><Refs cur={v.evidence_ids} openEv={openEv} /></div>
               </li>

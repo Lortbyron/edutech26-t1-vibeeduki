@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { AppShell, NavItem, Shimi, type Pose } from "@/components/Shimi";
 import { guessRole, parseTranscript, turnsToText, type Role } from "@/lib/transcript";
+import { detectLanguage, LANGUAGE_ES, LANGUAGES } from "@/lib/language";
 import FIXTURE from "../../../contract/v0.6/05_fixture_AB.json";
 import NEXT from "../../../contract/v0.6/05c_next_curriculum.json";
 
@@ -16,7 +17,8 @@ export default function Home() {
   const [sessionId, setSessionId] = useState("CLASE-ACTUAL");
   const [sessionOrder, setSessionOrder] = useState(3);
   const [objective, setObjective] = useState("");
-  const [language, setLanguage] = useState("English");
+  const [languageInput, setLanguage] = useState("English");
+  const [languageTouched, setLanguageTouched] = useState(false);
   const [roles, setRoles] = useState<Record<string, Role>>({});
   const [cur, setCur] = useState({ ...NEXT, required_content: NEXT.required_content.join("\n"), fixed_constraints: NEXT.fixed_constraints.join("\n") });
   const [historyMode, setHistoryMode] = useState<"seed_fixture" | "none">("seed_fixture");
@@ -29,6 +31,10 @@ export default function Home() {
 
   const parsed = useMemo(() => parseTranscript(text), [text]);
   const roleOf = (id: string) => roles[id] ?? guessRole(id);
+  // Idioma: detectado del texto salvo que el docente lo elija a mano. La próxima clase usa el mismo.
+  const detectedLanguage = useMemo(() => detectLanguage(parsed.turns.map((t) => t.text)), [parsed]);
+  const language = languageTouched ? languageInput : detectedLanguage ?? languageInput;
+  const languageWarning = languageTouched && detectedLanguage && detectedLanguage !== languageInput;
 
   function payload(forceNew = false) {
     return {
@@ -63,6 +69,7 @@ export default function Home() {
     setSessionOrder(FIXTURE.session_order);
     setObjective(FIXTURE.objective);
     setLanguage(FIXTURE.target_language);
+    setLanguageTouched(false);
     setRoles(Object.fromEntries(FIXTURE.participants.map((p) => [p.id, p.role as Role])));
     setSynthetic(true);
     setHistoryMode("seed_fixture");
@@ -79,7 +86,10 @@ export default function Home() {
         if (c.session_id) setSessionId(c.session_id);
         if (c.session_order) setSessionOrder(c.session_order);
         if (c.objective) setObjective(c.objective);
-        if (c.target_language) setLanguage(c.target_language);
+        if (c.target_language) {
+          setLanguage(c.target_language);
+          setLanguageTouched(true);
+        }
         if (c.participants) setRoles(Object.fromEntries(c.participants.map((p: any) => [p.id, p.role])));
         if (j.next_curriculum) {
           const n = j.next_curriculum;
@@ -223,7 +233,18 @@ export default function Home() {
           )}
           <div className="mt-4 grid gap-3 text-sm sm:grid-cols-[1fr_auto]">
             <Field label="¿Qué trabajaste en esa clase?"><input value={objective} onChange={(e) => setObjective(e.target.value)} placeholder="Ej.: Express and justify a travel preference" className="inp" /></Field>
-            <Field label="Lengua"><input value={language} onChange={(e) => setLanguage(e.target.value)} className="inp sm:w-32" /></Field>
+            <Field label="Lengua de la clase">
+              <select value={language} onChange={(e) => { setLanguage(e.target.value); setLanguageTouched(true); setCheck(null); }} className="inp sm:w-40">
+                {[...new Set([...LANGUAGES, language])].map((l) => <option key={l} value={l}>{LANGUAGE_ES[l] ?? l}</option>)}
+              </select>
+              <span className={`text-[11px] ${languageWarning ? "font-bold text-warn" : "text-muted"}`}>
+                {languageWarning
+                  ? `El texto parece ${LANGUAGE_ES[detectedLanguage!] ?? detectedLanguage}. Revisa la lengua.`
+                  : detectedLanguage && !languageTouched
+                    ? "Detectada automáticamente"
+                    : "La próxima clase usa esta misma lengua"}
+              </span>
+            </Field>
           </div>
           <label className="mt-3 flex items-start gap-2 rounded-xl bg-crema p-2.5 text-xs">
             <input type="checkbox" checked={synthetic} onChange={(e) => setSynthetic(e.target.checked)} className="mt-0.5 accent-ink" />
@@ -297,6 +318,7 @@ const FRIENDLY: Record<string, string> = {
   invalid_turn: "Hay líneas sin hablante o vacías.",
   empty_source: "Falta la transcripción.",
   language_mismatch: "La lengua de la clase y la de la próxima clase no coinciden.",
+  lp_delta_identity_language: "La lengua declarada no coincide con la de la clase. Revisa «Lengua de la clase».",
   time_budget_invalid: "Los minutos para adaptar deben ser mayores que 0 y no superar la duración de la clase.",
   duplicate_session: "El identificador de la clase coincide con una clase anterior; cámbialo en opciones avanzadas.",
   missing_fields: "Faltan datos de la clase o de la próxima clase.",

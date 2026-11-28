@@ -14,19 +14,34 @@ export async function callAnthropic(opts: StructuredOpts): Promise<LlmCall> {
   const model = anthropicModel();
   const effort = (process.env.ANTHROPIC_EFFORT || "medium") as "low" | "medium" | "high" | "xhigh" | "max";
   const t0 = Date.now();
-  let msg;
-  try {
-    msg = await client.beta.messages
+  const strictSchema = toStrict(opts.schema, ANTHROPIC_EXTRA_STRIPPED);
+  const request = (constrained: boolean) =>
+    client!.beta.messages
       .stream({
         model,
         max_tokens: opts.maxOutputTokens ?? 64000,
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
-        system: opts.instructions,
+        system: constrained
+          ? opts.instructions
+          : `${opts.instructions}\n\nFORMATO DE SALIDA: responde únicamente con un objeto JSON válido (sin texto ni bloques de código alrededor) que cumpla exactamente este JSON Schema:\n${JSON.stringify(strictSchema)}`,
         messages: [{ role: "user", content: opts.input }],
-        output_config: { effort, format: { type: "json_schema", schema: toStrict(opts.schema, ANTHROPIC_EXTRA_STRIPPED) } },
+        output_config: constrained ? { effort, format: { type: "json_schema", schema: strictSchema } } : { effort },
       })
       .finalMessage();
+  let msg;
+  let mode = "json_schema estricto";
+  try {
+    try {
+      msg = await request(true);
+    } catch (e) {
+      // Schemas too large for constrained decoding (D v0.6): ask for JSON with the schema in the prompt.
+      // The full contract schema + gates still validate the output afterwards (ADR-006).
+      if (e instanceof Anthropic.BadRequestError && /grammar is too large/i.test(e.message)) {
+        mode = "schema en instrucciones (gramática demasiado grande para modo estricto)";
+        msg = await request(false);
+      } else throw e;
+    }
   } catch (e) {
     if (e instanceof Anthropic.AuthenticationError) throw new ModelError("MODEL_NOT_CONFIGURED", "credenciales de Anthropic inválidas o caducadas");
     if (e instanceof Anthropic.APIError) throw new ModelError("MODEL_ERROR", `Anthropic ${e.status}: ${e.message}`.slice(0, 500));
@@ -34,7 +49,12 @@ export async function callAnthropic(opts: StructuredOpts): Promise<LlmCall> {
   }
   if (msg.stop_reason === "refusal") throw new ModelError("MODEL_REFUSAL", `rechazo (${msg.stop_details?.category ?? "sin categoría"})`);
   if (msg.stop_reason === "max_tokens") throw new ModelError("MODEL_INCOMPLETE", "respuesta cortada por max_tokens");
-  const raw_text = msg.content.map((b) => (b.type === "text" ? b.text : "")).join("");
+  const raw_text = msg.content
+    .map((b) => (b.type === "text" ? b.text : ""))
+    .join("")
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/, "");
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw_text);
@@ -45,7 +65,7 @@ export async function callAnthropic(opts: StructuredOpts): Promise<LlmCall> {
     parsed,
     raw_text,
     response_id: msg.id,
-    model: `anthropic:${msg.model}`,
+    model: `anthropic:${msg.model} · ${mode}`,
     latency_ms: Date.now() - t0,
     usage: { input_tokens: msg.usage.input_tokens, output_tokens: msg.usage.output_tokens, total_tokens: msg.usage.input_tokens + msg.usage.output_tokens },
   };

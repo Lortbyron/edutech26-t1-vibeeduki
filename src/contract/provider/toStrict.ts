@@ -21,6 +21,14 @@ export function toStrict(schema: any, extra: readonly string[] = []): any {
       out[k] = toStrict(v, extra);
     }
   }
+  // Anthropic: a nullable enum must be anyOf[{type, enum without null}, {type:"null"}] (same set of values).
+  if (extra.length && Array.isArray(out.type) && out.type.includes("null") && out.type.length === 2) {
+    const base = out.type.find((t: string) => t !== "null");
+    const { type: _t, enum: en, ...rest } = out;
+    void _t;
+    const nonNull = en ? { type: base, enum: en.filter((x: unknown) => x !== null) } : { type: base };
+    return { ...rest, anyOf: [nonNull, { type: "null" }] };
+  }
   if (out.type === "object" && out.properties) {
     out.additionalProperties = false;
     out.required = Object.keys(out.properties);

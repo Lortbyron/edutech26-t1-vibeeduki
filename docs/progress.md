@@ -31,3 +31,12 @@ Pruebas S01–S23: run real A/B existe (Codex); revisión semántica de Luis S01
 | P0 Análisis en vivo publicado | 🟡 código listo · tablas creadas | Supabase `demoShimi` (fchobesvcozfdiuwxbmo): `shimi_runs`/`shimi_idem` con RLS sin políticas, anon/authenticated sin privilegios (verificado). Falta service role key, clave y modelo OpenRouter |
 | n8n | ⏳ solo si el concurso lo exige | |
 
+## Comparación de proveedores (caso A/B, historial sembrado, ADR-007)
+| Proveedor | E | D | Gate D | Total | Evidencia |
+|---|---|---|---|---|---|
+| Codex CLI `gpt-6.2-sol` high | 61 s | 250 s | PASS 1er intento | ~5 min | `evidence/F3/run-2026-11-28-f6872949/` (sin ADR-007) |
+| Codex CLI `gpt-6.2-sol` medium | 52 s | 241 s | PASS 1er intento | ~4 min 50 | `evidence/F7/ref_AB_ADR007_codex_medium/` |
+| Anthropic `claude-opus-5-5` effort medium | 36 s | 190 s | PASS 1er intento | ~3 min 46 | `evidence/F3/anthropic_opus55_AB/` |
+
+Anthropic: E con json_schema estricto; D con el schema en las instrucciones porque la gramática de D v0.6 es demasiado grande para el modo estricto (ADR-006). Validación completa del contrato después en ambos casos.
+

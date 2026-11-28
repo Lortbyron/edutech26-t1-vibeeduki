@@ -219,7 +219,7 @@ export async function verifyAndMarkReady(id: string, expected: { evidence_hash: 
     } else {
       r.status = "ready";
       r.readback = { verified_at: new Date().toISOString(), ...expected };
-      r.events.push({ step: "verify_and_mark_ready", at: new Date().toISOString(), ok: true, detail: "readback de disco: hashes y conteos coinciden" });
+      r.events.push({ step: "verify_and_mark_ready", at: new Date().toISOString(), ok: true, detail: "readback del almacenamiento: hashes y conteos coinciden" });
     }
     r.version += 1;
     await save(r);

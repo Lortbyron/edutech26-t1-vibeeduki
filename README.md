@@ -6,7 +6,13 @@ SHIMI convierte la transcripción de una clase de lenguas en **memoria pedagógi
 para enseñar**: una prioridad por estudiante, apoyada en evidencia citada, y **un único plan para todo el grupo** que se
 integra en la clase que el docente ya tenía prevista. **El docente decide; la IA propone.**
 
-Hackathon EduTech · 27–28 de noviembre de 2026 · Track 1 · Equipo: Luis (pedagogía y producto) y Lord Byron (IA e implementación).
+Hackathon EduTech 2026 · Track 1 · Demo: https://shimi-hackathon.vercel.app
+
+## Equipo
+- **Luis** — pedagogía y producto (valida el criterio pedagógico).
+- **Lord Byron** — IA, automatización e implementación.
+
+Documentos de la entrega: [`PRIOR_WORK.md`](PRIOR_WORK.md) · [`AI_USAGE.md`](AI_USAGE.md) · [`data/README.md`](data/README.md) · [`LICENSE`](LICENSE) (MIT).
 
 ---
 
@@ -31,7 +37,7 @@ puede desconectarse de lo que realmente se observó.
 | **Estudiante** (beneficiario) | Oportunidades de comprender, expresarse y aplicar lo aprendido con el apoyo adecuado, sin que se le reduzca a una etiqueta ni a una nota. |
 | **Institución** (comprador potencial) | Continuidad pedagógica entre clases y desarrollo docente basado en evidencia. |
 
-## Qué hace (recorrido del docente)
+## La solución: qué hace (recorrido del docente)
 
 1. **¿Qué pasó en tu clase?** El docente pega la transcripción (sintética en el concurso) y marca quién es docente y quién estudiante.
 2. **¿Qué vas a enseñar después?** Fija tema, objetivo, contenido obligatorio y minutos disponibles. SHIMI no cambia el currículo: adapta *cómo* se trabaja.
